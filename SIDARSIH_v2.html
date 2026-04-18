@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIDARSIH — Sistem Pengelolaan Air Bersih Cimahi</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4f1;
+    --card: #ffffff;
+    --border: #d6e4da;
+    --text: #1a2e22;
+    --muted: #5a7a64;
+    --accent: #1e7a4a;
+    --accent2: #0f5c35;
+    --blue: #1a5fa8;
+    --amber: #b06a00;
+    --red: #c0292b;
+    --teal: #0e7490;
+    --pill-green: #d1fae5;
+    --pill-green-t: #065f46;
+    --pill-amber: #fef3c7;
+    --pill-amber-t: #92400e;
+    --pill-red: #fee2e2;
+    --pill-red-t: #991b1b;
+    --pill-blue: #dbeafe;
+    --pill-blue-t: #1e40af;
+    --shadow: 0 1px 3px rgba(0,0,0,0.07);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* Sidebar */
+  .layout { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 240px; background: var(--accent2); color: #fff; padding: 0;
+    display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; z-index: 100;
+  }
+  .sidebar-brand {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .brand-title {
+    font-family: 'DM Serif Display', serif; font-size: 22px; letter-spacing: 0.5px; color: #fff;
+  }
+  .brand-sub { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 2px; letter-spacing: 0.3px; }
+  .nav { padding: 16px 12px; flex: 1; }
+  .nav-group { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 1px; text-transform: uppercase; padding: 8px 8px 4px; }
+  .nav a {
+    display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px;
+    color: rgba(255,255,255,0.75); font-size: 13.5px; font-weight: 500; text-decoration: none;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .nav a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .nav a.active { background: rgba(255,255,255,0.18); color: #fff; }
+  .nav-icon { width: 18px; text-align: center; font-size: 15px; }
+  .sidebar-footer { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 12px; color: rgba(255,255,255,0.45); }
+
+  /* Main */
+  .main { margin-left: 240px; flex: 1; padding: 28px 32px; max-width: calc(100% - 240px); }
+  .page-header { margin-bottom: 24px; }
+  .page-title { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--text); }
+  .page-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* Pages */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Stats grid */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .stat-value { font-size: 22px; font-weight: 700; color: var(--text); line-height: 1; }
+  .stat-value.green { color: var(--accent); }
+  .stat-value.blue { color: var(--blue); }
+  .stat-value.amber { color: var(--amber); }
+  .stat-value.red { color: var(--red); }
+  .stat-change { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* Cards */
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .card-header {
+    padding: 16px 20px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-title { font-weight: 700; font-size: 14px; }
+  .card-body { padding: 20px; }
+
+  /* Grid layout */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 10px 14px; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  td { padding: 11px 14px; border-bottom: 1px solid #f0f4f1; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f7fbf8; }
+
+  /* Pills */
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .pill-green { background: var(--pill-green); color: var(--pill-green-t); }
+  .pill-amber { background: var(--pill-amber); color: var(--pill-amber-t); }
+  .pill-red { background: var(--pill-red); color: var(--pill-red-t); }
+  .pill-blue { background: var(--pill-blue); color: var(--pill-blue-t); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px;
+    border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    border: none; transition: all 0.15s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent2); }
+  .btn-outline { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .btn-outline:hover { background: var(--accent); color: #fff; }
+  .btn-sm { padding: 5px 11px; font-size: 12px; }
+  .btn-danger { background: var(--red); color: #fff; }
+
+  /* Form */
+  .form-group { margin-bottom: 16px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; letter-spacing: 0.3px; }
+  input, select, textarea {
+    width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-size: 13.5px; font-family: inherit; background: #fff; color: var(--text);
+    transition: border-color 0.15s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999;
+    display: none; align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card); border-radius: 16px; width: 500px; max-width: 95vw;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15); max-height: 90vh; overflow-y: auto;
+  }
+  .modal-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .modal-title { font-family: 'DM Serif Display', serif; font-size: 18px; }
+  .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--muted); line-height: 1; }
+  .modal-body { padding: 20px 24px 24px; }
+  .modal-footer { padding: 0 24px 20px; display: flex; gap: 8px; justify-content: flex-end; }
+
+  /* Chart */
+  .mini-bar { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+  .bar-label { width: 120px; color: var(--muted); font-weight: 500; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track { flex: 1; background: #e8f0eb; border-radius: 4px; height: 10px; }
+  .bar-fill { height: 10px; border-radius: 4px; background: var(--accent); transition: width 0.6s; }
+  .bar-val { width: 80px; text-align: right; font-weight: 600; color: var(--text); font-size: 11.5px; }
+
+  /* Donut placeholder */
+  .donut-wrap { display: flex; align-items: center; gap: 20px; }
+  .donut-legend { flex: 1; }
+  .legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* Anggota list */
+  .anggota-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .anggota-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; box-shadow: var(--shadow); cursor: pointer; transition: all 0.15s;
+  }
+  .anggota-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .anggota-no { font-size: 10px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .anggota-name { font-weight: 700; font-size: 13.5px; }
+  .anggota-hp { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .anggota-badges { margin-top: 8px; display: flex; gap: 4px; }
+
+  /* WhatsApp preview */
+  .wa-preview {
+    background: #e5ddd5; border-radius: 10px; padding: 16px; font-family: sans-serif;
+    font-size: 13px; min-height: 200px;
+  }
+  .wa-bubble {
+    background: #fff; border-radius: 8px 8px 8px 2px; padding: 8px 12px;
+    max-width: 90%; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+  .wa-bubble.out { background: #d9fdd3; border-radius: 8px 8px 2px 8px; margin-left: auto; }
+  .wa-time { font-size: 10px; color: #888; text-align: right; margin-top: 2px; }
+  .wa-code { font-family: monospace; background: #f0f0f0; padding: 8px 10px; border-radius: 6px; font-size: 12px; margin-top: 6px; white-space: pre; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+  .tab { padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Responsive notice */
+  .rp-tag { font-family: 'DM Mono', monospace; font-size: 11px; background: var(--pill-green); color: var(--pill-green-t); padding: 2px 8px; border-radius: 5px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: var(--accent2); color: #fff;
+    padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2); z-index: 9999; display: none;
+    transition: opacity 0.3s;
+  }
+
+  /* Scroll fix */
+  .page { padding-bottom: 32px; }
+
+  /* Laporan summary row */
+  .summary-row { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+  .summary-cell { flex: 1; padding: 14px 18px; border-right: 1px solid var(--border); }
+  .summary-cell:last-child { border-right: none; }
+  .summary-cell .s-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .summary-cell .s-val { font-size: 17px; font-weight: 700; margin-top: 3px; }
+
+  /* === IMPORT PAGE === */
+  .drop-zone {
+    border: 2.5px dashed var(--border); border-radius: 16px;
+    padding: 52px 32px; text-align: center; background: #f7fbf8;
+    cursor: pointer; transition: all 0.2s; position: relative;
+  }
+  .drop-zone:hover, .drop-zone.drag-over { border-color: var(--accent); background: #e8f5ee; }
+  .drop-zone input[type=file] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .drop-icon { font-size: 48px; margin-bottom: 12px; display: block; }
+  .drop-title { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .drop-sub { font-size: 13px; color: var(--muted); }
+  .sheet-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .sheet-tab { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    cursor: pointer; border: 1.5px solid var(--border); background: #fff; color: var(--muted); transition: all 0.15s; }
+  .sheet-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .preview-table-wrap { overflow-x: auto; max-height: 340px; overflow-y: auto; border-radius: 8px; border: 1px solid var(--border); }
+  .preview-table-wrap table { min-width: 700px; }
+  .preview-table-wrap th { position: sticky; top: 0; background: #f0f4f1; z-index: 2; }
+  .import-summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
+  .import-sum-card { background: #f0f9f4; border: 1px solid #a7d7b8; border-radius: 10px; padding: 12px 14px; text-align: center; }
+  .import-sum-card .is-num { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .import-sum-card .is-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .row-ok td { background: #f0fff4 !important; }
+  .row-warn td { background: #fffbea !important; }
+  .row-err td { background: #fff5f5 !important; }
+  .import-log { font-family: "DM Mono",monospace; font-size: 11px; background: #1a2e22; color: #a3e6b8;
+    padding: 14px; border-radius: 8px; max-height: 160px; overflow-y: auto; margin-top: 12px; line-height: 1.8; }
+  .log-err { color: #fca5a5; } .log-warn { color: #fcd34d; } .log-ok { color: #86efac; }
+  .step-indicator { display: flex; align-items: center; gap: 0; margin-bottom: 24px; }
+  .step { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .step.active { color: var(--accent); } .step.done { color: var(--accent); }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor;
+    display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+  .step.done .step-num { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step-line { flex: 1; height: 2px; background: var(--border); margin: 0 8px; }
+  .step-line.done { background: var(--accent); }
+  .import-progress { display: none; }
+  .progress-bar-wrap { background: #e0ede4; border-radius: 8px; height: 8px; overflow: hidden; margin: 8px 0; }
+  .progress-bar-inner { height: 8px; background: var(--accent); border-radius: 8px; transition: width 0.4s; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-title">SIDARSIH</div>
+    <div class="brand-sub">Sistem Pengelolaan Air Bersih · Cimahi</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-group">Utama</div>
+    <a class="active" onclick="showPage('dashboard',this)"><span class="nav-icon">📊</span> Dashboard</a>
+    <a onclick="showPage('anggota',this)"><span class="nav-icon">👥</span> Data Anggota</a>
+    <div class="nav-group" style="margin-top:12px">Keuangan</div>
+    <a onclick="showPage('iuran',this)"><span class="nav-icon">💧</span> Iuran Wajib</a>
+    <a onclick="showPage('simpanan',this)"><span class="nav-icon">🏦</span> Simpanan</a>
+    <a onclick="showPage('pinjaman',this)"><span class="nav-icon">🔄</span> Pinjaman</a>
+    <a onclick="showPage('pengeluaran',this)"><span class="nav-icon">📤</span> Pengeluaran OPEX</a>
+    <div class="nav-group" style="margin-top:12px">Lainnya</div>
+    <a onclick="showPage('laporan',this)"><span class="nav-icon">📋</span> Laporan</a>
+    <a onclick="showPage('import',this)"><span class="nav-icon">📥</span> Import Excel</a>
+    <a onclick="showPage('wabot',this)"><span class="nav-icon">💬</span> WhatsApp Bot</a>
+    <a onclick="showPage('pengaturan',this)"><span class="nav-icon">⚙️</span> Pengaturan</a>
+  </nav>
+  <div class="sidebar-footer">FPAB Cimahi · 2025 · v1.0</div>
+</aside>
+
+<!-- Main Content -->
+<main class="main">
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div class="page-header">
+    <div class="page-title">Dashboard Keuangan</div>
+    <div class="page-sub">Periode: <strong>Mei 2025</strong> · 50 Anggota Aktif</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Total Kas Iuran</div>
+      <div class="stat-value green">Rp 12,4 Jt</div>
+      <div class="stat-change">↑ Rp 1,2 Jt dari bulan lalu</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Simpanan</div>
+      <div class="stat-value blue">Rp 47,8 Jt</div>
+      <div class="stat-change">50 anggota · 47 aktif menabung</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Pinjaman Beredar</div>
+      <div class="stat-value amber">Rp 18,5 Jt</div>
+      <div class="stat-change">12 anggota meminjam aktif</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Tunggakan Iuran</div>
+      <div class="stat-value red">8 Anggota</div>
+      <div class="stat-change">Total Rp 640.000 tertunggak</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Simpanan per Kategori</div>
+      </div>
+      <div class="card-body">
+        <div class="mini-bar">
+          <div class="bar-row"><div class="bar-label">Simpanan Wajib</div><div class="bar-track"><div class="bar-fill" style="width:72%;background:#1a5fa8"></div></div><div class="bar-val">Rp 28,5 Jt</div></div>
+          <div class="bar-row"><div class="bar-label">Simpanan Sukarela</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:#0e7490"></div></div><div class="bar-val">Rp 19,3 Jt</div></div>
+          <div class="bar-row"><div class="bar-label">Dikucurkan sbg Pinjaman</div><div class="bar-track"><div class="bar-fill" style="width:38%;background:#b06a00"></div></div><div class="bar-val">Rp 18,5 Jt</div></div>
+          <div class="bar-row"><div class="bar-label">Saldo Tersedia</div><div class="bar-track"><div class="bar-fill" style="width:60%;background:#1e7a4a"></div></div><div class="bar-val">Rp 29,3 Jt</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">OPEX Bulan Ini</div>
+        <span class="rp-tag">Sumber: Iuran Wajib</span>
+      </div>
+      <div class="card-body">
+        <div class="mini-bar">
+          <div class="bar-row"><div class="bar-label">Perawatan Pipa</div><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div><div class="bar-val">Rp 1,65 Jt</div></div>
+          <div class="bar-row"><div class="bar-label">Listrik Pompa</div><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><div class="bar-val">Rp 1,26 Jt</div></div>
+          <div class="bar-row"><div class="bar-label">Admin & ATK</div><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><div class="bar-val">Rp 600 Rb</div></div>
+          <div class="bar-row"><div class="bar-label">Lainnya</div><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div><div class="bar-val">Rp 450 Rb</div></div>
+        </div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;display:flex;justify-content:space-between">
+          <span style="color:var(--muted)">Total OPEX Mei</span>
+          <strong>Rp 3.960.000</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Transaksi Terbaru</div>
+      <button class="btn btn-outline btn-sm" onclick="showPage('iuran',document.querySelector('.nav a:nth-child(6)'))">Lihat Semua</button>
+    </div>
+    <table>
+      <thead><tr><th>Tanggal</th><th>Anggota</th><th>Jenis</th><th>Keterangan</th><th>Jumlah</th><th>Status</th></tr></thead>
+      <tbody id="recent-tx"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ANGGOTA -->
+<div id="page-anggota" class="page">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="page-title">Data Anggota</div>
+      <div class="page-sub">50 Anggota terdaftar dalam Forum Pengelolaan Air Bersih Cimahi</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-anggota')">+ Tambah Anggota</button>
+  </div>
+  <div style="display:flex;gap:10px;margin-bottom:16px">
+    <input type="text" placeholder="🔍  Cari nama atau nomor WhatsApp..." id="search-anggota" oninput="filterAnggota()" style="max-width:340px">
+    <select id="filter-status" onchange="filterAnggota()" style="width:160px">
+      <option value="">Semua Status</option>
+      <option value="aktif">Aktif</option>
+      <option value="tunggak">Ada Tunggakan</option>
+      <option value="pinjam">Meminjam</option>
+    </select>
+  </div>
+  <div class="anggota-grid" id="anggota-grid"></div>
+</div>
+
+<!-- IURAN WAJIB -->
+<div id="page-iuran" class="page">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="page-title">Iuran Wajib</div>
+      <div class="page-sub">Sumber dana OPEX operasional · Rp 80.000/bulan/anggota</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-iuran')">+ Input Iuran</button>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-cell"><div class="s-label">Terkumpul Mei</div><div class="s-val" style="color:var(--accent)">Rp 3.360.000</div></div>
+    <div class="summary-cell"><div class="s-label">Target (50 × 80rb)</div><div class="s-val">Rp 4.000.000</div></div>
+    <div class="summary-cell"><div class="s-label">Sudah Bayar</div><div class="s-val" style="color:var(--blue)">42 Anggota</div></div>
+    <div class="summary-cell"><div class="s-label">Belum Bayar</div><div class="s-val" style="color:var(--red)">8 Anggota</div></div>
+    <div class="summary-cell"><div class="s-label">Saldo Kas</div><div class="s-val" style="color:var(--amber)">Rp 12.400.000</div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'tab-iuran-list')">Riwayat Iuran</div>
+    <div class="tab" onclick="switchTab(this,'tab-iuran-tunggak')">Daftar Tunggakan</div>
+  </div>
+
+  <div id="tab-iuran-list" class="card">
+    <table>
+      <thead><tr><th>Tgl Bayar</th><th>No</th><th>Anggota</th><th>Bulan</th><th>Jumlah</th><th>Metode</th><th>Ket</th></tr></thead>
+      <tbody id="iuran-tbody"></tbody>
+    </table>
+  </div>
+  <div id="tab-iuran-tunggak" class="card" style="display:none">
+    <table>
+      <thead><tr><th>No</th><th>Anggota</th><th>HP</th><th>Bulan Tunggak</th><th>Total</th><th>Aksi</th></tr></thead>
+      <tbody id="tunggak-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SIMPANAN -->
+<div id="page-simpanan" class="page">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="page-title">Simpanan Anggota</div>
+      <div class="page-sub">Simpanan Wajib + Sukarela · Sumber dana pinjaman anggota</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-simpanan')">+ Input Simpanan</button>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-cell"><div class="s-label">Total Simpanan Wajib</div><div class="s-val" style="color:var(--blue)">Rp 28.500.000</div></div>
+    <div class="summary-cell"><div class="s-label">Total Simpanan Sukarela</div><div class="s-val" style="color:var(--teal)">Rp 19.300.000</div></div>
+    <div class="summary-cell"><div class="s-label">Dipinjamkan</div><div class="s-val" style="color:var(--amber)">Rp 18.500.000</div></div>
+    <div class="summary-cell"><div class="s-label">Saldo Tersedia</div><div class="s-val" style="color:var(--accent)">Rp 29.300.000</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Rekap Simpanan per Anggota</div>
+      <input type="text" placeholder="Cari anggota..." id="search-simpanan" oninput="filterSimpanan()" style="width:220px;padding:6px 10px;font-size:12px">
+    </div>
+    <table>
+      <thead><tr><th>No</th><th>Nama Anggota</th><th>Simpanan Wajib</th><th>Simpanan Sukarela</th><th>Total</th><th>Dipinjam</th><th>Saldo Bersih</th></tr></thead>
+      <tbody id="simpanan-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PINJAMAN -->
+<div id="page-pinjaman" class="page">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="page-title">Pinjaman Anggota</div>
+      <div class="page-sub">Sumber dana: Simpanan Wajib & Sukarela · Jasa 1% flat per bulan</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-pinjaman')">+ Input Pinjaman</button>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-cell"><div class="s-label">Pinjaman Aktif</div><div class="s-val" style="color:var(--amber)">12 Kasus</div></div>
+    <div class="summary-cell"><div class="s-label">Total Beredar</div><div class="s-val" style="color:var(--red)">Rp 18.500.000</div></div>
+    <div class="summary-cell"><div class="s-label">Cicilan Bulan Ini</div><div class="s-val">Rp 2.750.000</div></div>
+    <div class="summary-cell"><div class="s-label">Jasa Masuk</div><div class="s-val" style="color:var(--accent)">Rp 185.000</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Daftar Pinjaman Aktif</div></div>
+    <table>
+      <thead><tr><th>No</th><th>Anggota</th><th>Pokok Pinjam</th><th>Tgl Cair</th><th>Tenor</th><th>Sisa</th><th>Cicilan/Bln</th><th>Status</th><th>Aksi</th></tr></thead>
+      <tbody id="pinjaman-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PENGELUARAN OPEX -->
+<div id="page-pengeluaran" class="page">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="page-title">Pengeluaran OPEX</div>
+      <div class="page-sub">Operasional Forum · Sumber: Kas Iuran Wajib</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-opex')">+ Catat Pengeluaran</button>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-cell"><div class="s-label">OPEX Bulan Ini</div><div class="s-val" style="color:var(--red)">Rp 3.960.000</div></div>
+    <div class="summary-cell"><div class="s-label">OPEX YTD 2025</div><div class="s-val">Rp 18.240.000</div></div>
+    <div class="summary-cell"><div class="s-label">Sisa Kas Iuran</div><div class="s-val" style="color:var(--accent)">Rp 12.400.000</div></div>
+    <div class="summary-cell"><div class="s-label">Kategori Terbesar</div><div class="s-val">Perawatan Pipa</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Riwayat Pengeluaran OPEX</div></div>
+    <table>
+      <thead><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Jumlah</th><th>Bukti</th><th>Diinput oleh</th></tr></thead>
+      <tbody id="opex-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- LAPORAN -->
+<div id="page-laporan" class="page">
+  <div class="page-header">
+    <div class="page-title">Laporan Keuangan</div>
+    <div class="page-sub">Cetak atau ekspor laporan per periode</div>
+  </div>
+  <div class="grid-3" style="margin-bottom:20px">
+    <div class="card" style="cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'" onclick="cetakLaporan('neraca')">
+      <div class="card-body" style="text-align:center;padding:28px 20px">
+        <div style="font-size:36px;margin-bottom:10px">📊</div>
+        <div style="font-weight:700;font-size:14px">Neraca Keuangan</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Posisi kas, simpanan & pinjaman</div>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'" onclick="cetakLaporan('arus')">
+      <div class="card-body" style="text-align:center;padding:28px 20px">
+        <div style="font-size:36px;margin-bottom:10px">💹</div>
+        <div style="font-weight:700;font-size:14px">Laporan Arus Kas</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Pemasukan & pengeluaran</div>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'" onclick="cetakLaporan('anggota')">
+      <div class="card-body" style="text-align:center;padding:28px 20px">
+        <div style="font-size:36px;margin-bottom:10px">👤</div>
+        <div style="font-weight:700;font-size:14px">Laporan per Anggota</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Simpanan, pinjaman & iuran</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Laporan Keuangan Bulanan — Mei 2025</div>
+      <div style="display:flex;gap:8px">
+        <select style="width:auto;padding:5px 10px;font-size:12px">
+          <option>Mei 2025</option><option>April 2025</option><option>Maret 2025</option>
+        </select>
+        <button class="btn btn-outline btn-sm">🖨️ Cetak PDF</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <table style="font-size:13px">
+        <tbody>
+          <tr style="background:#f7fbf8"><td colspan="3" style="padding:10px 14px;font-weight:700;color:var(--accent)">A. KAS IURAN WAJIB</td></tr>
+          <tr><td style="padding:8px 14px;color:var(--muted)">Saldo Awal</td><td></td><td style="padding:8px 14px;text-align:right">Rp 11.200.000</td></tr>
+          <tr><td style="padding:8px 14px;color:var(--muted)">Iuran Masuk</td><td></td><td style="padding:8px 14px;text-align:right">Rp 3.360.000</td></tr>
+          <tr><td style="padding:8px 14px;color:var(--muted)">Pengeluaran OPEX</td><td></td><td style="padding:8px 14px;text-align:right;color:var(--red)">(Rp 3.960.000)</td></tr>
+          <tr style="background:#f7fbf8"><td colspan="2" style="padding:8px 14px;font-weight:700">Saldo Akhir Kas</td><td style="padding:8px 14px;text-align:right;font-weight:700;color:var(--accent)">Rp 10.600.000</td></tr>
+          <tr><td colspan="3" style="padding:14px 14px 4px;font-weight:700;color:var(--blue)">B. KAS SIMPANAN</td></tr>
+          <tr><td style="padding:8px 14px;color:var(--muted)">Simpanan Wajib Masuk</td><td></td><td style="padding:8px 14px;text-align:right">Rp 1.750.000</td></tr>
+          <tr><td style="padding:8px 14px;color:var(--muted)">Simpanan Sukarela Masuk</td><td></td><td style="padding:8px 14px;text-align:right">Rp 900.000</td></tr>
+          <tr><td style="padding:8px 14px;color:var(--muted)">Pinjaman Dicairkan</td><td></td><td style="padding:8px 14px;text-align:right;color:var(--red)">(Rp 3.000.000)</td></tr>
+          <tr><td style="padding:8px 14px;color:var(--muted)">Cicilan Diterima</td><td></td><td style="padding:8px 14px;text-align:right">Rp 2.750.000</td></tr>
+          <tr><td style="padding:8px 14px;color:var(--muted)">Jasa Pinjaman Masuk</td><td></td><td style="padding:8px 14px;text-align:right">Rp 185.000</td></tr>
+          <tr style="background:#f7fbf8"><td colspan="2" style="padding:10px 14px;font-weight:700">Saldo Bersih Simpanan</td><td style="padding:10px 14px;text-align:right;font-weight:700;color:var(--blue)">Rp 47.800.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP BOT -->
+<div id="page-wabot" class="page">
+  <div class="page-header">
+    <div class="page-title">WhatsApp Bot (Baileys)</div>
+    <div class="page-sub">Anggota dapat menanyakan info keuangan mereka via WhatsApp secara real-time</div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-header"><div class="card-title">Status Bot</div></div>
+        <div class="card-body">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+            <div style="width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #bbf7d0"></div>
+            <span style="font-weight:600;font-size:14px">Bot Aktif</span>
+            <span class="pill pill-green">+62 821-xxxx-xxxx</span>
+          </div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.7">
+            Bot terhubung ke nomor WhatsApp pengurus.<br>
+            Anggota dapat mengirim perintah kapan saja.
+          </div>
+          <div style="margin-top:16px">
+            <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">Perintah yang Tersedia</div>
+            <div style="font-family:'DM Mono',monospace;font-size:12px;line-height:2">
+              <span style="color:var(--accent)">cek simpanan</span> — lihat total simpanan saya<br>
+              <span style="color:var(--accent)">cek pinjaman</span> — sisa pinjaman & cicilan<br>
+              <span style="color:var(--accent)">cek iuran</span> — status iuran bulan ini<br>
+              <span style="color:var(--accent)">tagihan bulan ini</span> — total kewajiban<br>
+              <span style="color:var(--accent)">riwayat</span> — transaksi 3 bulan terakhir<br>
+              <span style="color:var(--accent)">menu</span> — daftar semua perintah
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Setup & Konfigurasi Baileys</div></div>
+        <div class="card-body">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Jalankan di VPS / server lokal:</div>
+          <pre style="background:#1a2e22;color:#a3e6b8;padding:14px;border-radius:8px;font-size:11.5px;overflow-x:auto;font-family:'DM Mono',monospace;line-height:1.7">npm install @whiskeysockets/baileys
+node bot/index.js</pre>
+          <div style="font-size:12px;color:var(--muted);margin-top:12px">Bot membaca data dari Google Sheets via API key. Scan QR saat pertama kali setup.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title">Simulasi Chat Bot</div></div>
+      <div class="card-body" style="padding:12px">
+        <div class="wa-preview" id="wa-preview">
+          <div class="wa-bubble">
+            Selamat datang di SIDARSIH 💧<br>
+            Ketik <strong>menu</strong> untuk daftar perintah.
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <input type="text" id="wa-input" placeholder="Ketik perintah..." style="flex:1;font-size:13px" onkeydown="if(event.key==='Enter')sendWA()">
+          <button class="btn btn-primary" onclick="sendWA()">Kirim</button>
+        </div>
+        <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
+          <button class="btn btn-outline btn-sm" onclick="quickWA('cek simpanan')">cek simpanan</button>
+          <button class="btn btn-outline btn-sm" onclick="quickWA('cek pinjaman')">cek pinjaman</button>
+          <button class="btn btn-outline btn-sm" onclick="quickWA('cek iuran')">cek iuran</button>
+          <button class="btn btn-outline btn-sm" onclick="quickWA('menu')">menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PENGATURAN -->
+<div id="page-pengaturan" class="page">
+  <div class="page-header"><div class="page-title">Pengaturan</div><div class="page-sub">Konfigurasi sistem SIDARSIH</div></div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Ketentuan Iuran & Simpanan</div></div>
+      <div class="card-body">
+        <div class="form-group"><label>Iuran Wajib per Bulan (Rp)</label><input type="number" value="80000"></div>
+        <div class="form-group"><label>Simpanan Wajib per Bulan (Rp)</label><input type="number" value="35000"></div>
+        <div class="form-group"><label>Jasa Pinjaman per Bulan (%)</label><input type="number" value="1" step="0.1"></div>
+        <div class="form-group"><label>Maksimal Pinjaman dari Simpanan (%)</label><input type="number" value="80"></div>
+        <button class="btn btn-primary">Simpan Pengaturan</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Integrasi Google Sheets</div></div>
+      <div class="card-body">
+        <div class="form-group"><label>Spreadsheet ID</label><input type="text" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms"></div>
+        <div class="form-group"><label>API Key / Service Account JSON</label><textarea rows="3" placeholder="Paste service account JSON di sini..."></textarea></div>
+        <div class="form-group"><label>Sheet Utama (nama tab)</label><input type="text" value="Transaksi"></div>
+        <button class="btn btn-primary">Sambungkan</button>
+        <button class="btn btn-outline" style="margin-left:8px">Test Koneksi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+
+<!-- IMPORT EXCEL -->
+<div id="page-import" class="page">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="page-title">Import Data Excel</div>
+      <div class="page-sub">Upload data backdate 2023–2025 dari file Excel · Format template tersedia untuk diunduh</div>
+    </div>
+    <a href="#" id="btn-download-tpl" class="btn btn-outline" onclick="downloadTemplate()">⬇ Download Template Excel</a>
+  </div>
+
+  <!-- Step indicator -->
+  <div class="step-indicator">
+    <div class="step active" id="step1"><div class="step-num">1</div> Upload File</div>
+    <div class="step-line" id="line12"></div>
+    <div class="step" id="step2"><div class="step-num">2</div> Preview & Validasi</div>
+    <div class="step-line" id="line23"></div>
+    <div class="step" id="step3"><div class="step-num">3</div> Konfirmasi Import</div>
+    <div class="step-line" id="line34"></div>
+    <div class="step" id="step4"><div class="step-num">4</div> Selesai</div>
+  </div>
+
+  <!-- Step 1: Drop zone -->
+  <div id="import-step1">
+    <div class="drop-zone" id="drop-zone">
+      <input type="file" id="file-input" accept=".xlsx,.xls,.csv" onchange="handleFileSelect(this.files[0])">
+      <span class="drop-icon">📂</span>
+      <div class="drop-title">Drag & Drop file Excel di sini</div>
+      <div class="drop-sub">atau klik untuk pilih file · Format: .xlsx, .xls, .csv</div>
+      <div style="margin-top:16px;font-size:12px;color:var(--muted)">
+        Sheet yang didukung: <strong>Iuran Wajib</strong> · <strong>Simpanan</strong> · <strong>Pinjaman</strong> · <strong>Cicilan Pinjaman</strong> · <strong>Pengeluaran OPEX</strong>
+      </div>
+    </div>
+    <div style="margin-top:20px;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:12px">
+      <div style="font-weight:700;font-size:13px;margin-bottom:10px">📋 Format Kolom yang Diperlukan</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:var(--muted);line-height:1.8">
+        <div><strong style="color:var(--text)">Iuran Wajib:</strong> Tanggal · No Anggota · Nama · Bulan Iuran · Jumlah · Metode</div>
+        <div><strong style="color:var(--text)">Simpanan:</strong> Tanggal · No Anggota · Nama · Jenis Simpanan · Jumlah · Metode</div>
+        <div><strong style="color:var(--text)">Pinjaman:</strong> Tgl Cair · No Anggota · Nama · Pokok · Tenor · Jasa%</div>
+        <div><strong style="color:var(--text)">Cicilan:</strong> Tgl Bayar · No Anggota · Nama · Jml Pokok · Jml Jasa · Total</div>
+        <div><strong style="color:var(--text)">OPEX:</strong> Tanggal · Kategori · Keterangan · Jumlah · Bukti · Diinput oleh</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Preview -->
+  <div id="import-step2" style="display:none">
+    <div class="import-progress" id="import-progress">
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px" id="progress-label">Membaca file...</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    </div>
+
+    <div id="import-summary-wrap" class="import-summary" style="display:none">
+      <div class="import-sum-card"><div class="is-num" id="sum-iuran">0</div><div class="is-lbl">Baris Iuran</div></div>
+      <div class="import-sum-card"><div class="is-num" id="sum-simpanan">0</div><div class="is-lbl">Baris Simpanan</div></div>
+      <div class="import-sum-card"><div class="is-num" id="sum-pinjaman">0</div><div class="is-lbl">Baris Pinjaman</div></div>
+      <div class="import-sum-card"><div class="is-num" id="sum-cicilan">0</div><div class="is-lbl">Baris Cicilan</div></div>
+      <div class="import-sum-card"><div class="is-num" id="sum-opex">0</div><div class="is-lbl">Baris OPEX</div></div>
+    </div>
+
+    <div id="preview-area">
+      <div class="sheet-tabs" id="sheet-tabs"></div>
+      <div class="preview-table-wrap"><table id="preview-table"><thead></thead><tbody></tbody></table></div>
+      <div class="import-log" id="import-log">// Log validasi akan muncul di sini...</div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:16px;align-items:center">
+      <button class="btn btn-outline" onclick="resetImport()">← Ulangi Upload</button>
+      <div style="flex:1;font-size:12px;color:var(--muted)" id="val-summary"></div>
+      <button class="btn btn-primary" id="btn-confirm-import" onclick="confirmImport()">✓ Konfirmasi Import →</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Konfirmasi -->
+  <div id="import-step3" style="display:none">
+    <div class="card" style="max-width:560px;margin:0 auto;text-align:center;padding:36px">
+      <div style="font-size:52px;margin-bottom:12px">⚠️</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:20px;margin-bottom:8px">Konfirmasi Import Data</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.7">
+        Data berikut akan diimpor ke sistem SIDARSIH.<br>
+        Aksi ini <strong>tidak dapat dibatalkan</strong>. Pastikan data sudah benar.
+      </div>
+      <div id="confirm-detail" style="background:#f7fbf8;border-radius:10px;padding:16px;margin-bottom:24px;font-size:13px;text-align:left;line-height:2"></div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button class="btn btn-outline" onclick="goToStep(2)">← Kembali</button>
+        <button class="btn btn-primary" onclick="doImport()" style="background:var(--accent)">🚀 Import Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: Done -->
+  <div id="import-step4" style="display:none">
+    <div class="card" style="max-width:560px;margin:0 auto;text-align:center;padding:48px">
+      <div style="font-size:64px;margin-bottom:16px">✅</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;color:var(--accent)">Import Berhasil!</div>
+      <div id="done-detail" style="font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.8"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-outline" onclick="showPage('dashboard',null);resetImport()">📊 Lihat Dashboard</button>
+        <button class="btn btn-outline" onclick="resetImport()">📥 Import File Lagi</button>
+        <button class="btn btn-primary" onclick="showPage('laporan',null)">📋 Lihat Laporan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<!-- Modal Anggota -->
+<div class="modal-overlay" id="modal-anggota">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Tambah Anggota Baru</div><button class="modal-close" onclick="closeModal('modal-anggota')">×</button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Nomor Anggota</label><input type="text" placeholder="A-051" id="f-ano"></div>
+        <div class="form-group"><label>Status</label><select id="f-astat"><option>Aktif</option><option>Tidak Aktif</option></select></div>
+      </div>
+      <div class="form-group"><label>Nama Lengkap</label><input type="text" placeholder="Nama anggota" id="f-aname"></div>
+      <div class="form-row">
+        <div class="form-group"><label>No. WhatsApp</label><input type="text" placeholder="628xxxx" id="f-ahp"></div>
+        <div class="form-group"><label>Alamat RT/RW</label><input type="text" placeholder="RT 03/RW 07" id="f-aalamat"></div>
+      </div>
+      <div class="form-group"><label>Tanggal Bergabung</label><input type="date" id="f-atgl"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-anggota')">Batal</button>
+      <button class="btn btn-primary" onclick="tambahAnggota()">Simpan Anggota</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Iuran -->
+<div class="modal-overlay" id="modal-iuran">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Input Pembayaran Iuran</div><button class="modal-close" onclick="closeModal('modal-iuran')">×</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Anggota</label><select id="f-ianggota"><option value="">— Pilih Anggota —</option></select></div>
+      <div class="form-row">
+        <div class="form-group"><label>Bulan Iuran</label><input type="month" id="f-ibulan" value="2025-05"></div>
+        <div class="form-group"><label>Jumlah (Rp)</label><input type="number" id="f-ijml" value="80000"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Tanggal Bayar</label><input type="date" id="f-itgl"></div>
+        <div class="form-group"><label>Metode</label><select id="f-imetode"><option>Tunai</option><option>Transfer</option><option>QRIS</option></select></div>
+      </div>
+      <div class="form-group"><label>Keterangan</label><input type="text" placeholder="Opsional..."></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-iuran')">Batal</button>
+      <button class="btn btn-primary" onclick="tambahIuran()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Simpanan -->
+<div class="modal-overlay" id="modal-simpanan">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Input Simpanan</div><button class="modal-close" onclick="closeModal('modal-simpanan')">×</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Anggota</label><select id="f-sanggota"><option value="">— Pilih Anggota —</option></select></div>
+      <div class="form-row">
+        <div class="form-group"><label>Jenis Simpanan</label><select id="f-sjenis"><option>Simpanan Wajib</option><option>Simpanan Sukarela</option></select></div>
+        <div class="form-group"><label>Jumlah (Rp)</label><input type="number" id="f-sjml" value="35000"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Tanggal</label><input type="date" id="f-stgl"></div>
+        <div class="form-group"><label>Metode</label><select><option>Tunai</option><option>Transfer</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-simpanan')">Batal</button>
+      <button class="btn btn-primary" onclick="tambahSimpanan()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Pinjaman -->
+<div class="modal-overlay" id="modal-pinjaman">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Input Pengajuan Pinjaman</div><button class="modal-close" onclick="closeModal('modal-pinjaman')">×</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Anggota</label><select id="f-panggota"><option value="">— Pilih Anggota —</option></select></div>
+      <div class="form-row">
+        <div class="form-group"><label>Jumlah Pinjaman (Rp)</label><input type="number" id="f-ppokok" placeholder="1000000" oninput="hitungCicilan()"></div>
+        <div class="form-group"><label>Tenor (Bulan)</label><select id="f-ptenor" onchange="hitungCicilan()">
+          <option value="3">3 Bulan</option><option value="6" selected>6 Bulan</option>
+          <option value="12">12 Bulan</option><option value="18">18 Bulan</option>
+        </select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Tanggal Cair</label><input type="date" id="f-ptgl"></div>
+        <div class="form-group"><label>Jasa/Bulan</label><input type="text" id="f-pjasa" readonly placeholder="otomatis" style="background:#f7fbf8"></div>
+      </div>
+      <div id="cicilan-preview" style="background:#f0f9f4;border:1px solid #a7d7b8;border-radius:8px;padding:12px;font-size:13px;margin-top:4px;display:none">
+        Cicilan per bulan: <strong id="cicilan-val">-</strong> (pokok + jasa)
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-pinjaman')">Batal</button>
+      <button class="btn btn-primary" onclick="tambahPinjaman()">Cairkan Pinjaman</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal OPEX -->
+<div class="modal-overlay" id="modal-opex">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Catat Pengeluaran OPEX</div><button class="modal-close" onclick="closeModal('modal-opex')">×</button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Tanggal</label><input type="date" id="f-otgl"></div>
+        <div class="form-group"><label>Kategori</label>
+          <select id="f-ocat">
+            <option>Perawatan Pipa</option><option>Listrik Pompa</option>
+            <option>Admin & ATK</option><option>Transportasi</option>
+            <option>Perbaikan Instalasi</option><option>Lainnya</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Keterangan</label><input type="text" id="f-oket" placeholder="Detail pengeluaran..."></div>
+      <div class="form-row">
+        <div class="form-group"><label>Jumlah (Rp)</label><input type="number" id="f-ojml" placeholder="500000"></div>
+        <div class="form-group"><label>Diinput oleh</label><input type="text" id="f-oby" placeholder="Nama pengurus"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-opex')">Batal</button>
+      <button class="btn btn-primary" onclick="tambahOpex()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA =====
+const ANGGOTA_NAMES = [
+  'Bapak Suharto','Ibu Winarti','Bapak Joko Santoso','Ibu Sri Mulyani','Bapak Hendra W',
+  'Ibu Fatimah','Bapak Dedi Kurniawan','Ibu Ratna S','Bapak Agus Triyono','Ibu Siti Maryam',
+  'Bapak Bambang P','Ibu Lestari','Bapak Eko Prasetyo','Ibu Dewi Rahayu','Bapak Rudi Hartono',
+  'Ibu Ani Kusuma','Bapak Sarjono','Ibu Puji Astuti','Bapak Wahyu Utomo','Ibu Ningsih',
+  'Bapak Teguh S','Ibu Mariana','Bapak Iskandar','Ibu Partini','Bapak Sutrisno',
+  'Ibu Yuni Astuti','Bapak Farid M','Ibu Komariah','Bapak Hendri W','Ibu Sumiati',
+  'Bapak Zainal A','Ibu Mulyati','Bapak Priyono','Ibu Tarwati','Bapak Sugiono',
+  'Ibu Endang S','Bapak Hariyanto','Ibu Jumiyati','Bapak Rohman','Ibu Sriyatun',
+  'Bapak Suparman','Ibu Lastri','Bapak Widodo','Ibu Ngatini','Bapak Maryono',
+  'Ibu Supartini','Bapak Slamet R','Ibu Rusmini','Bapak Triyono','Ibu Giyarti'
+];
+
+let anggotaData = ANGGOTA_NAMES.map((n,i)=>({
+  no: `A-${String(i+1).padStart(3,'0')}`,
+  nama: n,
+  hp: `6281${String(Math.floor(Math.random()*9e8)+1e8)}`,
+  alamat: `RT 0${Math.ceil((i+1)/10)}/RW 0${Math.ceil((i+1)/20)+1}`,
+  status: i < 42 ? 'aktif' : (i < 47 ? 'tunggak' : 'pinjam'),
+  sw: 35000*(i+1)*Math.ceil(Math.random()*18+6),
+  ss: Math.floor(Math.random()*3)*100000 + Math.floor(Math.random()*500000),
+  pinjaman: i<12 ? Math.floor(Math.random()*3+1)*500000 : 0,
+}));
+
+let iuranData = [];
+let simpananData = [];
+let pinjamanData = [];
+let opexData = [];
+
+// Seed sample data
+const months = ['2025-01','2025-02','2025-03','2025-04','2025-05'];
+const methodMap = ['Tunai','Transfer','QRIS'];
+
+// Iuran seed
+for(let m of months){
+  for(let i=0;i<(m==='2025-05'?42:50);i++){
+    iuranData.push({
+      tgl: m+'-'+String(Math.floor(Math.random()*5)+1).padStart(2,'0'),
+      no: anggotaData[i].no,
+      nama: anggotaData[i].nama,
+      bulan: m,
+      jml: 80000,
+      metode: methodMap[Math.floor(Math.random()*3)],
+      ket: ''
+    });
+  }
+}
+
+// Opex seed
+const opexCat = ['Perawatan Pipa','Listrik Pompa','Admin & ATK','Transportasi','Lainnya'];
+const opexKet = ['Ganti sambungan bocor RT02','Tagihan PLN Mei','Fotokopi formulir','Beli BBM survey','Operasional rapat','Klem pipa PVC','Tagihan listrik pompa','Alat tulis kantor'];
+for(let i=0;i<20;i++){
+  opexData.push({
+    tgl: months[Math.floor(i/4)]+'-'+String(Math.floor(Math.random()*25)+1).padStart(2,'0'),
+    cat: opexCat[Math.floor(Math.random()*opexCat.length)],
+    ket: opexKet[Math.floor(Math.random()*opexKet.length)],
+    jml: (Math.floor(Math.random()*20)+1)*50000,
+    bukti: Math.random()>0.4?'✓ Ada':'—',
+    by: ['Pak Suharto','Pak Joko','Bu Winarti'][Math.floor(Math.random()*3)]
+  });
+}
+
+// Pinjaman seed
+for(let i=0;i<12;i++){
+  const pokok = (Math.floor(Math.random()*3)+1)*500000;
+  const tenor = [3,6,12][Math.floor(Math.random()*3)];
+  const sisa = Math.floor(Math.random()*(tenor-1))+1;
+  pinjamanData.push({
+    no: anggotaData[i].no,
+    nama: anggotaData[i].nama,
+    pokok,
+    tgl: '2025-0'+String(Math.ceil((i+1)/4))+'-01',
+    tenor,
+    sisa,
+    status: sisa > 1 ? 'Berjalan' : 'Hampir Lunas'
+  });
+}
+
+// ===== RENDER =====
+function fmt(n){ return 'Rp '+n.toLocaleString('id-ID'); }
+
+function renderAnggota(list){
+  const g = document.getElementById('anggota-grid');
+  g.innerHTML = (list||anggotaData).map(a=>`
+    <div class="anggota-card">
+      <div class="anggota-no">${a.no}</div>
+      <div class="anggota-name">${a.nama}</div>
+      <div class="anggota-hp">📱 ${a.hp}</div>
+      <div class="anggota-hp">🏠 ${a.alamat}</div>
+      <div class="anggota-badges">
+        ${a.status==='aktif'?'<span class="pill pill-green">Aktif</span>':a.status==='tunggak'?'<span class="pill pill-amber">Tunggakan</span>':'<span class="pill pill-blue">Meminjam</span>'}
+      </div>
+    </div>`).join('');
+}
+
+function filterAnggota(){
+  const q = document.getElementById('search-anggota').value.toLowerCase();
+  const s = document.getElementById('filter-status').value;
+  renderAnggota(anggotaData.filter(a=>
+    (a.nama.toLowerCase().includes(q)||a.hp.includes(q)||a.no.toLowerCase().includes(q)) &&
+    (s===''||a.status===s)
+  ));
+}
+
+function filterSimpanan(){
+  const q = document.getElementById('search-simpanan').value.toLowerCase();
+  renderSimpanan(anggotaData.filter(a=>a.nama.toLowerCase().includes(q)));
+}
+
+function renderSimpanan(list){
+  document.getElementById('simpanan-tbody').innerHTML=(list||anggotaData).map((a,i)=>`
+    <tr>
+      <td>${a.no}</td>
+      <td><strong>${a.nama}</strong></td>
+      <td style="color:var(--blue)">${fmt(a.sw)}</td>
+      <td style="color:var(--teal)">${fmt(a.ss)}</td>
+      <td><strong>${fmt(a.sw+a.ss)}</strong></td>
+      <td style="color:var(--amber)">${a.pinjaman>0?fmt(a.pinjaman):'—'}</td>
+      <td style="color:var(--accent);font-weight:600">${fmt(a.sw+a.ss-a.pinjaman)}</td>
+    </tr>`).join('');
+}
+
+function renderIuran(){
+  const recent = iuranData.slice(-20).reverse();
+  document.getElementById('iuran-tbody').innerHTML = recent.map((d,i)=>`
+    <tr>
+      <td>${d.tgl}</td><td><span class="pill pill-green">${d.no}</span></td>
+      <td>${d.nama}</td><td>${d.bulan}</td>
+      <td style="font-weight:600">${fmt(d.jml)}</td>
+      <td>${d.metode}</td><td style="color:var(--muted)">${d.ket||'—'}</td>
+    </tr>`).join('');
+
+  // Tunggak
+  const tunggak = anggotaData.slice(42,50).map(a=>({
+    no:a.no,nama:a.nama,hp:a.hp,
+    bulan:'April & Mei 2025',
+    total: fmt(160000)
+  }));
+  document.getElementById('tunggak-tbody').innerHTML = tunggak.map(t=>`
+    <tr>
+      <td>${t.no}</td><td><strong>${t.nama}</strong></td>
+      <td style="color:var(--muted);font-size:12px">${t.hp}</td>
+      <td><span class="pill pill-amber">${t.bulan}</span></td>
+      <td style="color:var(--red);font-weight:600">${t.total}</td>
+      <td><button class="btn btn-outline btn-sm" onclick="showToast('Reminder WA dikirim ke '+t.nama)">📨 WA Reminder</button></td>
+    </tr>`).join('');
+}
+
+function renderPinjaman(){
+  document.getElementById('pinjaman-tbody').innerHTML = pinjamanData.map((p,i)=>{
+    const jasa = Math.round(p.pokok*0.01);
+    const cicilan = Math.round(p.pokok/p.tenor)+jasa;
+    return `<tr>
+      <td>${anggotaData[i].no}</td>
+      <td><strong>${p.nama}</strong></td>
+      <td>${fmt(p.pokok)}</td>
+      <td>${p.tgl}</td>
+      <td>${p.tenor} bln</td>
+      <td><strong>${p.sisa} bln</strong></td>
+      <td>${fmt(cicilan)}</td>
+      <td><span class="pill ${p.status==='Hampir Lunas'?'pill-green':'pill-amber'}">${p.status}</span></td>
+      <td><button class="btn btn-outline btn-sm" onclick="showToast('Input cicilan untuk '+p.nama)">+ Cicilan</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderOpex(){
+  document.getElementById('opex-tbody').innerHTML = opexData.slice().reverse().map(o=>`
+    <tr>
+      <td>${o.tgl}</td>
+      <td><span class="pill pill-blue">${o.cat}</span></td>
+      <td>${o.ket}</td>
+      <td style="color:var(--red);font-weight:600">${fmt(o.jml)}</td>
+      <td>${o.bukti}</td>
+      <td style="color:var(--muted)">${o.by}</td>
+    </tr>`).join('');
+}
+
+function renderRecentTx(){
+  const recent = iuranData.slice(-6).reverse();
+  document.getElementById('recent-tx').innerHTML = recent.map(d=>`
+    <tr>
+      <td>${d.tgl}</td>
+      <td>${d.nama}</td>
+      <td><span class="pill pill-green">Iuran Wajib</span></td>
+      <td>${d.metode}</td>
+      <td style="font-weight:600;color:var(--accent)">${fmt(d.jml)}</td>
+      <td><span class="pill pill-green">Lunas</span></td>
+    </tr>`).join('');
+}
+
+function populateSelects(){
+  const opts = anggotaData.map(a=>`<option value="${a.no}">${a.no} - ${a.nama}</option>`).join('');
+  ['f-ianggota','f-sanggota','f-panggota'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.innerHTML = '<option value="">— Pilih Anggota —</option>'+opts;
+  });
+}
+
+// ===== NAVIGATION =====
+function showPage(id, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+  if(el) el.classList.add('active');
+}
+
+function switchTab(el, targetId){
+  el.closest('.page').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const page = el.closest('.page');
+  page.querySelectorAll('[id^="tab-"]').forEach(t=>{
+    t.style.display = t.id===targetId ? '' : 'none';
+  });
+}
+
+// ===== MODALS =====
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+});
+
+// ===== ACTIONS =====
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = '✓ '+msg;
+  t.style.display = 'block';
+  setTimeout(()=>t.style.display='none', 2500);
+}
+
+function tambahAnggota(){
+  const nama = document.getElementById('f-aname').value.trim();
+  if(!nama){ alert('Nama wajib diisi'); return; }
+  const no = document.getElementById('f-ano').value||`A-${String(anggotaData.length+1).padStart(3,'0')}`;
+  anggotaData.push({no,nama,hp:document.getElementById('f-ahp').value,alamat:document.getElementById('f-aalamat').value,status:'aktif',sw:0,ss:0,pinjaman:0});
+  renderAnggota();
+  closeModal('modal-anggota');
+  showToast('Anggota '+nama+' berhasil ditambahkan');
+}
+
+function tambahIuran(){
+  const a = document.getElementById('f-ianggota').value;
+  if(!a){ alert('Pilih anggota'); return; }
+  const ag = anggotaData.find(x=>x.no===a);
+  iuranData.push({tgl:document.getElementById('f-itgl').value||new Date().toISOString().slice(0,10),no:a,nama:ag.nama,bulan:document.getElementById('f-ibulan').value,jml:parseInt(document.getElementById('f-ijml').value)||80000,metode:document.getElementById('f-imetode').value,ket:''});
+  renderIuran(); renderRecentTx();
+  closeModal('modal-iuran');
+  showToast('Iuran '+ag.nama+' berhasil dicatat');
+}
+
+function tambahSimpanan(){
+  const a = document.getElementById('f-sanggota').value;
+  if(!a){ alert('Pilih anggota'); return; }
+  const ag = anggotaData.find(x=>x.no===a);
+  const jenis = document.getElementById('f-sjenis').value;
+  const jml = parseInt(document.getElementById('f-sjml').value)||35000;
+  if(jenis==='Simpanan Wajib') ag.sw+=jml; else ag.ss+=jml;
+  renderSimpanan();
+  closeModal('modal-simpanan');
+  showToast('Simpanan '+ag.nama+' berhasil dicatat');
+}
+
+function hitungCicilan(){
+  const p = parseInt(document.getElementById('f-ppokok').value)||0;
+  const t = parseInt(document.getElementById('f-ptenor').value)||6;
+  if(p>0){
+    const jasa = Math.round(p*0.01);
+    const cicilan = Math.round(p/t)+jasa;
+    document.getElementById('f-pjasa').value = fmt(jasa);
+    document.getElementById('cicilan-val').textContent = fmt(cicilan);
+    document.getElementById('cicilan-preview').style.display='block';
+  }
+}
+
+function tambahPinjaman(){
+  const a = document.getElementById('f-panggota').value;
+  if(!a){ alert('Pilih anggota'); return; }
+  const ag = anggotaData.find(x=>x.no===a);
+  const pokok = parseInt(document.getElementById('f-ppokok').value)||0;
+  if(!pokok){ alert('Isi jumlah pinjaman'); return; }
+  const tenor = parseInt(document.getElementById('f-ptenor').value);
+  const maxPinjam = (ag.sw+ag.ss)*0.8;
+  if(pokok>maxPinjam){ alert(`Maksimal pinjaman: ${fmt(Math.floor(maxPinjam))} (80% dari simpanan)`); return; }
+  ag.pinjaman+=pokok;
+  pinjamanData.push({no:ag.no,nama:ag.nama,pokok,tgl:document.getElementById('f-ptgl').value||new Date().toISOString().slice(0,10),tenor,sisa:tenor,status:'Berjalan'});
+  renderPinjaman(); renderSimpanan();
+  closeModal('modal-pinjaman');
+  showToast('Pinjaman '+fmt(pokok)+' untuk '+ag.nama+' dicairkan');
+}
+
+function tambahOpex(){
+  const tgl = document.getElementById('f-otgl').value||new Date().toISOString().slice(0,10);
+  const jml = parseInt(document.getElementById('f-ojml').value)||0;
+  if(!jml){ alert('Isi jumlah pengeluaran'); return; }
+  opexData.push({tgl,cat:document.getElementById('f-ocat').value,ket:document.getElementById('f-oket').value,jml,bukti:'✓ Ada',by:document.getElementById('f-oby').value||'Admin'});
+  renderOpex();
+  closeModal('modal-opex');
+  showToast('Pengeluaran Rp '+jml.toLocaleString('id-ID')+' dicatat');
+}
+
+function cetakLaporan(type){
+  showToast('Membuka laporan '+type+'...');
+  setTimeout(()=>window.print(),300);
+}
+
+// ===== WHATSAPP BOT SIM =====
+const WA_RESPONSES = {
+  'menu': `*SIDARSIH Bot* 💧\n\nPerintah tersedia:\n• *cek simpanan*\n• *cek pinjaman*\n• *cek iuran*\n• *tagihan bulan ini*\n• *riwayat*`,
+  'cek simpanan': `*Simpanan Anda* (A-003)\n━━━━━━━━━━━━━\nSimpanan Wajib: Rp 2.450.000\nSimpanan Sukarela: Rp 750.000\n*Total: Rp 3.200.000*\n\nUpdate: 01 Mei 2025`,
+  'cek pinjaman': `*Status Pinjaman* (A-003)\n━━━━━━━━━━━━━\nPokok: Rp 1.500.000\nSisa: 4 bulan lagi\nCicilan/bln: Rp 265.000\nJatuh tempo: 1 setiap bulan`,
+  'cek iuran': `*Status Iuran Mei 2025*\n━━━━━━━━━━━━━\n✅ Sudah LUNAS\nDibayar: 3 Mei 2025\nMetode: Transfer\nJumlah: Rp 80.000`,
+  'tagihan bulan ini': `*Tagihan Juni 2025*\n━━━━━━━━━━━━━\nIuran Wajib: Rp 80.000\nSimpanan Wajib: Rp 35.000\nCicilan Pinjaman: Rp 265.000\n━━━━━━━━━━━━━\n*Total: Rp 380.000*`,
+  'riwayat': `*Riwayat 3 Bulan Terakhir*\n━━━━━━━━━━━━━\n✅ Apr: Iuran Rp 80.000\n✅ Apr: Simpanan Rp 35.000\n✅ Mar: Iuran Rp 80.000\n✅ Mar: Simpanan Rp 35.000\n✅ Feb: Iuran Rp 80.000`
+};
+
+function sendWA(){
+  const inp = document.getElementById('wa-input');
+  const msg = inp.value.trim().toLowerCase();
+  if(!msg) return;
+  addWABubble(inp.value,'out');
+  inp.value='';
+  setTimeout(()=>{
+    const resp = WA_RESPONSES[msg]||'Perintah tidak dikenali. Ketik *menu* untuk daftar perintah.';
+    addWABubble(resp,'in');
+  },600);
+}
+
+function quickWA(cmd){ document.getElementById('wa-input').value=cmd; sendWA(); }
+
+function addWABubble(text,dir){
+  const time = new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  const pre = document.getElementById('wa-preview');
+  const d = document.createElement('div');
+  d.className = 'wa-bubble'+(dir==='out'?' out':'');
+  d.innerHTML = text.replace(/\*(.*?)\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')+`<div class="wa-time">${time}</div>`;
+  pre.appendChild(d);
+  pre.scrollTop=pre.scrollHeight;
+}
+
+// ===== INIT =====
+function init(){
+  renderAnggota();
+  renderIuran();
+  renderSimpanan();
+  renderPinjaman();
+  renderOpex();
+  renderRecentTx();
+  populateSelects();
+  document.getElementById('f-itgl').value = new Date().toISOString().slice(0,10);
+  document.getElementById('f-stgl').value = new Date().toISOString().slice(0,10);
+  document.getElementById('f-otgl').value = new Date().toISOString().slice(0,10);
+  document.getElementById('f-atgl').value = new Date().toISOString().slice(0,10);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+// ===== IMPORT MODULE =====
+let importedSheets = {};
+let parsedData = {};
+let currentSheet = '';
+let currentStep = 1;
+
+const SHEET_CONFIG = {
+  'Iuran Wajib':     { cols: ['Tanggal','No Anggota','Nama Anggota','Bulan Iuran','Jumlah (Rp)','Metode Bayar','Keterangan'], required: ['Tanggal','No Anggota','Jumlah (Rp)'] },
+  'Simpanan':        { cols: ['Tanggal','No Anggota','Nama Anggota','Jenis Simpanan','Jumlah (Rp)','Metode','Keterangan'], required: ['Tanggal','No Anggota','Jenis Simpanan','Jumlah (Rp)'] },
+  'Pinjaman':        { cols: ['Tanggal Cair','No Anggota','Nama Anggota','Pokok Pinjaman (Rp)','Tenor (Bulan)','Jasa %/Bln','Tujuan Pinjaman'], required: ['Tanggal Cair','No Anggota','Pokok Pinjaman (Rp)'] },
+  'Cicilan Pinjaman':{ cols: ['Tanggal Bayar','No Anggota','Nama Anggota','Jumlah Pokok (Rp)','Jumlah Jasa (Rp)','Total Cicilan (Rp)','Keterangan'], required: ['Tanggal Bayar','No Anggota','Total Cicilan (Rp)'] },
+  'Pengeluaran OPEX':{ cols: ['Tanggal','Kategori','Keterangan','Jumlah (Rp)','Bukti Ada?','Diinput oleh'], required: ['Tanggal','Kategori','Jumlah (Rp)'] }
+};
+
+// Drag & drop
+const dz = document.getElementById('drop-zone');
+if(dz){
+  dz.addEventListener('dragover', e=>{ e.preventDefault(); dz.classList.add('drag-over'); });
+  dz.addEventListener('dragleave', ()=> dz.classList.remove('drag-over'));
+  dz.addEventListener('drop', e=>{ e.preventDefault(); dz.classList.remove('drag-over'); if(e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]); });
+}
+
+function handleFileSelect(file){
+  if(!file) return;
+  const ext = file.name.split('.').pop().toLowerCase();
+  if(!['xlsx','xls','csv'].includes(ext)){ alert('Format tidak didukung. Gunakan .xlsx, .xls, atau .csv'); return; }
+  goToStep(2);
+  document.getElementById('import-progress').style.display='block';
+  setProgress(20, 'Membaca file...');
+  const reader = new FileReader();
+  reader.onload = e => {
+    setTimeout(()=>{
+      setProgress(60, 'Mem-parsing data...');
+      try {
+        const data = new Uint8Array(e.target.result);
+        const wb = XLSX.read(data, { type:'array', cellDates:true });
+        importedSheets = {};
+        wb.SheetNames.forEach(name => {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { defval:'', raw:false });
+          if(rows.length > 0) importedSheets[name] = rows;
+        });
+        setProgress(90, 'Memvalidasi data...');
+        setTimeout(()=>{ setProgress(100,'Selesai!'); setTimeout(showPreview, 400); }, 300);
+      } catch(err) {
+        document.getElementById('import-progress').style.display='none';
+        alert('Error membaca file: '+err.message);
+      }
+    }, 300);
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function setProgress(pct, label){
+  document.getElementById('progress-bar').style.width = pct+'%';
+  document.getElementById('progress-label').textContent = label;
+}
+
+function showPreview(){
+  document.getElementById('import-progress').style.display='none';
+  parsedData = {};
+  const log = [];
+  let totalOk = 0, totalWarn = 0, totalErr = 0;
+
+  // Match sheets (flexible name matching)
+  const sheetMap = {};
+  Object.keys(importedSheets).forEach(name => {
+    const n = name.trim();
+    if(SHEET_CONFIG[n]) sheetMap[n] = importedSheets[name];
+    else {
+      // fuzzy match
+      for(const cfg of Object.keys(SHEET_CONFIG)){
+        if(n.toLowerCase().includes(cfg.toLowerCase().split(' ')[0].toLowerCase())){
+          sheetMap[cfg] = importedSheets[name];
+          log.push({t:'warn', m:`Sheet "${name}" dimapping ke "${cfg}"`});
+          break;
+        }
+      }
+    }
+  });
+
+  // Validate each sheet
+  Object.keys(sheetMap).forEach(sheetName => {
+    const cfg = SHEET_CONFIG[sheetName];
+    const rows = sheetMap[sheetName];
+    const validated = [];
+    rows.forEach((row, ri) => {
+      // Skip rows that are totally empty or look like headers repeated
+      const vals = Object.values(row).map(v=>String(v).trim()).filter(Boolean);
+      if(vals.length === 0) return;
+      let status = 'ok';
+      const issues = [];
+      // Check required cols
+      cfg.required.forEach(col => {
+        // flexible col match
+        const found = Object.keys(row).find(k => k.toLowerCase().includes(col.toLowerCase().split(' ')[0].toLowerCase()));
+        if(!found || !String(row[found]).trim()){ issues.push(`Kolom "${col}" kosong`); status='err'; }
+      });
+      // Check for amount columns
+      const amtKey = Object.keys(row).find(k=>k.toLowerCase().includes('jumlah')||k.toLowerCase().includes('pokok')||k.toLowerCase().includes('total'));
+      if(amtKey && row[amtKey]){
+        const v = String(row[amtKey]).replace(/[Rp., ]/g,'');
+        if(isNaN(parseInt(v))){ issues.push(`Nilai "${row[amtKey]}" bukan angka valid`); status='warn'; }
+      }
+      if(issues.length && status!=='err') status='warn';
+      validated.push({ ...row, _status: status, _issues: issues.join('; '), _row: ri+2 });
+      if(status==='ok') totalOk++;
+      else if(status==='warn') totalWarn++;
+      else totalErr++;
+      if(issues.length) log.push({t:status, m:`[${sheetName}] Baris ${ri+2}: ${issues.join('; ')}`});
+    });
+    parsedData[sheetName] = validated;
+    log.push({t:'ok', m:`[${sheetName}] ${validated.length} baris dibaca`});
+  });
+
+  // Update summary counts
+  document.getElementById('sum-iuran').textContent = (parsedData['Iuran Wajib']||[]).length;
+  document.getElementById('sum-simpanan').textContent = (parsedData['Simpanan']||[]).length;
+  document.getElementById('sum-pinjaman').textContent = (parsedData['Pinjaman']||[]).length;
+  document.getElementById('sum-cicilan').textContent = (parsedData['Cicilan Pinjaman']||[]).length;
+  document.getElementById('sum-opex').textContent = (parsedData['Pengeluaran OPEX']||[]).length;
+  document.getElementById('import-summary-wrap').style.display='grid';
+
+  // Sheet tabs
+  const tabsEl = document.getElementById('sheet-tabs');
+  tabsEl.innerHTML = Object.keys(parsedData).map((name,i)=>`
+    <div class="sheet-tab ${i===0?'active':''}" onclick="switchSheetPreview('${name}',this)">${name} <span style="background:rgba(0,0,0,0.1);border-radius:10px;padding:0 6px;font-size:10px;margin-left:4px">${parsedData[name].length}</span></div>
+  `).join('');
+
+  // Log
+  const logEl = document.getElementById('import-log');
+  logEl.innerHTML = log.map(l=>`<div class="log-${l.t}">» ${l.m}</div>`).join('') ||
+    '<div class="log-ok">» Tidak ada masalah ditemukan.</div>';
+
+  // Validation summary
+  const total = totalOk+totalWarn+totalErr;
+  document.getElementById('val-summary').innerHTML =
+    `Total: <strong>${total}</strong> baris · <span style="color:var(--accent)">✓ ${totalOk} OK</span> · <span style="color:var(--amber)">⚠ ${totalWarn} Peringatan</span> · <span style="color:var(--red)">✗ ${totalErr} Error</span>`;
+
+  // Show first sheet
+  const firstSheet = Object.keys(parsedData)[0];
+  if(firstSheet) switchSheetPreview(firstSheet, tabsEl.firstElementChild);
+  else document.getElementById('import-log').innerHTML += '<div class="log-err">» Tidak ada sheet yang dikenali! Pastikan nama sheet sesuai template.</div>';
+
+  document.getElementById('btn-confirm-import').disabled = totalErr > 0;
+  if(totalErr > 0) document.getElementById('btn-confirm-import').title = 'Ada '+totalErr+' baris error — perbaiki dulu di Excel';
+}
+
+function switchSheetPreview(name, tabEl){
+  currentSheet = name;
+  document.querySelectorAll('.sheet-tab').forEach(t=>t.classList.remove('active'));
+  if(tabEl) tabEl.classList.add('active');
+  const rows = parsedData[name]||[];
+  const thead = document.querySelector('#preview-table thead');
+  const tbody = document.querySelector('#preview-table tbody');
+  if(!rows.length){ thead.innerHTML='<tr><th>Tidak ada data</th></tr>'; tbody.innerHTML=''; return; }
+  const cols = Object.keys(rows[0]).filter(k=>!k.startsWith('_'));
+  thead.innerHTML = '<tr><th style="width:30px">#</th><th>Status</th>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';
+  tbody.innerHTML = rows.slice(0,100).map((row,i)=>`
+    <tr class="row-${row._status}">
+      <td style="color:var(--muted);font-size:11px">${row._row||i+2}</td>
+      <td style="text-align:center">${row._status==='ok'?'✅':row._status==='warn'?'⚠️':'❌'}${row._issues?`<span title="${row._issues}" style="cursor:help"> ℹ</span>`:''}</td>
+      ${cols.map(c=>`<td style="font-size:12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${String(row[c]||'—')}</td>`).join('')}
+    </tr>`).join('') + (rows.length>100?`<tr><td colspan="${cols.length+2}" style="text-align:center;color:var(--muted);padding:10px">... ${rows.length-100} baris lagi tidak ditampilkan</td></tr>`:'');
+}
+
+function confirmImport(){
+  const detail = Object.keys(parsedData).map(s=>`<div>• <strong>${s}</strong>: ${parsedData[s].length} baris</div>`).join('');
+  const total = Object.values(parsedData).reduce((s,a)=>s+a.length,0);
+  document.getElementById('confirm-detail').innerHTML = detail + `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-weight:700">Total: ${total} baris akan diimpor</div>`;
+  goToStep(3);
+}
+
+function doImport(){
+  goToStep(4);
+  let log = [];
+  let totalImported = 0;
+  
+  // Iuran Wajib
+  (parsedData['Iuran Wajib']||[]).filter(r=>r._status!=='err').forEach(r => {
+    const ag = anggotaData.find(a=>a.no===r['No Anggota'])||{no:r['No Anggota'],nama:r['Nama Anggota']||''};
+    const jml = parseInt(String(r['Jumlah (Rp)']).replace(/[^0-9]/g,''))||80000;
+    iuranData.push({ tgl:r['Tanggal']||'', no:ag.no, nama:ag.nama||r['Nama Anggota']||'', bulan:r['Bulan Iuran']||'', jml, metode:r['Metode Bayar']||'Tunai', ket:r['Keterangan']||'' });
+    totalImported++;
+  });
+
+  // Simpanan
+  (parsedData['Simpanan']||[]).filter(r=>r._status!=='err').forEach(r => {
+    const ag = anggotaData.find(a=>a.no===r['No Anggota']);
+    const jml = parseInt(String(r['Jumlah (Rp)']).replace(/[^0-9]/g,''))||0;
+    const jenis = r['Jenis Simpanan']||'';
+    if(ag){ if(jenis.includes('Wajib')) ag.sw+=jml; else ag.ss+=jml; }
+    totalImported++;
+  });
+
+  // Pinjaman
+  (parsedData['Pinjaman']||[]).filter(r=>r._status!=='err').forEach(r => {
+    const ag = anggotaData.find(a=>a.no===r['No Anggota'])||{no:r['No Anggota'],nama:r['Nama Anggota']||''};
+    const pokok = parseInt(String(r['Pokok Pinjaman (Rp)']).replace(/[^0-9]/g,''))||0;
+    const tenor = parseInt(r['Tenor (Bulan)'])||6;
+    pinjamanData.push({ no:ag.no, nama:ag.nama, pokok, tgl:r['Tanggal Cair']||'', tenor, sisa:tenor, status:'Berjalan' });
+    if(ag.pinjaman !== undefined) ag.pinjaman += pokok;
+    totalImported++;
+  });
+
+  // OPEX
+  (parsedData['Pengeluaran OPEX']||[]).filter(r=>r._status!=='err').forEach(r => {
+    const jml = parseInt(String(r['Jumlah (Rp)']).replace(/[^0-9]/g,''))||0;
+    opexData.push({ tgl:r['Tanggal']||'', cat:r['Kategori']||'Lainnya', ket:r['Keterangan']||'', jml, bukti:r['Bukti Ada?']||'—', by:r['Diinput oleh']||'Import' });
+    totalImported++;
+  });
+
+  // Re-render all
+  renderAnggota(); renderIuran(); renderSimpanan(); renderPinjaman(); renderOpex(); renderRecentTx();
+
+  // Done summary
+  const summary = Object.keys(parsedData).map(s=>`<div>✅ <strong>${s}</strong>: ${parsedData[s].filter(r=>r._status!=='err').length} baris berhasil</div>`).join('');
+  document.getElementById('done-detail').innerHTML = summary + `<div style="margin-top:10px;font-weight:700;color:var(--accent)">Total ${totalImported} baris berhasil diimpor ke sistem.</div>`;
+}
+
+function goToStep(n){
+  currentStep = n;
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('import-step'+i).style.display = i===n?'':'none';
+    const s = document.getElementById('step'+i);
+    s.className = 'step'+(i<n?' done':i===n?' active':'');
+    if(i<4){ const l = document.getElementById('line'+i+(i+1)); l.className='step-line'+(i<n?' done':''); }
+  });
+}
+
+function resetImport(){
+  importedSheets={}; parsedData={}; currentSheet='';
+  document.getElementById('file-input').value='';
+  document.getElementById('sheet-tabs').innerHTML='';
+  document.querySelector('#preview-table thead').innerHTML='';
+  document.querySelector('#preview-table tbody').innerHTML='';
+  document.getElementById('import-log').innerHTML='// Log validasi akan muncul di sini...';
+  document.getElementById('import-summary-wrap').style.display='none';
+  goToStep(1);
+}
+
+function downloadTemplate(){
+  // Create minimal XLSX template in-browser using SheetJS
+  const wb = XLSX.utils.book_new();
+  const sheets = {
+    'Iuran Wajib': [['Tanggal','No Anggota','Nama Anggota','Bulan Iuran','Jumlah (Rp)','Metode Bayar','Keterangan'],
+                    ['2023-01-05','A-001','Bapak Suharto','2023-01',80000,'Tunai','']],
+    'Simpanan':    [['Tanggal','No Anggota','Nama Anggota','Jenis Simpanan','Jumlah (Rp)','Metode','Keterangan'],
+                    ['2023-01-05','A-001','Bapak Suharto','Simpanan Wajib',35000,'Tunai','']],
+    'Pinjaman':    [['Tanggal Cair','No Anggota','Nama Anggota','Pokok Pinjaman (Rp)','Tenor (Bulan)','Jasa %/Bln','Tujuan Pinjaman'],
+                    ['2023-02-01','A-005','Ibu Fatimah',1500000,6,1,'Modal usaha']],
+    'Cicilan Pinjaman':[['Tanggal Bayar','No Anggota','Nama Anggota','Jumlah Pokok (Rp)','Jumlah Jasa (Rp)','Total Cicilan (Rp)','Keterangan'],
+                    ['2023-03-01','A-005','Ibu Fatimah',250000,15000,265000,'Cicilan ke-1']],
+    'Pengeluaran OPEX':[['Tanggal','Kategori','Keterangan','Jumlah (Rp)','Bukti Ada?','Diinput oleh'],
+                    ['2023-01-15','Perawatan Pipa','Ganti sambungan bocor RT02',350000,'Ya','Pak Suharto']],
+    'PANDUAN':     [['PANDUAN IMPORT DATA SIDARSIH'],[''],
+                    ['Sheet','Kegunaan','Format Penting'],
+                    ['Iuran Wajib','Data pembayaran iuran bulanan','Bulan Iuran: YYYY-MM, Jumlah: angka saja tanpa Rp'],
+                    ['Simpanan','Simpanan wajib & sukarela','Jenis: "Simpanan Wajib" atau "Simpanan Sukarela"'],
+                    ['Pinjaman','Pencairan pinjaman','Tenor dalam bulan, Jasa dalam persen contoh: 1'],
+                    ['Cicilan Pinjaman','Pembayaran cicilan','Jumlah Pokok + Jasa = Total Cicilan'],
+                    ['Pengeluaran OPEX','Pengeluaran operasional','Bukti Ada?: Ya/Tidak']]
+  };
+  Object.entries(sheets).forEach(([name, data])=>{
+    const ws = XLSX.utils.aoa_to_sheet(data);
+    XLSX.utils.book_append_sheet(wb, ws, name);
+  });
+  XLSX.writeFile(wb, 'SIDARSIH_Template_Import.xlsx');
+  showToast('Template Excel diunduh!');
+  return false;
+}
+</script>
+</body>
+</html>

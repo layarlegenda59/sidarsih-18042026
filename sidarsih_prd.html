@@ -1,0 +1,972 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --water-deep: #0A4D68;
+    --water-mid: #088395;
+    --water-light: #05BFDB;
+    --water-pale: #E0F7FA;
+    --accent-teal: #00B4D8;
+    --accent-amber: #F59E0B;
+    --text-dark: #0F2027;
+    --text-mid: #2d4a5a;
+    --text-muted: #5a7a8a;
+    --border-light: rgba(8,131,149,0.15);
+    --bg-page: #F0F9FF;
+    --bg-card: #ffffff;
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+    --font-display: 'DM Serif Display', serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --water-pale: #0a2030;
+      --bg-page: #0d1f2d;
+      --bg-card: #112233;
+      --text-dark: #e0f7fa;
+      --text-mid: #90cfe0;
+      --text-muted: #5e8fa0;
+      --border-light: rgba(0,180,216,0.2);
+    }
+  }
+
+  body { font-family: var(--font-main); background: var(--bg-page); color: var(--text-dark); }
+
+  .prd-wrap { max-width: 860px; margin: 0 auto; padding: 0 0 48px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--water-deep) 0%, var(--water-mid) 60%, var(--accent-teal) 100%);
+    padding: 48px 40px 36px;
+    position: relative; overflow: hidden;
+    border-radius: 0 0 24px 24px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -40px; left: 30%;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #b2f0f8;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: 52px; color: #ffffff;
+    line-height: 1.1; margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-size: 15px; color: rgba(255,255,255,0.75);
+    margin-bottom: 24px; line-height: 1.6; max-width: 480px;
+  }
+  .hero-meta {
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex; flex-direction: column;
+  }
+  .hero-meta-label { font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+  .hero-meta-val { font-size: 13px; color: rgba(255,255,255,0.9); font-weight: 500; margin-top: 2px; }
+
+  /* NAV PILLS */
+  .nav-pills {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 20px 24px 0;
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .pill {
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    border: 1px solid var(--border-light);
+    background: var(--bg-card); color: var(--text-muted);
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none;
+  }
+  .pill:hover, .pill.active {
+    background: var(--water-mid);
+    color: white; border-color: var(--water-mid);
+  }
+
+  /* SECTIONS */
+  .section { padding: 0 24px; margin-bottom: 32px; }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 26px; color: var(--water-deep);
+    margin-bottom: 6px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .section-title { color: var(--accent-teal); }
+  }
+  .section-desc {
+    font-size: 14px; color: var(--text-muted);
+    margin-bottom: 20px; line-height: 1.6;
+  }
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, var(--water-light), transparent);
+    margin-bottom: 20px; border-radius: 2px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(8,131,149,0.12); }
+
+  .card-header {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 12px;
+  }
+  .card-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 3px; }
+  .card-sub { font-size: 12px; color: var(--text-muted); }
+
+  .card-body { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px; border-radius: 20px;
+    margin: 3px 4px 3px 0;
+  }
+  .tag-teal { background: rgba(5,191,219,0.12); color: #0098a6; }
+  .tag-amber { background: rgba(245,158,11,0.12); color: #b45309; }
+  .tag-green { background: rgba(34,197,94,0.12); color: #16a34a; }
+  .tag-red { background: rgba(239,68,68,0.12); color: #dc2626; }
+  .tag-purple { background: rgba(139,92,246,0.12); color: #7c3aed; }
+  @media (prefers-color-scheme: dark) {
+    .tag-teal { color: #67e8f9; }
+    .tag-amber { color: #fcd34d; }
+    .tag-green { color: #86efac; }
+    .tag-red { color: #fca5a5; }
+    .tag-purple { color: #c4b5fd; }
+  }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* STAT STRIP */
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 600px) { .stat-strip { grid-template-columns: 1fr 1fr; } }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 12px; padding: 14px 16px;
+    text-align: center;
+  }
+  .stat-num { font-size: 26px; font-weight: 700; color: var(--water-mid); }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* FLOW STEP */
+  .flow-steps { display: flex; flex-direction: column; gap: 0; }
+  .flow-step {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .flow-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--water-mid); color: white;
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .step-content { flex: 1; }
+  .step-title { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+  .step-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+  /* WABOT CARD */
+  .wabot-demo {
+    background: #E9FBE5;
+    border-radius: 16px; padding: 20px;
+    border: 1px solid rgba(37,211,102,0.2);
+  }
+  @media (prefers-color-scheme: dark) {
+    .wabot-demo { background: #0a2010; border-color: rgba(37,211,102,0.15); }
+  }
+  .wabot-header {
+    display: flex; align-items: center; gap: 10px;
+    background: #128C7E; color: white;
+    border-radius: 12px 12px 0 0;
+    padding: 12px 16px; margin: -20px -20px 16px;
+  }
+  .wa-logo {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .wa-name { font-size: 14px; font-weight: 600; }
+  .wa-status { font-size: 11px; opacity: 0.8; }
+
+  .chat-bubble {
+    max-width: 80%; border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 8px;
+    font-size: 13px; line-height: 1.5;
+    position: relative;
+  }
+  .chat-user {
+    background: #DCF8C6; color: #1a1a1a;
+    align-self: flex-end; margin-left: auto;
+    border-radius: 12px 2px 12px 12px;
+  }
+  .chat-bot {
+    background: #ffffff; color: #1a1a1a;
+    border-radius: 2px 12px 12px 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .chat-user { background: #1e4a2e; color: #e0f0e0; }
+    .chat-bot { background: #1a2a3a; color: #d0e8f0; }
+  }
+  .chat-time { font-size: 10px; color: #999; text-align: right; margin-top: 3px; }
+  .chat-flex { display: flex; flex-direction: column; gap: 0; }
+
+  /* TECH STACK */
+  .tech-row {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tech-chip {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 8px; padding: 8px 12px;
+    font-size: 12px; color: var(--text-mid);
+    font-weight: 500;
+  }
+
+  /* PHASE TABLE */
+  .phase-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .phase-table th {
+    text-align: left; padding: 10px 14px;
+    background: var(--water-pale);
+    color: var(--water-deep);
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    border-bottom: 2px solid var(--border-light);
+  }
+  @media (prefers-color-scheme: dark) {
+    .phase-table th { color: var(--accent-teal); }
+  }
+  .phase-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-light); color: var(--text-mid); vertical-align: top; }
+  .phase-table tr:last-child td { border-bottom: none; }
+  .phase-badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px;
+  }
+
+  /* RISK TABLE */
+  .risk-row { display: flex; gap: 12px; margin-bottom: 10px; }
+  .risk-level {
+    width: 6px; border-radius: 3px; flex-shrink: 0;
+  }
+  .risk-high { background: #ef4444; }
+  .risk-med { background: #f59e0b; }
+  .risk-low { background: #22c55e; }
+  .risk-content { flex: 1; }
+  .risk-title { font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 2px; }
+  .risk-desc { font-size: 12px; color: var(--text-muted); }
+
+  /* ACCORDION */
+  details { border: 1px solid var(--border-light); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  summary {
+    padding: 14px 16px; cursor: pointer;
+    font-size: 14px; font-weight: 600; color: var(--text-dark);
+    list-style: none; display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg-card);
+  }
+  summary:hover { background: var(--water-pale); }
+  @media (prefers-color-scheme: dark) {
+    summary:hover { background: rgba(0,180,216,0.08); }
+  }
+  summary::after { content: '⌄'; color: var(--text-muted); transition: transform 0.2s; }
+  details[open] summary::after { transform: rotate(180deg); }
+  .acc-body { padding: 0 16px 16px; background: var(--bg-card); font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+
+  /* ICON COLORS */
+  .ic-blue { background: rgba(8,131,149,0.1); }
+  .ic-green { background: rgba(34,197,94,0.1); }
+  .ic-amber { background: rgba(245,158,11,0.1); }
+  .ic-purple { background: rgba(139,92,246,0.1); }
+  .ic-red { background: rgba(239,68,68,0.1); }
+  .ic-teal { background: rgba(5,191,219,0.1); }
+
+  /* SCROLL SPY */
+  [data-section] { scroll-margin-top: 80px; }
+</style>
+
+<div class="prd-wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Product Requirements Document · v1.0</div>
+    <div class="hero-title">SIDARSIH</div>
+    <div class="hero-sub">Sistem Informasi Dara Anggota Simpan Pinjam Hidup — Platform digital koperasi pengelolaan air bersih FKPPA Cimahi yang cerdas, sederhana, dan terhubung via WhatsApp.</div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Versi</span>
+        <span class="hero-meta-val">1.0.0 Draft</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Organisasi</span>
+        <span class="hero-meta-val">FKPPA Cimahi</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Target Rilis</span>
+        <span class="hero-meta-val">Q4 2025</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Anggota Aktif</span>
+        <span class="hero-meta-val">~35 KPPA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-pills">
+    <a class="pill active" href="#overview">📋 Overview</a>
+    <a class="pill" href="#fitur">⚙️ Fitur</a>
+    <a class="pill" href="#whatsapp">💬 WhatsApp Bot</a>
+    <a class="pill" href="#ux">🎨 UX & Alur</a>
+    <a class="pill" href="#teknis">🔧 Teknis</a>
+    <a class="pill" href="#roadmap">🗺️ Roadmap</a>
+    <a class="pill" href="#risiko">⚠️ Risiko</a>
+  </div>
+
+  <!-- 1. OVERVIEW -->
+  <div class="section" data-section id="overview">
+    <div class="section-title">1. Gambaran Produk</div>
+    <div class="section-desc">SIDARSIH adalah platform web & chatbot WhatsApp untuk mengelola keuangan koperasi air bersih secara transparan, mudah, dan real-time.</div>
+    <div class="divider"></div>
+
+    <div class="stat-strip">
+      <div class="stat-card">
+        <div class="stat-num">35+</div>
+        <div class="stat-label">Anggota KPPA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Modul Utama</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">WA Bot Aktif</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">0%</div>
+        <div class="stat-label">Bunga Pinjaman</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon ic-blue">🎯</div>
+          <div>
+            <div class="card-title">Tujuan Utama</div>
+            <div class="card-sub">Problem yang diselesaikan</div>
+          </div>
+        </div>
+        <div class="card-body">Menggantikan pencatatan manual di Excel menjadi sistem digital yang anggota bisa akses kapan saja, termasuk cek saldo simpanan dan status pinjaman langsung dari WhatsApp tanpa buka aplikasi.</div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon ic-green">👥</div>
+          <div>
+            <div class="card-title">Target Pengguna</div>
+            <div class="card-sub">Siapa yang memakai SIDARSIH</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-teal">Admin Pengurus FKPPA</span>
+          <span class="tag tag-green">Ketua KPPA</span>
+          <span class="tag tag-amber">Anggota biasa</span>
+          <span class="tag tag-purple">Bendahara</span>
+          <div style="margin-top:8px">Mayoritas pengguna familiar dengan WhatsApp, tidak perlu instal aplikasi tambahan.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ic-amber">💡</div>
+        <div>
+          <div class="card-title">Prinsip Desain SIDARSIH</div>
+          <div class="card-sub">Nilai-nilai yang memandu semua keputusan produk</div>
+        </div>
+      </div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px">
+        <div>✅ <strong>Simpel dulu</strong> — tidak perlu training panjang</div>
+        <div>✅ <strong>Mobile-first</strong> — tampilan optimal di HP</div>
+        <div>✅ <strong>Transparan</strong> — semua anggota bisa lihat rekapan</div>
+        <div>✅ <strong>Tanpa bunga</strong> — prinsip koperasi sosial</div>
+        <div>✅ <strong>WhatsApp native</strong> — akses tanpa buka browser</div>
+        <div>✅ <strong>Data existing</strong> — migrasi dari Excel 2023–2025</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. FITUR UTAMA -->
+  <div class="section" data-section id="fitur">
+    <div class="section-title">2. Fitur Utama</div>
+    <div class="section-desc">Empat modul inti dan fitur pendukung yang membentuk ekosistem SIDARSIH.</div>
+    <div class="divider"></div>
+
+    <!-- Modul 1 -->
+    <details open>
+      <summary>💳 Modul 1 — Iuran Wajib</summary>
+      <div class="acc-body">
+        <p style="margin-bottom:10px">Iuran bulanan Rp 50.000/anggota untuk operasional pengelola FKPPA. Data dari Excel 2023–2025 sudah tersedia untuk migrasi awal.</p>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-num">A</div>
+            <div class="step-content">
+              <div class="step-title">Pencatatan iuran bulanan per KPPA</div>
+              <div class="step-desc">Admin input pembayaran, sistem auto-flag jika ada yang belum bayar lebih dari 1 bulan. Tampilan grid bulan Jan–Des per tahun.</div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">B</div>
+            <div class="step-content">
+              <div class="step-title">Pengeluaran operasional</div>
+              <div class="step-desc">Kategori pengeluaran (honor, transportasi, ATK, dll). Upload bukti nota/foto. Laporan pengeluaran bulanan otomatis.</div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">C</div>
+            <div class="step-content">
+              <div class="step-title">Saldo kas iuran real-time</div>
+              <div class="step-desc">Dashboard saldo = total masuk − total pengeluaran. Anggota bisa lihat via WA: "saldo kas".</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Modul 2 -->
+    <details>
+      <summary>🏦 Modul 2 — Simpanan (Wajib + Sukarela)</summary>
+      <div class="acc-body">
+        <p style="margin-bottom:10px">Simpanan wajib Rp 100.000/bulan/anggota. Simpanan sukarela bebas nominal, kapan saja. Keduanya terakumulasi dan menjadi sumber dana pinjaman.</p>
+        <div class="grid-2" style="margin-top:8px">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-title">💰 Simpanan Wajib</div>
+            <div class="card-body" style="margin-top:8px">
+              Rp 100.000/bulan, wajib semua anggota aktif. Ditarik hanya saat keluar organisasi. Menjadi jaminan kapasitas pinjaman.
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-title">🐖 Simpanan Sukarela</div>
+            <div class="card-body" style="margin-top:8px">
+              Nominal & waktu bebas. Bisa ditarik kapan saja. Anggota bisa top-up via transfer. Notifikasi konfirmasi via WhatsApp.
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Modul 3 -->
+    <details>
+      <summary>🤝 Modul 3 — Simpan Pinjam (0% Bunga)</summary>
+      <div class="acc-body">
+        <p style="margin-bottom:10px">Anggota bisa pinjam dari dana simpanan kolektif (wajib + sukarela) tanpa bunga. Plafon dan tenor ditentukan pengurus.</p>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Pengajuan pinjaman</div>
+              <div class="step-desc">Anggota isi form di app atau kirim "pinjam [nominal]" via WA. Sistem cek plafon otomatis (maks 3× simpanan wajib).</div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Persetujuan pengurus</div>
+              <div class="step-desc">Notifikasi ke 2 pengurus untuk approval. Double-approval untuk pinjaman > Rp 5 juta. Batas waktu respon 3 hari kerja.</div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Angsuran bulanan</div>
+              <div class="step-desc">Jadwal angsuran otomatis. Reminder WA H-3 jatuh tempo. Admin bisa rekam pembayaran cash/transfer. Saldo pinjaman update real-time.</div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">Pelunasan & riwayat</div>
+              <div class="step-desc">Notifikasi lunas otomatis via WA. Riwayat pinjaman tersimpan permanen untuk referensi pengajuan berikutnya.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Modul 4 -->
+    <details>
+      <summary>📊 Modul 4 — Laporan & Transparansi</summary>
+      <div class="acc-body">
+        <p style="margin-bottom:10px">Semua anggota bisa lihat laporan. Pengurus bisa cetak/ekspor untuk rapat tahunan.</p>
+        <div class="tech-row">
+          <div class="tech-chip">📄 Laporan bulanan per KPPA</div>
+          <div class="tech-chip">📈 Grafik tren simpanan</div>
+          <div class="tech-chip">💼 Rekapitulasi tahunan</div>
+          <div class="tech-chip">📥 Export PDF & Excel</div>
+          <div class="tech-chip">🔔 Notifikasi otomatis</div>
+          <div class="tech-chip">🏆 Dashboard kas real-time</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Fitur tambahan -->
+    <details>
+      <summary>➕ Fitur Tambahan yang Dikembangkan</summary>
+      <div class="acc-body">
+        <div class="grid-2" style="margin-top:4px">
+          <div>
+            <div class="step-title" style="margin-bottom:6px">🗓️ Kalender Pembayaran</div>
+            <div class="step-desc">Reminder otomatis di awal bulan via WA untuk iuran dan simpanan wajib yang belum masuk.</div>
+          </div>
+          <div>
+            <div class="step-title" style="margin-bottom:6px">📢 Pengumuman FKPPA</div>
+            <div class="step-desc">Admin broadcast pesan ke semua anggota via WA (jadwal rapat, kebijakan baru, dll).</div>
+          </div>
+          <div>
+            <div class="step-title" style="margin-bottom:6px">🏅 Profil KPPA</div>
+            <div class="step-desc">Data kontak, lokasi (RW/Kelurahan), tahun bergabung, status aktif/nonaktif.</div>
+          </div>
+          <div>
+            <div class="step-title" style="margin-bottom:6px">🔐 Kontrol Akses</div>
+            <div class="step-desc">3 level: Admin (penuh), Pengurus (approval + laporan), Anggota (view & pengajuan).</div>
+          </div>
+          <div>
+            <div class="step-title" style="margin-bottom:6px">📸 Upload Bukti</div>
+            <div class="step-desc">Upload foto bukti transfer/nota langsung dari WhatsApp atau kamera HP.</div>
+          </div>
+          <div>
+            <div class="step-title" style="margin-bottom:6px">🏦 Rekap Keuangan</div>
+            <div class="step-desc">Neraca sederhana: aset (kas + piutang) vs kewajiban (simpanan anggota). Update otomatis.</div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 3. WHATSAPP BOT -->
+  <div class="section" data-section id="whatsapp">
+    <div class="section-title">3. WhatsApp Chatbot</div>
+    <div class="section-desc">Anggota cukup chat ke nomor SIDARSIH untuk cek informasi tanpa buka app. Simple, familiar, dan selalu tersedia.</div>
+    <div class="divider"></div>
+
+    <div class="wabot-demo">
+      <div class="wabot-header">
+        <div class="wa-logo">💧</div>
+        <div>
+          <div class="wa-name">SIDARSIH Bot · FKPPA Cimahi</div>
+          <div class="wa-status">● Online</div>
+        </div>
+      </div>
+      <div class="chat-flex">
+        <div class="chat-bubble chat-user">saldo<div class="chat-time">10:32 ✓✓</div></div>
+        <div class="chat-bubble chat-bot">
+          💧 <strong>Saldo KPPA Damar Tirta</strong><br><br>
+          🏦 Simpanan Wajib: <strong>Rp 3.600.000</strong><br>
+          💚 Simpanan Sukarela: <strong>Rp 500.000</strong><br>
+          💳 Iuran Wajib 2025: <strong>6/12 bulan</strong><br>
+          📋 Pinjaman aktif: <strong>Tidak ada</strong><br><br>
+          Ketik <em>menu</em> untuk pilihan lain.
+          <div class="chat-time">10:32 ✓✓</div>
+        </div>
+        <div class="chat-bubble chat-user">angsuran<div class="chat-time">10:33 ✓✓</div></div>
+        <div class="chat-bubble chat-bot">
+          📋 <strong>Status Angsuran</strong><br><br>
+          Tidak ada pinjaman aktif saat ini.<br>
+          Ketik <em>pinjam [nominal]</em> untuk pengajuan.<br><br>
+          Contoh: <em>pinjam 2000000</em>
+          <div class="chat-time">10:33 ✓✓</div>
+        </div>
+        <div class="chat-bubble chat-user">menu<div class="chat-time">10:34 ✓✓</div></div>
+        <div class="chat-bubble chat-bot">
+          📋 <strong>Menu SIDARSIH</strong><br><br>
+          1️⃣ <em>saldo</em> — cek semua saldo<br>
+          2️⃣ <em>iuran</em> — status iuran wajib<br>
+          3️⃣ <em>simpanan</em> — rincian simpanan<br>
+          4️⃣ <em>pinjam [Rp]</em> — ajukan pinjaman<br>
+          5️⃣ <em>angsuran</em> — cek cicilan<br>
+          6️⃣ <em>laporan</em> — laporan bulanan<br>
+          7️⃣ <em>bantuan</em> — hubungi pengurus
+          <div class="chat-time">10:34 ✓✓</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ic-green">🔑</div>
+            <div><div class="card-title">Verifikasi Otomatis</div></div>
+          </div>
+          <div class="card-body">Nomor WA anggota didaftarkan sekali. Bot otomatis kenali identitas tanpa perlu login tiap kali chat.</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ic-amber">🔔</div>
+            <div><div class="card-title">Notifikasi Proaktif</div></div>
+          </div>
+          <div class="card-body">Reminder iuran bulanan, H-3 jatuh tempo angsuran, konfirmasi pembayaran, approval pinjaman — semua via WA.</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ic-purple">🌐</div>
+            <div><div class="card-title">Bahasa Indonesia</div></div>
+          </div>
+          <div class="card-body">Semua respons bot dalam Bahasa Indonesia yang sederhana. Anggota tidak perlu hafal perintah — bot tebak maksud chat.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. UX & ALUR -->
+  <div class="section" data-section id="ux">
+    <div class="section-title">4. UX & Alur Pengguna</div>
+    <div class="section-desc">Prinsip: 3 klik ke fitur utama. Tidak ada form panjang. Data default otomatis terisi.</div>
+    <div class="divider"></div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">🗺️ Struktur Navigasi Aplikasi Web</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:12px">
+        <div style="background:var(--water-pale);border-radius:10px;padding:12px">
+          <div style="font-weight:600;color:var(--water-deep);margin-bottom:8px">🏠 Dashboard</div>
+          <div style="color:var(--text-muted);line-height:1.8">
+            ↳ Saldo ringkas<br>
+            ↳ Aktivitas terbaru<br>
+            ↳ Alert & notifikasi<br>
+            ↳ Shortcut cepat
+          </div>
+        </div>
+        <div style="background:var(--water-pale);border-radius:10px;padding:12px">
+          <div style="font-weight:600;color:var(--water-deep);margin-bottom:8px">💰 Keuangan</div>
+          <div style="color:var(--text-muted);line-height:1.8">
+            ↳ Iuran Wajib<br>
+            ↳ Simpanan Wajib<br>
+            ↳ Simpanan Sukarela<br>
+            ↳ Pengeluaran Kas
+          </div>
+        </div>
+        <div style="background:var(--water-pale);border-radius:10px;padding:12px">
+          <div style="font-weight:600;color:var(--water-deep);margin-bottom:8px">🤝 Pinjaman</div>
+          <div style="color:var(--text-muted);line-height:1.8">
+            ↳ Ajukan Pinjaman<br>
+            ↳ Daftar Aktif<br>
+            ↳ Bayar Angsuran<br>
+            ↳ Riwayat
+          </div>
+        </div>
+        <div style="background:var(--water-pale);border-radius:10px;padding:12px">
+          <div style="font-weight:600;color:var(--water-deep);margin-bottom:8px">📊 Laporan</div>
+          <div style="color:var(--text-muted);line-height:1.8">
+            ↳ Bulanan<br>
+            ↳ Tahunan<br>
+            ↳ Export PDF/Excel<br>
+            ↳ Rekap Keuangan
+          </div>
+        </div>
+        <div style="background:var(--water-pale);border-radius:10px;padding:12px">
+          <div style="font-weight:600;color:var(--water-deep);margin-bottom:8px">👥 Anggota</div>
+          <div style="color:var(--text-muted);line-height:1.8">
+            ↳ Daftar KPPA<br>
+            ↳ Profil anggota<br>
+            ↳ Kelola WA Bot<br>
+            ↳ Status aktif
+          </div>
+        </div>
+        <div style="background:var(--water-pale);border-radius:10px;padding:12px">
+          <div style="font-weight:600;color:var(--water-deep);margin-bottom:8px">⚙️ Pengaturan</div>
+          <div style="color:var(--text-muted);line-height:1.8">
+            ↳ Profil saya<br>
+            ↳ Notifikasi WA<br>
+            ↳ Manajemen user<br>
+            ↳ Backup data
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">✨ Prinsip UI Utama</div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="step-num" style="background:#22c55e">1</div>
+          <div class="step-content">
+            <div class="step-title">Dashboard = satu halaman, semua info penting</div>
+            <div class="step-desc">Total kas, jumlah pinjaman berjalan, anggota yang belum bayar iuran bulan ini, dan alert penting — semua terlihat tanpa scroll.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num" style="background:#3b82f6">2</div>
+          <div class="step-content">
+            <div class="step-title">Input data seminimal mungkin</div>
+            <div class="step-desc">Pilih nama anggota dari dropdown (bukan ketik manual), tanggal otomatis hari ini, nominal dengan angka besar yang mudah dibaca (Rp 100.000 bukan 100000).</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num" style="background:#f59e0b">3</div>
+          <div class="step-content">
+            <div class="step-title">Konfirmasi sebelum aksi penting</div>
+            <div class="step-desc">Pop-up konfirmasi untuk: approval pinjaman, hapus data, dan pengeluaran kas di atas nominal tertentu. Tidak ada "undo" setelah dikonfirmasi.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num" style="background:#8b5cf6">4</div>
+          <div class="step-content">
+            <div class="step-title">Status visual yang jelas</div>
+            <div class="step-desc">✅ Lunas, ⏳ Belum bayar, ❌ Terlambat — dengan warna yang konsisten di seluruh app. Tidak perlu membaca teks untuk tahu status.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. TEKNIS -->
+  <div class="section" data-section id="teknis">
+    <div class="section-title">5. Arsitektur & Teknis</div>
+    <div class="section-desc">Stack yang ringan, mudah di-maintain, dan bisa dihost dengan biaya minimal.</div>
+    <div class="divider"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px">🖥️ Tech Stack Rekomendasi</div>
+        <div class="tech-row">
+          <div class="tech-chip">⚛️ React / Next.js</div>
+          <div class="tech-chip">🐘 PostgreSQL</div>
+          <div class="tech-chip">🟢 Node.js API</div>
+          <div class="tech-chip">🟩 WhatsApp Business API</div>
+          <div class="tech-chip">☁️ VPS / Vercel</div>
+          <div class="tech-chip">🔐 JWT Auth</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px">📱 Integrasi WhatsApp</div>
+        <div class="card-body">
+          Gunakan <strong>WhatsApp Cloud API</strong> (Meta for Developers) — gratis hingga 1.000 pesan/bulan, cukup untuk skala FKPPA. Alternatif: <strong>Fonnte.com</strong> atau <strong>Whatsapp-web.js</strong> untuk setup lebih cepat dengan biaya rendah.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">📦 Migrasi Data Existing (2023–2025)</div>
+      <div class="card-body">
+        Data dari 3 file Excel yang ada (REKAP IURAN FKPPA 2023, 2024, 2025) akan diimpor otomatis saat onboarding. Data mencakup:
+        <div style="margin-top:10px">
+          <span class="tag tag-teal">35 KPPA aktif</span>
+          <span class="tag tag-green">3 tahun iuran wajib</span>
+          <span class="tag tag-amber">3 tahun simpanan wajib</span>
+          <span class="tag tag-purple">3 tahun simpanan sukarela</span>
+          <span class="tag tag-red">Riwayat pinjaman SMT I & II</span>
+          <span class="tag tag-teal">Catatan pengeluaran</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">🔒 Keamanan</div>
+      <div class="grid-2" style="margin-top:4px">
+        <div class="step-desc">🔐 Login dengan OTP WhatsApp (tidak perlu ingat password)</div>
+        <div class="step-desc">👁️ Role-based access — anggota hanya lihat data sendiri</div>
+        <div class="step-desc">📋 Audit log semua transaksi (siapa, kapan, nominal)</div>
+        <div class="step-desc">💾 Backup otomatis harian ke cloud</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ROADMAP -->
+  <div class="section" data-section id="roadmap">
+    <div class="section-title">6. Roadmap Pengembangan</div>
+    <div class="section-desc">3 fase peluncuran bertahap untuk meminimalkan risiko dan memastikan adopsi.</div>
+    <div class="divider"></div>
+
+    <table class="phase-table" style="background:var(--bg-card);border-radius:12px;overflow:hidden;border:1px solid var(--border-light)">
+      <thead>
+        <tr>
+          <th>Fase</th>
+          <th>Periode</th>
+          <th>Deliverable</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="phase-badge tag-teal">Fase 1 — MVP</span></td>
+          <td>Bulan 1–3</td>
+          <td>
+            Migrasi data Excel → database<br>
+            Web app: iuran + simpanan<br>
+            WA Bot: cek saldo & notifikasi<br>
+            Login via OTP WA
+          </td>
+          <td><span class="tag tag-amber">Planning</span></td>
+        </tr>
+        <tr>
+          <td><span class="phase-badge tag-purple">Fase 2 — Pinjaman</span></td>
+          <td>Bulan 4–6</td>
+          <td>
+            Modul simpan pinjam lengkap<br>
+            Workflow approval pengurus<br>
+            WA Bot: pengajuan & angsuran<br>
+            Laporan PDF otomatis
+          </td>
+          <td><span class="tag tag-red">Belum mulai</span></td>
+        </tr>
+        <tr>
+          <td><span class="phase-badge tag-green">Fase 3 — Lengkap</span></td>
+          <td>Bulan 7–9</td>
+          <td>
+            Broadcast pengumuman WA<br>
+            Dashboard analitik<br>
+            Export rekap keuangan<br>
+            Optimasi & hardening
+          </td>
+          <td><span class="tag tag-red">Belum mulai</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-title" style="margin-bottom:10px">💰 Estimasi Biaya Operasional / Bulan</div>
+      <div class="grid-3">
+        <div class="stat-card">
+          <div class="stat-num" style="font-size:18px">Rp 50–150K</div>
+          <div class="stat-label">VPS Hosting</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" style="font-size:18px">Gratis*</div>
+          <div class="stat-label">WA Cloud API</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" style="font-size:18px">Rp 100–200K</div>
+          <div class="stat-label">Domain + SSL</div>
+        </div>
+      </div>
+      <div class="card-body" style="margin-top:8px;font-size:12px">*Gratis sampai 1.000 pesan/bulan via Meta for Developers. Di atas itu ±Rp 500/pesan — sangat terjangkau untuk skala FKPPA.</div>
+    </div>
+  </div>
+
+  <!-- 7. RISIKO -->
+  <div class="section" data-section id="risiko">
+    <div class="section-title">7. Risiko & Mitigasi</div>
+    <div class="section-desc">Risiko yang harus diantisipasi sebelum dan selama pengembangan.</div>
+    <div class="divider"></div>
+
+    <div class="card">
+      <div class="risk-row">
+        <div class="risk-level risk-high"></div>
+        <div class="risk-content">
+          <div class="risk-title">📱 Adopsi pengguna rendah (risiko tinggi)</div>
+          <div class="risk-desc">Anggota sudah terbiasa Excel. Mitigasi: onboarding tatap muka, WA Bot sebagai pintu masuk (familiar), tampilkan data lama yang sudah dimigrasi.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-level risk-high"></div>
+        <div class="risk-content">
+          <div class="risk-title">🔌 Nomor WA Bot diblokir Meta (risiko tinggi)</div>
+          <div class="risk-desc">Mitigasi: gunakan WhatsApp Business API resmi (Meta verified), bukan unofficial library. Backup: link web app jika WA tidak responsif.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-level risk-med"></div>
+        <div class="risk-content">
+          <div class="risk-title">📊 Data Excel tidak konsisten (risiko sedang)</div>
+          <div class="risk-desc">Dari analisis file 2023–2025, ditemukan inkonsistensi nama (Tirta Mandiri vs Tirta Manddiri). Perlu validasi manual sebelum migrasi.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-level risk-med"></div>
+        <div class="risk-content">
+          <div class="risk-title">🏗️ Developer tidak ada atau berganti (risiko sedang)</div>
+          <div class="risk-desc">Mitigasi: dokumentasi lengkap, kode open-source di GitHub, dan pilih tech stack populer agar mudah dicari developer pengganti.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-level risk-low"></div>
+        <div class="risk-content">
+          <div class="risk-title">💾 Kehilangan data (risiko rendah)</div>
+          <div class="risk-desc">Backup otomatis harian ke cloud. Export Excel manual bisa dilakukan kapan saja oleh admin sebagai cadangan offline.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="section" style="text-align:center;color:var(--text-muted);font-size:12px;padding-top:8px;border-top:1px solid var(--border-light)">
+    <div style="margin-bottom:4px">💧 SIDARSIH PRD v1.0 · FKPPA Cimahi · Dibuat April 2025</div>
+    <div>Dokumen ini adalah panduan hidup — akan diperbarui seiring perkembangan produk.</div>
+  </div>
+
+</div>
+
+<script>
+  const pills = document.querySelectorAll('.pill[href]');
+  pills.forEach(pill => {
+    pill.addEventListener('click', e => {
+      e.preventDefault();
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const target = document.querySelector(pill.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        pills.forEach(p => {
+          p.classList.toggle('active', p.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('[data-section]').forEach(sec => observer.observe(sec));
+</script>

@@ -1,0 +1,121 @@
+
+=== REKAP IURAN FKPPA 2023.xlsx ===
+Sheets: ['REKAP IURAN WAJIB', 'REKAP SIMPANAN WAJIB', 'REKAP SIMPANAN SUKARELA', 'PENGELUARAN IURAN WAJIB', 'PENGELUARAN SIMPANAN WAJIB', 'DAFT PNJ SMT 2023', 'DAFT PNJ SMT 1 24 (2)']
+  [REKAP IURAN WAJIB] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4']
+   Sample row 0: {'Unnamed: 0': nan, 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan}
+  [REKAP SIMPANAN WAJIB] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'A L A M A T', 'Unnamed: 3', 'DAFTAR REKAPITULASI SIMPANAN WAJIB  FKPPA-CIMAHI ', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['NO', 'NAMA KPPA', nan, nan, 'BULAN JANUARI S/D DESEMBER 2023', nan, nan, nan, nan, nan]
+  [REKAP SIMPANAN SUKARELA] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'A L A M A T', 'Unnamed: 3', 'DAFTAR REKAPITULASI SIMPANAN SUKARELA  FKPPA-CIMAHI ', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['NO', 'NAMA KPPA', nan, nan, 'BULAN JANUARI S/D DESEMBER 2023', nan, nan, nan, nan, nan]
+  [PENGELUARAN IURAN WAJIB] first 10 columns: ['PENGELUARAN UANG IURAN WAJIB ANGGOTA FKPPA-CIMAHI', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8']
+   Sample row 0: {'PENGELUARAN UANG IURAN WAJIB ANGGOTA FKPPA-CIMAHI': 'BULAN JANUARI S/D DESEMBER TAHUN 2023', 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan}
+  [PENGELUARAN SIMPANAN WAJIB] first 10 columns: ['PENGELUARAN UANG SIMPANAN WAJIB ANGGOTA FKPPA-CIMAHI ', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8']
+   Sample row 0: {'PENGELUARAN UANG SIMPANAN WAJIB ANGGOTA FKPPA-CIMAHI ': 'BULAN JANUARI S/D DESEMBER TAHUN 2023', 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan}
+  [DAFT PNJ SMT 2023] first 10 columns: ['Unnamed: 0']
+   Sample row 0: {'Unnamed: 0': 'DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHUN 2023'}
+  [DAFT PNJ SMT 1 24 (2)] first 10 columns: ['Unnamed: 0']
+   Sample row 0: {'Unnamed: 0': 'DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHUN 2024'}
+
+=== REKAP IURAN FKPPA 2024.xlsx ===
+Sheets: [' REKAP IURAN WAJIB TAHUN 2024', 'REKAP SIMPANAN WAJIB TAHUN 2024', 'REKAP SIMPANAN SUKARELA TH.2024', 'PENGELUARAN IURAN WAJIB', 'PENG. SIMPANAN WAJIB & SUKARELA', 'DAFTAR PINJAMAN SMT I', 'DAFTAR PINJAMAN SMT II', 'PINJAMAN KPPA', 'REKAP IURAN 2023 - 2024', 'REKAP LAPORAN KEUANGAN', 'REKAPITULASI', 'Sheet1', 'Sheet3', 'Sheet2', 'DAFT PNJ SMT 1 24 (2)']
+  [ REKAP IURAN WAJIB TAHUN 2024] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'A L A M A T', 'Unnamed: 3', 'DAFTAR REKAPITULASI IURAN  FKPPA-CIMAHI ', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['NO', 'NAMA KPPA', nan, nan, 'BULAN JANUARI S/D DESEMBER 2024', nan, nan, nan, nan, nan]
+  [REKAP SIMPANAN WAJIB TAHUN 2024] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'A L A M A T', 'Unnamed: 3', 'DAFTAR REKAPITULASI SIMPANAN WAJIB  FKPPA-CIMAHI ', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['NO', 'NAMA KPPA', nan, nan, 'BULAN JANUARI S/D DESEMBER 2024', nan, nan, nan, nan, nan]
+  [REKAP SIMPANAN SUKARELA TH.2024] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'A L A M A T', 'Unnamed: 3', 'DAFTAR REKAPITULASI SIMPANAN SUKARELA  FKPPA-CIMAHI ', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['NO', 'NAMA KPPA', nan, nan, 'BULAN JANUARI S/D DESEMBER 2024', nan, nan, nan, nan, nan]
+  [PENGELUARAN IURAN WAJIB] first 10 columns: ['PENGELUARAN  IURAN WAJIB ANGG0TA FKPPA-CIMAHI', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8']
+   Sample row 0: {'PENGELUARAN  IURAN WAJIB ANGG0TA FKPPA-CIMAHI': 'BULAN JANUARI S/D BULAN DESEMBER 2024', 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan}
+  [PENG. SIMPANAN WAJIB & SUKARELA] first 10 columns: ['PENGELUARAN  SIMPANAN WAJIB ANGG0TA FKPPA-CIMAHI', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8']
+   Sample row 0: {'PENGELUARAN  SIMPANAN WAJIB ANGG0TA FKPPA-CIMAHI': 'BULAN JANUARI S/D BULAN DESEMBER 2024', 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan}
+  [DAFTAR PINJAMAN SMT I] first 10 columns: ['DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHUN 2024', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['BULAN JULI S/D JUNI 2024 ( SMT 1 )', nan, nan, np.float64(nan), nan, nan, nan, nan, nan, nan]
+  [DAFTAR PINJAMAN SMT II] first 10 columns: ['DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHUN 2024']
+   Sample row 0: {'DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHUN 2024': 'BULAN JULI S/D DESEMBER 2024 ( SMT 2 )'}
+  [PINJAMAN KPPA] first 10 columns: ['DAFTAR PINJAMAN ANGGOTA FKPPA-CIMAHI TAHUN 2023 S/D 2024', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: {'DAFTAR PINJAMAN ANGGOTA FKPPA-CIMAHI TAHUN 2023 S/D 2024': nan, 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan, 'Unnamed: 9': nan, 'Unnamed: 10': nan, 'Unnamed: 11': nan}
+  [REKAP IURAN 2023 - 2024] first 10 columns: ['REKAPITULASI  IURAN WAJIB ANGG0TA FKPPA-CIMAHI']
+   Sample row 0: {'REKAPITULASI  IURAN WAJIB ANGG0TA FKPPA-CIMAHI': 'BULAN JANUARI S/D BULAN DESEMBER 2023 & 2024'}
+  [REKAP LAPORAN KEUANGAN] first 10 columns: ['REKAPITULASI PEMASUKAN DAN PENGELUARAN']
+   Sample row 0: {'REKAPITULASI PEMASUKAN DAN PENGELUARAN': 'IURAN, SIMPANAN WAJIB DAN SIMPANAN SUKARELA ANGGOTA FKPPA-CIMAHI'}
+  [REKAPITULASI] first 10 columns: ['Unnamed: 0']
+   Sample row 0: {'Unnamed: 0': 'REKAPITULASI UANG IURAN WAJIB ANGGOTA FKPPA-CIMAHI'}
+  [Sheet1] first 10 columns: ['DAFTAR PINJAMAN ANGGOTA FKPPA-CIMAHI TAHUN 2023 S/D 2024', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: {'DAFTAR PINJAMAN ANGGOTA FKPPA-CIMAHI TAHUN 2023 S/D 2024': nan, 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan, 'Unnamed: 9': nan, 'Unnamed: 10': nan, 'Unnamed: 11': nan}
+  [Sheet3] first 10 columns: []
+  [Sheet2] first 10 columns: []
+  [DAFT PNJ SMT 1 24 (2)] first 10 columns: ['Unnamed: 0']
+   Sample row 0: {'Unnamed: 0': 'DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHUN 2024'}
+
+=== REKAP IURAN FKPPA 2025.xlsx ===
+Sheets: ['REKAP IURAN WAJIB TAHUN 2025', 'REKAP SIMPANAN WAJIB TAHUN 2025', 'REKAP SIMPANAN SUKARELA TH.2025', 'PENGELUARAN IURAN WAJIB', 'PENG. SIMPANAN WAJIB & SUKARELA', 'DAFTAR PINJAMAN SMT I', 'DAFTAR PINJAMAN SMT II', 'PINJAMAN KPPA', 'REKAP IURAN 2023 - 2025', 'REKAP LAPORAN KEUANGAN', 'REKAP IURAN & SIMPANAN 23-25', 'REKAPITULASI', 'DAFT PNJ SMT 1 24 (2)']
+  [REKAP IURAN WAJIB TAHUN 2025] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'A L A M A T', 'Unnamed: 3', 'DAFTAR REKAPITULASI IURAN  FKPPA-CIMAHI ', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['NO', 'NAMA KPPA', nan, nan, 'BULAN JANUARI S/D DESEMBER 2025', nan, nan, nan, nan, nan]
+  [REKAP SIMPANAN WAJIB TAHUN 2025] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'A L A M A T', 'Unnamed: 3', 'DAFTAR REKAPITULASI SIMPANAN WAJIB  FKPPA-CIMAHI ', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['NO', 'NAMA KPPA', nan, nan, 'BULAN JANUARI S/D DESEMBER 2025', nan, nan, nan, nan, nan]
+  [REKAP SIMPANAN SUKARELA TH.2025] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'A L A M A T', 'Unnamed: 3', 'DAFTAR REKAPITULASI SIMPANAN SUKARELA  FKPPA-CIMAHI ', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['NO', 'NAMA KPPA', nan, nan, 'BULAN JANUARI S/D DESEMBER 2025', nan, nan, nan, nan, nan]
+  [PENGELUARAN IURAN WAJIB] first 10 columns: ['PENGELUARAN  IURAN WAJIB ANGG0TA FKPPA-CIMAHI', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8']
+   Sample row 0: {'PENGELUARAN  IURAN WAJIB ANGG0TA FKPPA-CIMAHI': 'BULAN JANUARI S/D BULAN DESEMBER 2025', 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan}
+  [PENG. SIMPANAN WAJIB & SUKARELA] first 10 columns: ['PENGELUARAN  SIMPANAN WAJIB ANGG0TA FKPPA-CIMAHI', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8']
+   Sample row 0: {'PENGELUARAN  SIMPANAN WAJIB ANGG0TA FKPPA-CIMAHI': 'BULAN JANUARI S/D BULAN DESEMBER 2025', 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan}
+  [DAFTAR PINJAMAN SMT I] first 10 columns: ['DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHI TAHUN 2025', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['BULAN JULI S/D JUNI 2025 ( SMT 1 )', nan, nan, np.float64(nan), nan, nan, nan, nan, nan, nan]
+  [DAFTAR PINJAMAN SMT II] first 10 columns: ['DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHI TAHUN 2025']
+   Sample row 0: {'DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHI TAHUN 2025': 'BULAN JULI S/D DESEMBER 2025 ( SMT 2 )'}
+  [PINJAMAN KPPA] first 10 columns: ['DAFTAR PINJAMAN ANGGOTA FKPPA-CIMAHI TAHUN 2023 S/D 2025', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: {'DAFTAR PINJAMAN ANGGOTA FKPPA-CIMAHI TAHUN 2023 S/D 2025': nan, 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan, 'Unnamed: 9': nan, 'Unnamed: 10': nan, 'Unnamed: 11': nan}
+  [REKAP IURAN 2023 - 2025] first 10 columns: ['REKAPITULASI  IURAN WAJIB ANGG0TA FKPPA-CIMAHI', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8']
+   Sample row 0: {'REKAPITULASI  IURAN WAJIB ANGG0TA FKPPA-CIMAHI': 'BULAN JANUARI S/D BULAN DESEMBER 2023 & 2024', 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan}
+  [REKAP LAPORAN KEUANGAN] first 10 columns: ['REKAPITULASI PEMASUKAN DAN PENGELUARAN']
+   Sample row 0: {'REKAPITULASI PEMASUKAN DAN PENGELUARAN': 'IURAN, SIMPANAN WAJIB DAN SIMPANAN SUKARELA ANGGOTA FKPPA-CIMAHI'}
+  [REKAP IURAN & SIMPANAN 23-25] first 10 columns: ['REKAPITULASI PEMASUKAN DAN PENGELUARAN']
+   Sample row 0: {'REKAPITULASI PEMASUKAN DAN PENGELUARAN': 'IURAN, SIMPANAN WAJIB DAN SIMPANAN SUKARELA ANGGOTA FKPPA-CIMAHI'}
+  [REKAPITULASI] first 10 columns: ['REKAPITULASI PEMASUKAN DAN PENGELUARAN']
+   Sample row 0: {'REKAPITULASI PEMASUKAN DAN PENGELUARAN': 'IURAN, SIMPANAN WAJIB DAN SIMPANAN SUKARELA ANGGOTA FKPPA-CIMAHI'}
+  [DAFT PNJ SMT 1 24 (2)] first 10 columns: ['Unnamed: 0']
+   Sample row 0: {'Unnamed: 0': 'DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHUN 2024'}
+
+=== REKAP IURAN FKPPA 2026.xlsx ===
+Sheets: ['REKAP IURAN WAJIB TAHUN 2026', 'REKAP SIMPANAN WAJIB TAHUN 2026', 'REKAP SIMPANAN SUKARELA TH.2026', 'PENGELUARAN IURAN WAJIB', 'PENG. SIMPANAN WAJIB & SUKARELA', 'DAFTAR PINJAMAN SMT I', 'DAFTAR PINJAMAN SMT II', 'PINJAMAN KPPA', 'REKAP IURAN 2023 - 2026', 'REKAP LAPORAN KEUANGAN', 'REKAP IURAN & SIMPANAN 23-26', 'REKAPITULASI', 'DAFT PNJ SMT 1 24 (2)']
+  [REKAP IURAN WAJIB TAHUN 2026] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'A L A M A T', 'Unnamed: 3', 'DAFTAR REKAPITULASI IURAN  FKPPA-CIMAHI ', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['NO', 'NAMA KPPA', nan, nan, 'BULAN JANUARI S/D DESEMBER 2026', nan, nan, nan, nan, nan]
+  [REKAP SIMPANAN WAJIB TAHUN 2026] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'A L A M A T', 'Unnamed: 3', 'DAFTAR REKAPITULASI SIMPANAN WAJIB  FKPPA-CIMAHI ', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['NO', 'NAMA KPPA', nan, nan, 'BULAN JANUARI S/D DESEMBER 2026', nan, nan, nan, nan, nan]
+  [REKAP SIMPANAN SUKARELA TH.2026] first 10 columns: ['Unnamed: 0', 'Unnamed: 1', 'A L A M A T', 'Unnamed: 3', 'DAFTAR REKAPITULASI SIMPANAN SUKARELA  FKPPA-CIMAHI ', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['NO', 'NAMA KPPA', nan, nan, 'BULAN JANUARI S/D DESEMBER 2026', nan, nan, nan, nan, nan]
+  [PENGELUARAN IURAN WAJIB] first 10 columns: ['PENGELUARAN  IURAN WAJIB ANGG0TA FKPPA-CIMAHI', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8']
+   Sample row 0: {'PENGELUARAN  IURAN WAJIB ANGG0TA FKPPA-CIMAHI': 'BULAN JANUARI S/D BULAN DESEMBER 2026', 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan}
+  [PENG. SIMPANAN WAJIB & SUKARELA] first 10 columns: ['PENGELUARAN  SIMPANAN WAJIB ANGG0TA FKPPA-CIMAHI', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8']
+   Sample row 0: {'PENGELUARAN  SIMPANAN WAJIB ANGG0TA FKPPA-CIMAHI': 'BULAN JANUARI S/D BULAN DESEMBER 2026', 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan}
+  [DAFTAR PINJAMAN SMT I] first 10 columns: ['DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHI TAHUN 2026', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: ['BULAN JULI S/D JUNI 2026 ( SMT 1 )', nan, nan, np.float64(nan), nan, nan, nan, nan, nan, nan]
+  [DAFTAR PINJAMAN SMT II] first 10 columns: ['DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHI TAHUN 2026']
+   Sample row 0: {'DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHI TAHUN 2026': 'BULAN JULI S/D DESEMBER 2026 ( SMT 2 )'}
+  [PINJAMAN KPPA] first 10 columns: ['DAFTAR PINJAMAN ANGGOTA FKPPA-CIMAHI TAHUN 2023 S/D 2025', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9']
+   Sample row 0: {'DAFTAR PINJAMAN ANGGOTA FKPPA-CIMAHI TAHUN 2023 S/D 2025': nan, 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan, 'Unnamed: 9': nan, 'Unnamed: 10': nan, 'Unnamed: 11': nan}
+  [REKAP IURAN 2023 - 2026] first 10 columns: ['REKAPITULASI  IURAN WAJIB ANGG0TA FKPPA-CIMAHI', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8']
+   Sample row 0: {'REKAPITULASI  IURAN WAJIB ANGG0TA FKPPA-CIMAHI': 'BULAN JANUARI S/D BULAN DESEMBER 2023 & 2024', 'Unnamed: 1': nan, 'Unnamed: 2': nan, 'Unnamed: 3': nan, 'Unnamed: 4': nan, 'Unnamed: 5': nan, 'Unnamed: 6': nan, 'Unnamed: 7': nan, 'Unnamed: 8': nan}
+  [REKAP LAPORAN KEUANGAN] first 10 columns: ['REKAPITULASI PEMASUKAN DAN PENGELUARAN']
+   Sample row 0: {'REKAPITULASI PEMASUKAN DAN PENGELUARAN': 'IURAN, SIMPANAN WAJIB DAN SIMPANAN SUKARELA ANGGOTA FKPPA-CIMAHI'}
+  [REKAP IURAN & SIMPANAN 23-26] first 10 columns: ['REKAPITULASI PEMASUKAN DAN PENGELUARAN']
+   Sample row 0: {'REKAPITULASI PEMASUKAN DAN PENGELUARAN': 'IURAN, SIMPANAN WAJIB DAN SIMPANAN SUKARELA ANGGOTA FKPPA-CIMAHI'}
+  [REKAPITULASI] first 10 columns: ['REKAPITULASI PEMASUKAN DAN PENGELUARAN']
+   Sample row 0: {'REKAPITULASI PEMASUKAN DAN PENGELUARAN': 'IURAN, SIMPANAN WAJIB DAN SIMPANAN SUKARELA ANGGOTA FKPPA-CIMAHI'}
+  [DAFT PNJ SMT 1 24 (2)] first 10 columns: ['Unnamed: 0']
+   Sample row 0: {'Unnamed: 0': 'DAFTAR PINJAMAN DAN ANGSURAN ANGGOTA FKPPA-CIMAHUN 2024'}
+
+=== SIDARSIH_Template_Import.xlsx ===
+Sheets: ['PANDUAN', 'Iuran Wajib', 'Simpanan', 'Pinjaman', 'Cicilan Pinjaman', 'Pengeluaran OPEX']
+  [PANDUAN] first 10 columns: ['PANDUAN IMPORT DATA SIDARSIH', 'Unnamed: 1', 'Unnamed: 2']
+   Sample row 0: {'PANDUAN IMPORT DATA SIDARSIH': nan, 'Unnamed: 1': nan, 'Unnamed: 2': nan}
+  [Iuran Wajib] first 10 columns: ['Tanggal', 'No Anggota', 'Nama Anggota', 'Bulan Iuran', 'Jumlah (Rp)', 'Metode Bayar', 'Keterangan']
+   Sample row 0: {'Tanggal': '2023-01-05', 'No Anggota': 'A-001', 'Nama Anggota': 'Bapak Suharto', 'Bulan Iuran': '2023-01', 'Jumlah (Rp)': 80000, 'Metode Bayar': 'Tunai', 'Keterangan': nan}
+  [Simpanan] first 10 columns: ['Tanggal', 'No Anggota', 'Nama Anggota', 'Jenis Simpanan', 'Jumlah (Rp)', 'Metode', 'Keterangan']
+   Sample row 0: {'Tanggal': '2023-01-05', 'No Anggota': 'A-001', 'Nama Anggota': 'Bapak Suharto', 'Jenis Simpanan': 'Simpanan Wajib', 'Jumlah (Rp)': 35000, 'Metode': 'Tunai', 'Keterangan': nan}
+  [Pinjaman] first 10 columns: ['Tanggal Cair', 'No Anggota', 'Nama Anggota', 'Pokok Pinjaman (Rp)', 'Tenor (Bulan)', 'Jasa %/Bln', 'Tujuan Pinjaman']
+   Sample row 0: {'Tanggal Cair': '2023-02-01', 'No Anggota': 'A-005', 'Nama Anggota': 'Ibu Fatimah', 'Pokok Pinjaman (Rp)': 1500000, 'Tenor (Bulan)': 6, 'Jasa %/Bln': 1, 'Tujuan Pinjaman': 'Modal usaha'}
+  [Cicilan Pinjaman] first 10 columns: ['Tanggal Bayar', 'No Anggota', 'Nama Anggota', 'Jumlah Pokok (Rp)', 'Jumlah Jasa (Rp)', 'Total Cicilan (Rp)', 'Keterangan']
+   Sample row 0: {'Tanggal Bayar': '2023-03-01', 'No Anggota': 'A-005', 'Nama Anggota': 'Ibu Fatimah', 'Jumlah Pokok (Rp)': 250000, 'Jumlah Jasa (Rp)': 15000, 'Total Cicilan (Rp)': 265000, 'Keterangan': 'Cicilan ke-1'}
+  [Pengeluaran OPEX] first 10 columns: ['Tanggal', 'Kategori', 'Keterangan', 'Jumlah (Rp)', 'Bukti Ada?', 'Diinput oleh']
+   Sample row 0: {'Tanggal': '2023-01-15', 'Kategori': 'Perawatan Pipa', 'Keterangan': 'Ganti sambungan bocor RT02', 'Jumlah (Rp)': 350000, 'Bukti Ada?': 'Ya', 'Diinput oleh': 'Pak Suharto'}
