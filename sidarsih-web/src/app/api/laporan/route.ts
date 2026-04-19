@@ -112,7 +112,13 @@ export async function GET(req: NextRequest) {
       const members = await prisma.member.findMany({
         where: { status: "ACTIVE" },
         select: { id: true, memberNumber: true, name: true },
-        orderBy: { memberNumber: "asc" },
+      });
+
+      // Sort by memberNumber numerically (extract number from KPPA-XX)
+      members.sort((a, b) => {
+        const numA = parseInt(a.memberNumber.replace(/\D/g, '')) || 0;
+        const numB = parseInt(b.memberNumber.replace(/\D/g, '')) || 0;
+        return numA - numB;
       });
 
       const dues = await prisma.dues.findMany({
@@ -144,13 +150,19 @@ export async function GET(req: NextRequest) {
       const savings = await prisma.saving.groupBy({
         by: ["memberId", "savingType"],
         _sum: { amount: true },
-        orderBy: { memberId: "asc" },
       });
 
       const memberIds = [...new Set(savings.map((s) => s.memberId))];
       const members = await prisma.member.findMany({
         where: { id: { in: memberIds } },
         select: { id: true, memberNumber: true, name: true },
+      });
+
+      // Sort by memberNumber numerically (extract number from KPPA-XX)
+      members.sort((a, b) => {
+        const numA = parseInt(a.memberNumber.replace(/\D/g, '')) || 0;
+        const numB = parseInt(b.memberNumber.replace(/\D/g, '')) || 0;
+        return numA - numB;
       });
 
       const memberMap = Object.fromEntries(members.map((m) => [m.id, m]));
@@ -161,11 +173,11 @@ export async function GET(req: NextRequest) {
         else grouped[s.memberId].sukarela = s._sum.amount ?? 0;
       });
 
-      const result = Object.entries(grouped).map(([id, val]) => ({
-        ...memberMap[id],
-        simpananWajib: val.wajib,
-        simpananSukarela: val.sukarela,
-        total: val.wajib + val.sukarela,
+      const result = members.map((m) => ({
+        ...m,
+        simpananWajib: grouped[m.id]?.wajib ?? 0,
+        simpananSukarela: grouped[m.id]?.sukarela ?? 0,
+        total: (grouped[m.id]?.wajib ?? 0) + (grouped[m.id]?.sukarela ?? 0),
       }));
 
       return successResponse({ data: result });

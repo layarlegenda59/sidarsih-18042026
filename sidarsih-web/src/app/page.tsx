@@ -1,8 +1,10 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 import { fetchApi, endpoints, formatCurrency } from '@/lib/api-client';
+import { useRouter } from 'next/navigation';
 
 export default function Dashboard() {
+  const router = useRouter();
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [activities, setActivities] = useState<any[]>([]);
@@ -53,7 +55,7 @@ export default function Dashboard() {
             <span className="text-gradient">Selamat Pagi,</span><br/>
             Admin FKPPA.
           </h2>
-          <p style={{ color: 'var(--text-2)', fontSize: '15px' }}>Berikut ringkasan finansial dan aktivitas koperasi.</p>
+          <p style={{ color: 'var(--text-2)', fontSize: '15px' }}>Berikut ringkasan finansial dan aktivitas.</p>
         </div>
         
         <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
@@ -79,7 +81,9 @@ export default function Dashboard() {
               <option value={2026}>2026</option>
             </select>
           </div>
-          <button style={{ padding: '12px 24px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '100px', fontSize: '14px', fontWeight: '500', color: 'var(--text-1)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', transition: 'all 0.2s' }}
+          <button 
+            onClick={() => router.push('/pengeluaran')}
+            style={{ padding: '12px 24px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '100px', fontSize: '14px', fontWeight: '500', color: 'var(--text-1)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', transition: 'all 0.2s' }}
             onMouseOver={e => e.currentTarget.style.borderColor = 'var(--border-hover)'}
             onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border)'}
           >
@@ -92,7 +96,7 @@ export default function Dashboard() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginBottom: '24px' }}>
         <div className="card animate-in delay-1" style={{ padding: '32px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
-            <div style={{ fontSize: '14px', color: 'var(--text-2)', fontWeight: '500', textTransform: 'uppercase', letterSpacing: '1px' }}>Total Kas Koperasi ({ringkasan.year || selectedYear})</div>
+            <div style={{ fontSize: '14px', color: 'var(--text-2)', fontWeight: '500', textTransform: 'uppercase', letterSpacing: '1px' }}>Total Kas ({ringkasan.year || selectedYear})</div>
             <div style={{ padding: '6px 12px', borderRadius: '100px', background: 'var(--success-bg)', color: 'var(--success)', fontSize: '12px', fontWeight: '600' }}>Aktif</div>
           </div>
           <div style={{ fontSize: '48px', fontWeight: '700', color: 'var(--text-1)', marginBottom: '8px', letterSpacing: '-1px' }}>
@@ -103,9 +107,9 @@ export default function Dashboard() {
         
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <div className="card animate-in delay-2" style={{ flex: 1, padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            <div style={{ fontSize: '13px', color: 'var(--text-2)', fontWeight: '500', marginBottom: '8px' }}>Pinjaman Aktif</div>
+            <div style={{ fontSize: '13px', color: 'var(--text-2)', fontWeight: '500', marginBottom: '8px' }}>Kasus Pinjaman Aktif</div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
-              <span style={{ fontSize: '32px', fontWeight: '700' }}>{ringkasan.pinjaman.aktif} Kasus</span>
+              <span style={{ fontSize: '32px', fontWeight: '700' }}>{ringkasan.pinjaman.aktif} Anggota</span>
               <span style={{ fontSize: '13px', color: 'var(--warning)', background: 'var(--warning-bg)', padding: '4px 10px', borderRadius: '100px', fontWeight: '600' }}>Berjalan</span>
             </div>
           </div>
