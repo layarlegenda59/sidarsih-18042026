@@ -67,6 +67,7 @@ model Loan { // Pinjaman
   updatedAt         DateTime          @updatedAt
 
   installments      LoanInstallment[]
+  expenses          Expense[]         // Link back to expenses
 }
 
 model LoanInstallment { // Cicilan Pinjaman
@@ -91,6 +92,8 @@ model Expense { // Arus Kas / Pengeluaran
   amount      Int
   hasProof    Boolean  @default(false)
   inputBy     String   // Nama penginput
+  loanId      String?  // Link ke Loan jika kategori "Pinjaman Anggota"
+  loan        Loan?    @relation(fields: [loanId], references: [id])
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }

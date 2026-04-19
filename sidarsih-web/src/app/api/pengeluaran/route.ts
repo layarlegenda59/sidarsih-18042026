@@ -28,6 +28,13 @@ export async function GET(req: NextRequest) {
         skip,
         take: limit,
         orderBy: { expenseDate: "desc" },
+        include: {
+          loan: {
+            include: {
+              member: { select: { id: true, memberNumber: true, name: true } }
+            }
+          }
+        }
       }),
       prisma.expense.count({ where }),
       prisma.expense.groupBy({
@@ -58,10 +65,15 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { expenseDate, type, category, notes, amount, hasProof, inputBy } = body;
+    const { expenseDate, type, category, notes, amount, hasProof, inputBy, memberId, tenorMonths } = body;
 
     if (!expenseDate || !category || amount === undefined || !inputBy) {
       return errorResponse(`Field wajib tidak lengkap: ${!expenseDate ? 'Tanggal ' : ''}${!category ? 'Kategori ' : ''}${amount === undefined ? 'Nominal ' : ''}${!inputBy ? 'Penginput' : ''}`);
+    }
+
+    // Jika kategori "Pinjaman Anggota", wajib ada memberId & tenorMonths
+    if (category === "Pinjaman Anggota" && (!memberId || !tenorMonths)) {
+      return errorResponse("Untuk kategori Pinjaman Anggota, wajib isi Anggota dan Tenor (bulan)");
     }
 
     const expense = await prisma.expense.create({
@@ -76,7 +88,73 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    return successResponse(expense, "Berhasil mencatat transaksi", 201);
+    // Auto-create Loan jika kategori "Pinjaman Anggota"
+    let loan = null;
+    if (category === "Pinjaman Anggota" && memberId) {
+      loan = await prisma.loan.create({
+        data: {
+          memberId,
+          disbursementDate: new Date(expenseDate),
+          principalAmount: parseInt(String(amount)) || 0,
+          tenorMonths: parseInt(String(tenorMonths)) || 6,
+          interestRate: 0,
+          purpose: notes || "Pinjaman dari Arus Kas",
+          status: "ACTIVE",
+        },
+        include: { member: { select: { memberNumber: true, name: true } } },
+      });
+
+      // Update expense dengan loanId
+      await prisma.expense.update({
+        where: { id: expense.id },
+        data: { loanId: loan.id }
+      });
+    }
+
+    // Auto-create Dues (Iuran Wajib) jika kategori "Iuran Partisipasi Acara" atau "Partisipasi Anggota"
+    let dues = null;
+    const isPartisipasiCategory = category === "Iuran Partisipasi Acara" || category === "Partisipasi Anggota";
+    if (isPartisipasiCategory && type === "DEBIT") {
+      const expenseDateObj = new Date(expenseDate);
+      // Cari atau buat member virtual untuk partisipasi acara
+      let acaraMember = await prisma.member.findFirst({
+        where: { name: "Partisipasi Acara" }
+      });
+      
+      if (!acaraMember) {
+        // Hitung member number berikutnya
+        const lastMember = await prisma.member.findFirst({
+          orderBy: { memberNumber: "desc" }
+        });
+        const nextNumber = (lastMember?.memberNumber || 0) + 1;
+        
+        acaraMember = await prisma.member.create({
+          data: {
+            memberNumber: nextNumber,
+            name: "Partisipasi Acara",
+            phone: "-",
+            address: "Kontribusi spontan dari acara",
+            rw: "-",
+            kelurahan: "-",
+            status: "ACTIVE"
+          }
+        });
+      }
+
+      dues = await prisma.dues.create({
+        data: {
+          memberId: acaraMember.id,
+          paymentDate: expenseDateObj,
+          periodMonth: expenseDateObj.getMonth() + 1,
+          periodYear: expenseDateObj.getFullYear(),
+          amount: parseInt(String(amount)) || 0,
+          paymentMethod: "Tunai",
+          notes: notes || "Iuran partisipasi dari acara"
+        }
+      });
+    }
+
+    return successResponse({ expense: { ...expense, loanId: loan?.id, loan }, loan, dues }, "Berhasil mencatat transaksi" + (loan ? " & pinjaman" : dues ? " & iuran" : ""), 201);
   } catch (err: any) {
     console.error("DEBUG POST ARUS KAS ERROR:", err);
     return errorResponse(`Server Error: ${err.message}`, 500);

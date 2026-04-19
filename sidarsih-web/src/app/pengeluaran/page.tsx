@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { fetchApi, endpoints, formatCurrency, formatDate, formatNumber, parseNumber } from '@/lib/api-client';
+import { fetchApi, endpoints, formatCurrency, formatDate, formatNumber, parseNumber, formatMemberNumber } from '@/lib/api-client';
 import ImportModal from '@/components/ImportModal';
 import * as XLSX from 'xlsx';
 
@@ -21,19 +21,29 @@ export default function Pengeluaran() {
     amount: "",
     notes: "",
     hasProof: false,
-    inputBy: "Admin"
+    inputBy: "Admin",
+    memberId: "",
+    tenorMonths: "12"
   });
+
+  // Members list untuk Pinjaman Anggota
+  const [members, setMembers] = useState<any[]>([]);
+  const [selectedYear, setSelectedYear] = useState(2023);
 
   const loadData = async () => {
     setLoading(true);
     try {
-      const res = await fetchApi(endpoints.pengeluaran);
+      const [res, membersRes] = await Promise.all([
+        fetchApi(`${endpoints.pengeluaran}?year=${selectedYear}`),
+        fetchApi(`${endpoints.anggota}?limit=1000`) // Fetch all members, not just 20
+      ]);
       setExpenses(res.data.items);
       setSummary({ 
         totalDebit: res.data.totalDebit, 
         totalCredit: res.data.totalCredit, 
         balance: res.data.balance 
       });
+      setMembers(membersRes.data.filter((m: any) => m.status === 'ACTIVE'));
     } catch (err) {
       console.error(err);
     } finally {
@@ -118,7 +128,7 @@ export default function Pengeluaran() {
 
   useEffect(() => {
     loadData();
-  }, []);
+  }, [selectedYear]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -143,7 +153,9 @@ export default function Pengeluaran() {
         amount: "",
         notes: "",
         hasProof: false,
-        inputBy: "Admin"
+        inputBy: "Admin",
+        memberId: "",
+        tenorMonths: "12"
       });
       loadData();
     } catch (err: any) {
@@ -153,6 +165,11 @@ export default function Pengeluaran() {
 
   const handleEdit = (exp: any) => {
     setCurrentExpense(exp);
+    // Untuk Pinjaman Anggota, ambil memberId dan tenorMonths dari loan data
+    const isPinjamanAnggota = exp.category === "Pinjaman Anggota";
+    const memberId = isPinjamanAnggota && exp.loan ? exp.loan.memberId : "";
+    const tenorMonths = isPinjamanAnggota && exp.loan ? String(exp.loan.tenorMonths) : "12";
+    
     setFormData({
       expenseDate: new Date(exp.expenseDate).toISOString().split('T')[0],
       type: exp.type,
@@ -160,7 +177,9 @@ export default function Pengeluaran() {
       amount: exp.amount.toString(),
       notes: exp.notes || "",
       hasProof: exp.hasProof,
-      inputBy: exp.inputBy
+      inputBy: exp.inputBy,
+      memberId: memberId,
+      tenorMonths: tenorMonths
     });
     setShowModal(true);
   };
@@ -216,6 +235,9 @@ export default function Pengeluaran() {
   };
 
   const defaultCategories = [
+    "Pinjaman Anggota",
+    "Partisipasi Anggota",
+    "Iuran Partisipasi Acara",
     "Honor Pengurus",
     "Perawatan Pipa / Alat",
     "Konsumsi Rapat",
@@ -237,7 +259,29 @@ export default function Pengeluaran() {
             <h2 style={{ fontSize: '32px', fontWeight: '700', marginBottom: '8px' }}>Arus Kas Kasir</h2>
             <p style={{ color: 'var(--text-2)', fontSize: '15px' }}>Kelola Pemasukan & Pengeluaran operasional.</p>
           </div>
-          <div style={{ display: 'flex', gap: '12px' }}>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <label style={{ fontSize: '12px', color: 'var(--text-3)' }}>Tahun</label>
+              <select 
+                value={selectedYear}
+                onChange={(e) => setSelectedYear(parseInt(e.target.value))}
+                style={{ 
+                  padding: '10px 16px', 
+                  background: 'var(--bg-card)', 
+                  border: '1px solid var(--border)', 
+                  borderRadius: '8px', 
+                  color: 'var(--text-1)', 
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  minWidth: '100px'
+                }}
+              >
+                <option value={2023}>2023</option>
+                <option value={2024}>2024</option>
+                <option value={2025}>2025</option>
+                <option value={2026}>2026</option>
+              </select>
+            </div>
             <button 
               onClick={() => setShowImportModal(true)}
               style={{ padding: '12px 24px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '12px', color: 'var(--text-1)', fontWeight: '600', cursor: 'pointer' }}
@@ -245,7 +289,7 @@ export default function Pengeluaran() {
               📥 Import Excel
             </button>
             <button 
-              onClick={() => { setCurrentExpense(null); setFormData({ expenseDate: new Date().toISOString().split('T')[0], type: "CREDIT", category: "", amount: "", notes: "", hasProof: false, inputBy: "Admin" }); setShowModal(true); }}
+              onClick={() => { setCurrentExpense(null); setFormData({ expenseDate: new Date().toISOString().split('T')[0], type: "CREDIT", category: "", amount: "", notes: "", hasProof: false, inputBy: "Admin", memberId: "", tenorMonths: "12" }); setShowModal(true); }}
               style={{ padding: '12px 24px', background: 'var(--accent-1)', border: 'none', borderRadius: '12px', color: '#fff', fontWeight: '600', cursor: 'pointer' }}
             >
               + Tambah Transaksi
@@ -307,7 +351,19 @@ export default function Pengeluaran() {
                       </span>
                     </div>
                   </td>
-                  <td style={{ padding: '16px 24px', fontSize: '13px' }}>{exp.notes || "-"}</td>
+                  <td style={{ padding: '16px 24px', fontSize: '13px' }}>
+                    {exp.notes || "-"}
+                    {exp.category === "Pinjaman Anggota" && exp.loan?.member && (
+                      <div style={{ fontSize: '11px', color: 'var(--accent-1)', marginTop: '4px' }}>
+                        👤 {exp.loan.member.name} ({formatMemberNumber(exp.loan.member.memberNumber)}) • {exp.loan.tenorMonths} Bln
+                      </div>
+                    )}
+                    {(exp.category === "Iuran Partisipasi Acara" || exp.category === "Partisipasi Anggota") && (
+                      <div style={{ fontSize: '11px', color: 'var(--success)', marginTop: '4px' }}>
+                        ✅ Masuk ke Iuran Wajib
+                      </div>
+                    )}
+                  </td>
                   <td style={{ padding: '16px 24px', color: 'var(--success)', fontWeight: '600' }}>{exp.type === 'DEBIT' ? formatCurrency(exp.amount) : "-"}</td>
                   <td style={{ padding: '16px 24px', color: 'var(--danger)', fontWeight: '600' }}>{exp.type === 'CREDIT' ? formatCurrency(exp.amount) : "-"}</td>
                   <td style={{ padding: '16px 24px' }}>
@@ -337,6 +393,38 @@ export default function Pengeluaran() {
                 </div>
               </div>
 
+              {/* Fields untuk Pinjaman Anggota */}
+              {formData.category === "Pinjaman Anggota" && (
+                <>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '13px', marginBottom: '8px', color: 'var(--text-2)' }}>Pilih Anggota</label>
+                    <select 
+                      style={{ width: '100%', padding: '12px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '8px', color: 'var(--text-1)' }}
+                      value={formData.memberId}
+                      required={formData.category === "Pinjaman Anggota"}
+                      onChange={e => setFormData({...formData, memberId: e.target.value})}
+                    >
+                      <option value="">-- Pilih Anggota --</option>
+                      {members.map((m: any) => (
+                        <option key={m.id} value={m.id}>[{formatMemberNumber(m.memberNumber)}] {m.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '13px', marginBottom: '8px', color: 'var(--text-2)' }}>Tenor (Bulan)</label>
+                      <input type="number" 
+                        style={{ width: '100%', padding: '12px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '8px', color: 'var(--text-1)' }}
+                        value={formData.tenorMonths}
+                        onChange={e => setFormData({...formData, tenorMonths: e.target.value})}
+                        min="1"
+                        max="60"
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+
               <div>
                 <label style={{ display: 'block', fontSize: '13px', marginBottom: '8px', color: 'var(--text-2)' }}>Pilih atau Ketik Kategori</label>
                 <select 
@@ -347,6 +435,9 @@ export default function Pengeluaran() {
                     const val = e.target.value;
                     if (val === 'ADD_NEW') {
                       setFormData({...formData, category: ''});
+                    } else if (val === "Iuran Partisipasi Acara" || val === "Partisipasi Anggota") {
+                      // Auto-set ke Kas Masuk untuk kategori Partisipasi
+                      setFormData({...formData, category: val, type: "DEBIT"});
                     } else {
                       setFormData({...formData, category: val});
                     }
@@ -368,6 +459,12 @@ export default function Pengeluaran() {
                     onChange={e => setFormData({...formData, category: e.target.value})}
                     autoFocus
                   />
+                )}
+                
+                {(formData.category === "Iuran Partisipasi Acara" || formData.category === "Partisipasi Anggota") && (
+                  <div style={{ marginTop: '8px', padding: '10px 12px', background: 'rgba(34, 197, 94, 0.1)', borderRadius: '6px', fontSize: '12px', color: 'var(--success)' }}>
+                    ✅ Otomatis menambahkan ke <strong>Iuran Wajib Anggota</strong> di laporan
+                  </div>
                 )}
               </div>
 

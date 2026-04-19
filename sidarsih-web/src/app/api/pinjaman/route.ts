@@ -28,7 +28,16 @@ export async function GET(req: NextRequest) {
         orderBy: { disbursementDate: "desc" },
         include: {
           member: { select: { memberNumber: true, name: true } },
-          installments: { select: { principalAmount: true } },
+          installments: {
+            select: {
+              id: true,
+              paymentDate: true,
+              principalAmount: true,
+              interestAmount: true,
+              totalAmount: true,
+              notes: true
+            }
+          },
           _count: { select: { installments: true } },
         },
       }),
@@ -52,12 +61,6 @@ export async function POST(req: NextRequest) {
 
     const member = await prisma.member.findUnique({ where: { id: memberId } });
     if (!member) return errorResponse("Anggota tidak ditemukan", 404);
-
-    // Cek ada pinjaman aktif
-    const activeLoan = await prisma.loan.findFirst({ where: { memberId, status: "ACTIVE" } });
-    if (activeLoan) {
-      return errorResponse("Anggota masih memiliki pinjaman aktif", 409);
-    }
 
     const loan = await prisma.loan.create({
       data: {

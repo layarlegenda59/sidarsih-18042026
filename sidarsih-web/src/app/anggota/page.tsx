@@ -237,7 +237,7 @@ export default function Anggota() {
               >
                 Sebelumnya
               </button>
-              <div style={{ display: 'flex', alignItems: 'center', px: '12px', fontSize: '13px', color: 'var(--text-2)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', paddingLeft: '12px', paddingRight: '12px', fontSize: '13px', color: 'var(--text-2)' }}>
                 Halaman {page} dari {meta.totalPages}
               </div>
               <button 

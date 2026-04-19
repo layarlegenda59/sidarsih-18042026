@@ -7,11 +7,13 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [activities, setActivities] = useState<any[]>([]);
 
+  const [selectedYear, setSelectedYear] = useState(2023);
+
   useEffect(() => {
     async function loadDashboard() {
       try {
         const [stats, recent] = await Promise.all([
-          fetchApi(`${endpoints.laporan}?type=ringkasan`),
+          fetchApi(`${endpoints.laporan}?type=ringkasan&year=${selectedYear}`),
           // Mocking recent activities or fetching from a real endpoint if added later
           // For now let's just use the stats to populate what we can
           Promise.resolve([]) 
@@ -24,7 +26,7 @@ export default function Dashboard() {
       }
     }
     loadDashboard();
-  }, []);
+  }, [selectedYear]);
 
   if (loading) {
     return (
@@ -35,9 +37,10 @@ export default function Dashboard() {
   }
 
   const ringkasan = data || {
-    pemasukan: { total: 0, iuranWajib: 0, simpananWajib: 0, simpananSukarela: 0, cicilanPinjaman: 0 },
-    pengeluaran: { opex: 0, total: 0 },
-    saldo: 0,
+    year: new Date().getFullYear(),
+    totalSaldo: 0,
+    danaSimpanan: { masuk: { simpananWajib: 0, simpananSukarela: 0, cicilanPinjaman: 0, total: 0 }, keluar: { pinjamanCair: 0, total: 0 }, saldo: 0 },
+    danaOperasional: { masuk: { iuranWajib: 0, total: 0 }, keluar: { pengeluaranOpex: 0, total: 0 }, saldo: 0 },
     pinjaman: { aktif: 0 },
     anggota: { aktif: 0, baru: 0 }
   };
@@ -50,10 +53,32 @@ export default function Dashboard() {
             <span className="text-gradient">Selamat Pagi,</span><br/>
             Admin FKPPA.
           </h2>
-          <p style={{ color: 'var(--text-2)', fontSize: '15px' }}>Berikut ringkasan finansial dan aktivitas koperasi hari ini.</p>
+          <p style={{ color: 'var(--text-2)', fontSize: '15px' }}>Berikut ringkasan finansial dan aktivitas koperasi.</p>
         </div>
         
-        <div style={{ display: 'flex', gap: '16px' }}>
+        <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <label style={{ fontSize: '12px', color: 'var(--text-3)' }}>Tahun</label>
+            <select 
+              value={selectedYear}
+              onChange={(e) => setSelectedYear(parseInt(e.target.value))}
+              style={{ 
+                padding: '10px 16px', 
+                background: 'var(--bg-card)', 
+                border: '1px solid var(--border)', 
+                borderRadius: '8px', 
+                color: 'var(--text-1)', 
+                fontSize: '14px',
+                cursor: 'pointer',
+                minWidth: '100px'
+              }}
+            >
+              <option value={2023}>2023</option>
+              <option value={2024}>2024</option>
+              <option value={2025}>2025</option>
+              <option value={2026}>2026</option>
+            </select>
+          </div>
           <button style={{ padding: '12px 24px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '100px', fontSize: '14px', fontWeight: '500', color: 'var(--text-1)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', transition: 'all 0.2s' }}
             onMouseOver={e => e.currentTarget.style.borderColor = 'var(--border-hover)'}
             onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border)'}
@@ -67,13 +92,13 @@ export default function Dashboard() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginBottom: '24px' }}>
         <div className="card animate-in delay-1" style={{ padding: '32px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
-            <div style={{ fontSize: '14px', color: 'var(--text-2)', fontWeight: '500', textTransform: 'uppercase', letterSpacing: '1px' }}>Total Kas Koperasi ({ringkasan.year})</div>
+            <div style={{ fontSize: '14px', color: 'var(--text-2)', fontWeight: '500', textTransform: 'uppercase', letterSpacing: '1px' }}>Total Kas Koperasi ({ringkasan.year || selectedYear})</div>
             <div style={{ padding: '6px 12px', borderRadius: '100px', background: 'var(--success-bg)', color: 'var(--success)', fontSize: '12px', fontWeight: '600' }}>Aktif</div>
           </div>
           <div style={{ fontSize: '48px', fontWeight: '700', color: 'var(--text-1)', marginBottom: '8px', letterSpacing: '-1px' }}>
-            {formatCurrency(ringkasan.saldo)}
+            {formatCurrency(ringkasan.totalSaldo)}
           </div>
-          <div style={{ color: 'var(--text-3)', fontSize: '14px' }}>Akumulasi dari iuran, simpanan & cicilan.</div>
+          <div style={{ color: 'var(--text-3)', fontSize: '14px' }}>Saldo Dana Simpanan + Dana Operasional</div>
         </div>
         
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -98,65 +123,86 @@ export default function Dashboard() {
 
       <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '24px' }}>
         
-        {/* Breakdown Pemasukan */}
+        {/* Dana Simpanan - Sumber Pinjaman Anggota */}
         <div className="card animate-in delay-2" style={{ padding: '32px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
-            <h3 style={{ fontSize: '18px', fontWeight: '600' }}>Detail Pemasukan {ringkasan.year}</h3>
+            <h3 style={{ fontSize: '18px', fontWeight: '600' }}>Dana Simpanan <span style={{ fontSize: '13px', fontWeight: '400', color: 'var(--text-3)' }}>(Sumber Pinjaman Anggota)</span></h3>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {[
-              { title: 'Iuran Wajib', amount: ringkasan.pemasukan.iuranWajib, color: 'var(--accent-1)' },
-              { title: 'Simpanan Wajib', amount: ringkasan.pemasukan.simpananWajib, color: 'var(--success)' },
-              { title: 'Simpanan Sukarela', amount: ringkasan.pemasukan.simpananSukarela, color: 'var(--warning)' },
-              { title: 'Cicilan Pinjaman (Pokok + Jasa)', amount: ringkasan.pemasukan.cicilanPinjaman, color: '#a855f7' },
+              { title: 'Simpanan Wajib', amount: ringkasan.danaSimpanan?.masuk?.simpananWajib, color: 'var(--success)' },
+              { title: 'Simpanan Sukarela', amount: ringkasan.danaSimpanan?.masuk?.simpananSukarela, color: 'var(--warning)' },
+              { title: 'Cicilan Pinjaman (Pokok + Jasa)', amount: ringkasan.danaSimpanan?.masuk?.cicilanPinjaman, color: '#a855f7' },
             ].map((item, i) => (
               <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
                   <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: item.color }}></div>
                   <div style={{ fontSize: '15px', fontWeight: '500', color: 'var(--text-1)' }}>{item.title}</div>
                 </div>
-                <div style={{ fontSize: '16px', fontWeight: '600', color: 'var(--text-1)' }}>
+                <div style={{ fontSize: '16px', fontWeight: '600', color: 'var(--success)' }}>
                   {formatCurrency(item.amount)}
                 </div>
               </div>
             ))}
-            <div style={{ pt: '16px', borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', fontWeight: '700', fontSize: '18px' }}>
-                <span>Total Pemasukan</span>
-                <span style={{ color: 'var(--success)' }}>{formatCurrency(ringkasan.pemasukan.total)}</span>
+            <div style={{ borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', fontWeight: '700', fontSize: '18px', paddingTop: '16px' }}>
+                <span>Total Dana Masuk</span>
+                <span style={{ color: 'var(--success)' }}>{formatCurrency(ringkasan.danaSimpanan?.masuk?.total)}</span>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+                <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: 'var(--danger)' }}></div>
+                <div style={{ fontSize: '15px', fontWeight: '500', color: 'var(--text-1)' }}>Pinjaman Dicairkan</div>
+              </div>
+              <div style={{ fontSize: '16px', fontWeight: '600', color: 'var(--danger)' }}>
+                {formatCurrency(ringkasan.danaSimpanan?.keluar?.pinjamanCair)}
+              </div>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+                <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: 'var(--danger)' }}></div>
+                <div style={{ fontSize: '15px', fontWeight: '500', color: 'var(--text-1)' }}>Pengeluaran Pinjaman (Arus Kas)</div>
+              </div>
+              <div style={{ fontSize: '16px', fontWeight: '600', color: 'var(--danger)' }}>
+                {formatCurrency(ringkasan.danaSimpanan?.keluar?.pengeluaranPinjaman)}
+              </div>
+            </div>
+            <div style={{ borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', fontWeight: '700', fontSize: '18px', paddingTop: '16px' }}>
+                <span>Saldo Dana Simpanan</span>
+                <span style={{ color: 'var(--accent-1)' }}>{formatCurrency(ringkasan.danaSimpanan?.saldo)}</span>
             </div>
           </div>
         </div>
 
-        {/* Cash Flow Summary */}
+        {/* Dana Operasional - Sumber Iuran Wajib */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <div className="card animate-in delay-3" style={{ padding: '24px', borderTop: '1px solid rgba(79, 172, 254, 0.3)' }}>
-            <h4 style={{ fontSize: '15px', fontWeight: '600', marginBottom: '16px' }}>Arus Kas Tahun Ini</h4>
+          <div className="card animate-in delay-3" style={{ padding: '24px', borderTop: '1px solid rgba(251, 191, 36, 0.3)' }}>
+            <h4 style={{ fontSize: '15px', fontWeight: '600', marginBottom: '16px' }}>Dana Operasional <span style={{ fontSize: '12px', fontWeight: '400', color: 'var(--text-3)' }}>(Sumber Iuran Wajib)</span></h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '8px' }}>
-                  <span style={{ color: 'var(--text-2)' }}>Pemasukan</span>
-                  <span style={{ color: 'var(--success)', fontWeight:'600' }}>{formatCurrency(ringkasan.pemasukan.total)}</span>
+                  <span style={{ color: 'var(--text-2)' }}>Iuran Wajib Masuk</span>
+                  <span style={{ color: 'var(--warning)', fontWeight:'600' }}>{formatCurrency(ringkasan.danaOperasional?.masuk?.iuranWajib)}</span>
                 </div>
                 <div style={{ height: '8px', background: 'rgba(255,255,255,0.05)', borderRadius: '100px', overflow: 'hidden' }}>
-                  <div style={{ width: '100%', height: '100%', background: 'var(--success)', borderRadius: '100px' }}></div>
+                  <div style={{ width: '100%', height: '100%', background: 'var(--warning)', borderRadius: '100px' }}></div>
                 </div>
               </div>
               
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '8px' }}>
                   <span style={{ color: 'var(--text-2)' }}>Pengeluaran Operasional</span>
-                  <span style={{ color: 'var(--danger)', fontWeight:'600' }}>{formatCurrency(ringkasan.pengeluaran.opex)}</span>
+                  <span style={{ color: 'var(--danger)', fontWeight:'600' }}>{formatCurrency(ringkasan.danaOperasional?.keluar?.pengeluaranOpex)}</span>
                 </div>
                 <div style={{ height: '8px', background: 'rgba(255,255,255,0.05)', borderRadius: '100px', overflow: 'hidden' }}>
-                  <div style={{ width: ringkasan.pemasukan.total > 0 ? `${(ringkasan.pengeluaran.opex / ringkasan.pemasukan.total) * 100}%` : '0%', height: '100%', background: 'var(--danger)', borderRadius: '100px' }}></div>
+                  <div style={{ width: ringkasan.danaOperasional?.masuk?.iuranWajib > 0 ? `${(ringkasan.danaOperasional?.keluar?.pengeluaranOpex / ringkasan.danaOperasional?.masuk?.iuranWajib) * 100}%` : '0%', height: '100%', background: 'var(--danger)', borderRadius: '100px' }}></div>
                 </div>
               </div>
 
               <div style={{ marginTop: '12px', padding: '16px', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', textAlign: 'center' }}>
-                <div style={{ fontSize: '12px', color: 'var(--text-3)', marginBottom: '4px' }}>Sisa Saldo Kas</div>
-                <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--text-1)' }}>{formatCurrency(ringkasan.saldo)}</div>
+                <div style={{ fontSize: '12px', color: 'var(--text-3)', marginBottom: '4px' }}>Saldo Dana Operasional</div>
+                <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--text-1)' }}>{formatCurrency(ringkasan.danaOperasional?.saldo)}</div>
               </div>
             </div>
           </div>

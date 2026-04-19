@@ -83,19 +83,67 @@ export default function Laporan() {
           <div>
             {type === 'ringkasan' && (
               <div style={{ padding: '32px' }}>
-                <h3 style={{ marginBottom: '24px' }}>Ringkasan Kas Tahunan ({data.year})</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
-                   <div style={{ padding: '24px', borderRadius: '16px', background: 'rgba(52, 211, 153, 0.05)', border: '1px solid rgba(52, 211, 153, 0.1)' }}>
-                      <div style={{ fontSize: '13px', color: 'var(--success)', marginBottom: '8px' }}>Total Pemasukan</div>
-                      <div style={{ fontSize: '24px', fontWeight: '700' }}>{formatCurrency(data.pemasukan.total)}</div>
+                <h3 style={{ marginBottom: '24px' }}>Ringkasan Kas Tahunan ({data.year || year})</h3>
+
+                {/* Total Saldo Keseluruhan */}
+                <div style={{ padding: '24px', borderRadius: '16px', background: 'rgba(79, 172, 254, 0.05)', border: '1px solid rgba(79, 172, 254, 0.1)', marginBottom: '32px' }}>
+                   <div style={{ fontSize: '13px', color: 'var(--accent-1)', marginBottom: '8px' }}>Total Saldo Kas Koperasi</div>
+                   <div style={{ fontSize: '32px', fontWeight: '700' }}>{formatCurrency(data.totalSaldo)}</div>
+                </div>
+
+                {/* Dana Simpanan - Sumber Dana Pinjaman Anggota */}
+                <div style={{ marginBottom: '32px' }}>
+                   <h4 style={{ fontSize: '16px', fontWeight: '600', marginBottom: '16px', color: 'var(--success)' }}>Dana Simpanan (Sumber Pinjaman Anggota)</h4>
+                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '16px' }}>
+                      <div style={{ padding: '20px', borderRadius: '12px', background: 'rgba(52, 211, 153, 0.05)', border: '1px solid rgba(52, 211, 153, 0.1)' }}>
+                         <div style={{ fontSize: '12px', color: 'var(--text-3)', marginBottom: '4px' }}>Simpanan Wajib</div>
+                         <div style={{ fontSize: '18px', fontWeight: '700' }}>{formatCurrency(data.danaSimpanan?.masuk?.simpananWajib)}</div>
+                      </div>
+                      <div style={{ padding: '20px', borderRadius: '12px', background: 'rgba(52, 211, 153, 0.05)', border: '1px solid rgba(52, 211, 153, 0.1)' }}>
+                         <div style={{ fontSize: '12px', color: 'var(--text-3)', marginBottom: '4px' }}>Simpanan Sukarela</div>
+                         <div style={{ fontSize: '18px', fontWeight: '700' }}>{formatCurrency(data.danaSimpanan?.masuk?.simpananSukarela)}</div>
+                      </div>
+                      <div style={{ padding: '20px', borderRadius: '12px', background: 'rgba(52, 211, 153, 0.05)', border: '1px solid rgba(52, 211, 153, 0.1)' }}>
+                         <div style={{ fontSize: '12px', color: 'var(--text-3)', marginBottom: '4px' }}>Cicilan Pinjaman (Pokok + Jasa)</div>
+                         <div style={{ fontSize: '18px', fontWeight: '700' }}>{formatCurrency(data.danaSimpanan?.masuk?.cicilanPinjaman)}</div>
+                      </div>
                    </div>
-                   <div style={{ padding: '24px', borderRadius: '16px', background: 'rgba(248, 113, 113, 0.05)', border: '1px solid rgba(248, 113, 113, 0.1)' }}>
-                      <div style={{ fontSize: '13px', color: 'var(--danger)', marginBottom: '8px' }}>Total Pengeluaran</div>
-                      <div style={{ fontSize: '24px', fontWeight: '700' }}>{formatCurrency(data.pengeluaran.total)}</div>
+                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '16px' }}>
+                      <div style={{ padding: '20px', borderRadius: '12px', background: 'rgba(52, 211, 153, 0.08)', border: '1px solid rgba(52, 211, 153, 0.2)' }}>
+                         <div style={{ fontSize: '12px', color: 'var(--success)', marginBottom: '4px' }}>Total Dana Masuk</div>
+                         <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--success)' }}>{formatCurrency(data.danaSimpanan?.masuk?.total)}</div>
+                      </div>
+                      <div style={{ padding: '20px', borderRadius: '12px', background: 'rgba(248, 113, 113, 0.08)', border: '1px solid rgba(248, 113, 113, 0.2)' }}>
+                         <div style={{ fontSize: '12px', color: 'var(--danger)', marginBottom: '4px' }}>Pinjaman Dicairkan</div>
+                         <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--danger)' }}>{formatCurrency(data.danaSimpanan?.keluar?.pinjamanCair)}</div>
+                      </div>
+                      <div style={{ padding: '20px', borderRadius: '12px', background: 'rgba(248, 113, 113, 0.05)', border: '1px solid rgba(248, 113, 113, 0.15)' }}>
+                         <div style={{ fontSize: '12px', color: 'var(--danger)', marginBottom: '4px' }}>Pengeluaran Pinjaman</div>
+                         <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--danger)' }}>{formatCurrency(data.danaSimpanan?.keluar?.pengeluaranPinjaman)}</div>
+                      </div>
+                      <div style={{ padding: '20px', borderRadius: '12px', background: 'rgba(79, 172, 254, 0.08)', border: '1px solid rgba(79, 172, 254, 0.2)' }}>
+                         <div style={{ fontSize: '12px', color: 'var(--accent-1)', marginBottom: '4px' }}>Saldo Dana Simpanan</div>
+                         <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--accent-1)' }}>{formatCurrency(data.danaSimpanan?.saldo)}</div>
+                      </div>
                    </div>
-                   <div style={{ padding: '24px', borderRadius: '16px', background: 'rgba(79, 172, 254, 0.05)', border: '1px solid rgba(79, 172, 254, 0.1)' }}>
-                      <div style={{ fontSize: '13px', color: 'var(--accent-1)', marginBottom: '8px' }}>Sisa Saldo Kas</div>
-                      <div style={{ fontSize: '24px', fontWeight: '700' }}>{formatCurrency(data.saldo)}</div>
+                </div>
+
+                {/* Dana Operasional - Sumber Dana Pengeluaran */}
+                <div>
+                   <h4 style={{ fontSize: '16px', fontWeight: '600', marginBottom: '16px', color: 'var(--warning)' }}>Dana Operasional (Sumber Iuran Wajib)</h4>
+                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px' }}>
+                      <div style={{ padding: '20px', borderRadius: '12px', background: 'rgba(251, 191, 36, 0.08)', border: '1px solid rgba(251, 191, 36, 0.2)' }}>
+                         <div style={{ fontSize: '12px', color: 'var(--warning)', marginBottom: '4px' }}>Iuran Wajib Masuk</div>
+                         <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--warning)' }}>{formatCurrency(data.danaOperasional?.masuk?.iuranWajib)}</div>
+                      </div>
+                      <div style={{ padding: '20px', borderRadius: '12px', background: 'rgba(248, 113, 113, 0.08)', border: '1px solid rgba(248, 113, 113, 0.2)' }}>
+                         <div style={{ fontSize: '12px', color: 'var(--danger)', marginBottom: '4px' }}>Pengeluaran Operasional</div>
+                         <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--danger)' }}>{formatCurrency(data.danaOperasional?.keluar?.pengeluaranOpex)}</div>
+                      </div>
+                      <div style={{ padding: '20px', borderRadius: '12px', background: 'rgba(79, 172, 254, 0.08)', border: '1px solid rgba(79, 172, 254, 0.2)' }}>
+                         <div style={{ fontSize: '12px', color: 'var(--accent-1)', marginBottom: '4px' }}>Saldo Dana Operasional</div>
+                         <div style={{ fontSize: '20px', fontWeight: '700', color: 'var(--accent-1)' }}>{formatCurrency(data.danaOperasional?.saldo)}</div>
+                      </div>
                    </div>
                 </div>
               </div>
@@ -114,20 +162,20 @@ export default function Laporan() {
                       </tr>
                     </thead>
                     <tbody>
-                       {data.map((row: any, i: number) => (
+                       {Array.isArray(data) ? data.map((row: any, i: number) => (
                           <tr key={i} style={{ borderBottom: '1px solid var(--border)' }}>
                              <td style={{ padding: '12px 24px' }}>
                                 <div style={{ fontWeight: '600' }}>{row.name}</div>
                                 <div style={{ color: 'var(--text-3)', fontSize: '10px' }}>{formatMemberNumber(row.memberNumber)}</div>
                              </td>
-                             {row.bulan.map((b: any, j: number) => (
+                             {row.bulan?.map((b: any, j: number) => (
                                 <td key={j} style={{ padding: '12px 5px', textAlign: 'center', color: b.jumlah > 0 ? 'var(--success)' : 'var(--text-3)' }}>
                                    {b.jumlah > 0 ? "✓" : "-"}
                                 </td>
                              ))}
                              <td style={{ padding: '12px 24px', textAlign: 'right', fontWeight: '600' }}>{formatCurrency(row.total)}</td>
                           </tr>
-                       ))}
+                       )) : <tr><td colSpan={14} style={{padding: '24px', textAlign: 'center', color: 'var(--text-3)'}}>Data tidak tersedia dalam format yang benar.</td></tr>}
                     </tbody>
                   </table>
                </div>
@@ -145,7 +193,7 @@ export default function Laporan() {
                        </tr>
                     </thead>
                     <tbody>
-                       {data.map((row: any, i: number) => (
+                       {Array.isArray(data) ? data.map((row: any, i: number) => (
                           <tr key={i} style={{ borderBottom: '1px solid var(--border)' }}>
                              <td style={{ padding: '16px 24px' }}>
                                 <div style={{ fontWeight: '600' }}>{row.name}</div>
@@ -155,7 +203,7 @@ export default function Laporan() {
                              <td style={{ padding: '16px 24px' }}>{formatCurrency(row.simpananSukarela)}</td>
                              <td style={{ padding: '16px 24px', textAlign: 'right', fontWeight: '700' }}>{formatCurrency(row.total)}</td>
                           </tr>
-                       ))}
+                       )) : <tr><td colSpan={4} style={{padding: '24px', textAlign: 'center', color: 'var(--text-3)'}}>Data tidak tersedia dalam format yang benar.</td></tr>}
                     </tbody>
                   </table>
                </div>
@@ -174,11 +222,11 @@ export default function Laporan() {
                        </tr>
                     </thead>
                     <tbody>
-                       {data.map((row: any, i: number) => (
+                       {Array.isArray(data) ? data.map((row: any, i: number) => (
                           <tr key={i} style={{ borderBottom: '1px solid var(--border)' }}>
                              <td style={{ padding: '16px 24px' }}>
-                                <div style={{ fontWeight: '600' }}>{row.member.name}</div>
-                                <div style={{ color: 'var(--text-3)', fontSize: '12px' }}>{formatMemberNumber(row.member.memberNumber)} (Cair: {new Date(row.disbursementDate).toLocaleDateString()})</div>
+                                <div style={{ fontWeight: '600' }}>{row.member?.name}</div>
+                                <div style={{ color: 'var(--text-3)', fontSize: '12px' }}>{formatMemberNumber(row.member?.memberNumber)} (Cair: {row.disbursementDate ? new Date(row.disbursementDate).toLocaleDateString() : '-'})</div>
                              </td>
                              <td style={{ padding: '16px 24px' }}>{formatCurrency(row.principalAmount)}</td>
                              <td style={{ padding: '16px 24px', color: 'var(--success)' }}>{formatCurrency(row.totalPaid)}</td>
@@ -189,7 +237,7 @@ export default function Laporan() {
                                 </span>
                              </td>
                           </tr>
-                       ))}
+                       )) : <tr><td colSpan={5} style={{padding: '24px', textAlign: 'center', color: 'var(--text-3)'}}>Data tidak tersedia dalam format yang benar.</td></tr>}
                     </tbody>
                   </table>
                </div>
