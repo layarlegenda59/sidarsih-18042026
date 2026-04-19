@@ -11,6 +11,7 @@ export default function Sidebar() {
     { name: 'Iuran & Simpanan', icon: '💰', href: '/iuran-simpanan' },
     { name: 'Pinjaman', icon: '🤝', href: '/pinjaman' },
     { name: 'Laporan Keuangan', icon: '📊', href: '/laporan' },
+    { name: 'Pengeluaran', icon: '📉', href: '/pengeluaran' },
     { name: 'Anggota KPPA', icon: '👥', href: '/anggota' },
   ];
 

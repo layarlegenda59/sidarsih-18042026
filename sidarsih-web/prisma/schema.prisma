@@ -1,0 +1,103 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Member {
+  id           String   @id @default(uuid())
+  memberNumber String   @unique // Contoh: "A-001"
+  name         String
+  phone        String?  @unique // Nomor WhatsApp (kunci verifikasi Bot)
+  address      String?
+  rw           String?
+  kelurahan    String?
+  status       String   @default("ACTIVE") // ACTIVE, INACTIVE
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  dues         Dues[]
+  savings      Saving[]
+  loans        Loan[]
+}
+
+model Dues { // Iuran Wajib Bulanan
+  id            String   @id @default(uuid())
+  memberId      String
+  member        Member   @relation(fields: [memberId], references: [id])
+  paymentDate   DateTime
+  periodMonth   Int      // 1-12
+  periodYear    Int      // Contoh: 2023
+  amount        Int
+  paymentMethod String   // Tunai, Transfer
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Saving { // Simpanan Wajib & Sukarela
+  id            String   @id @default(uuid())
+  memberId      String
+  member        Member   @relation(fields: [memberId], references: [id])
+  paymentDate   DateTime
+  savingType    String   // WAJIB, SUKARELA
+  amount        Int
+  paymentMethod String
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Loan { // Pinjaman
+  id                String            @id @default(uuid())
+  memberId          String
+  member            Member            @relation(fields: [memberId], references: [id])
+  disbursementDate  DateTime
+  principalAmount   Int               // Pokok Pinjaman
+  tenorMonths       Int               // Lama cicilan
+  interestRate      Float             // Jasa dalam persentase, 0% sesuai PRD, atau ada admin 1%
+  purpose           String?
+  status            String            @default("ACTIVE") // ACTIVE, PAID_OFF
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  installments      LoanInstallment[]
+}
+
+model LoanInstallment { // Cicilan Pinjaman
+  id              String   @id @default(uuid())
+  loanId          String
+  loan            Loan     @relation(fields: [loanId], references: [id])
+  paymentDate     DateTime
+  principalAmount Int      // Pembayaran Pokok
+  interestAmount  Int      // Pembayaran Jasa/Admin
+  totalAmount     Int      // Pokok + Jasa
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Expense { // Pengeluaran (OPEX)
+  id          String   @id @default(uuid())
+  expenseDate DateTime
+  category    String   // Perawatan Pipa, Honor, dll
+  notes       String?  // Keterangan
+  amount      Int
+  hasProof    Boolean  @default(false)
+  inputBy     String   // Nama penginput (bisa ditautkan ke tabel User/Admin ke depannya)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model User { // Admin System
+  id       String @id @default(uuid())
+  name     String
+  email    String @unique
+  password String
+  role     String @default("ADMIN") // SUPER_ADMIN, ADMIN (Pengurus)
+}
