@@ -31,9 +31,8 @@ export async function GET(req: NextRequest) {
     const [data, total] = await Promise.all([
       prisma.member.findMany({
         where,
-        skip,
-        take: limit,
-        orderBy: { memberNumber: "asc" },
+        // Remove DB-level orderBy to sort numerically in JS for small datasets
+        // orderBy: { memberNumber: "asc" },
         select: {
           id: true,
           memberNumber: true,
@@ -50,7 +49,17 @@ export async function GET(req: NextRequest) {
       prisma.member.count({ where }),
     ]);
 
-    return paginatedResponse(data, total, page, limit);
+    // Numeric sort in Javascript
+    const sortedData = data.sort((a, b) => {
+      const numA = parseInt(String(a.memberNumber).replace(/\D/g, '')) || 0;
+      const numB = parseInt(String(b.memberNumber).replace(/\D/g, '')) || 0;
+      return numA - numB;
+    });
+
+    // Manual pagination after sort
+    const paginatedData = sortedData.slice(skip, skip + limit);
+
+    return paginatedResponse(paginatedData, total, page, limit);
   } catch (err) {
     return serverError(err);
   }
@@ -75,7 +84,11 @@ export async function POST(req: NextRequest) {
     });
 
     return successResponse(member, "Anggota berhasil ditambahkan", 201);
-  } catch (err) {
+  } catch (err: any) {
+    if (err.code === 'P2002') {
+      const field = err.meta?.target?.[0] || 'data';
+      return errorResponse(`Gagal: ${field === 'memberNumber' ? 'Nomor Anggota' : 'Nomor WhatsApp'} sudah terdaftar`, 409);
+    }
     return serverError(err);
   }
 }

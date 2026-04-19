@@ -1,6 +1,8 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 import { fetchApi, endpoints, formatCurrency, formatDate, formatNumber, parseNumber, formatMemberNumber } from '@/lib/api-client';
+import ImportModal from '@/components/ImportModal';
+import * as XLSX from 'xlsx';
 
 export default function Pinjaman() {
   const [loans, setLoans] = useState<any[]>([]);
@@ -8,6 +10,7 @@ export default function Pinjaman() {
   const [loading, setLoading] = useState(true);
   const [showLoanModal, setShowLoanModal] = useState(false);
   const [showInstallmentModal, setShowInstallmentModal] = useState(false);
+  const [showImportModal, setShowImportModal] = useState(false);
   const [selectedLoan, setSelectedLoan] = useState<any>(null);
 
   const [loanForm, setLoanForm] = useState({
@@ -88,6 +91,49 @@ export default function Pinjaman() {
     setShowInstallmentModal(true);
   };
 
+  const handleImport = async (data: any[]) => {
+    setLoading(true);
+    try {
+      for (const row of data) {
+        const memberNum = String(row["Nomor Anggota"]).replace(/[^0-9]/g, '');
+        const member = members.find(m => String(m.memberNumber).replace(/[^0-9]/g, '') === memberNum);
+        
+        if (!member) continue;
+
+        const amount = typeof row["Nominal Pokok"] === 'number' ? row["Nominal Pokok"] : parseInt(String(row["Nominal Pokok"]).replace(/\D/g, '')) || 0;
+        const date = row["Tanggal Cair"] ? new Date(row["Tanggal Cair"]).toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
+        
+        await fetchApi(endpoints.pinjaman, {
+          method: 'POST',
+          body: JSON.stringify({
+            memberId: member.id,
+            principalAmount: amount,
+            tenorMonths: String(row["Tenor"] || "6"),
+            disbursementDate: date,
+            purpose: row["Tujuan"] || "Import"
+          })
+        });
+      }
+      alert(`Berhasil mengimport ${data.length} data pinjaman.`);
+      loadData();
+    } catch (err: any) {
+      alert("Gagal import: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const downloadTemplate = () => {
+    const data = [
+      { "Nomor Anggota": "KPPA-01", "Tanggal Cair": "2024-01-01", "Nominal Pokok": 5000000, "Tenor": 12, "Tujuan": "Modal Usaha" },
+      { "Nomor Anggota": "KPPA-02", "Tanggal Cair": "2024-01-05", "Nominal Pokok": 2000000, "Tenor": 6, "Tujuan": "Biaya Sekolah" },
+    ];
+    const ws = XLSX.utils.json_to_sheet(data);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Template Pinjaman");
+    XLSX.writeFile(wb, "Template_Pinjaman.xlsx");
+  };
+
   return (
     <>
       <div className="animate-in">
@@ -96,12 +142,20 @@ export default function Pinjaman() {
             <h2 style={{ fontSize: '32px', fontWeight: '700', marginBottom: '8px' }}>Manajemen Pinjaman</h2>
             <p style={{ color: 'var(--text-2)', fontSize: '15px' }}>Kelola pengajuan, pencairan, dan angsuran pinjaman koperasi.</p>
           </div>
-          <button 
-            onClick={() => setShowLoanModal(true)}
-            style={{ padding: '12px 24px', background: 'var(--accent-1)', border: 'none', borderRadius: '12px', color: '#000', fontWeight: '600', cursor: 'pointer' }}
-          >
-            + Buat Pinjaman Baru
-          </button>
+          <div style={{ display: 'flex', gap: '12px' }}>
+            <button 
+              onClick={() => setShowImportModal(true)}
+              style={{ padding: '12px 24px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '12px', color: 'var(--text-1)', fontWeight: '600', cursor: 'pointer' }}
+            >
+              📥 Import Excel
+            </button>
+            <button 
+              onClick={() => setShowLoanModal(true)}
+              style={{ padding: '12px 24px', background: 'var(--accent-1)', border: 'none', borderRadius: '12px', color: '#000', fontWeight: '600', cursor: 'pointer' }}
+            >
+              + Buat Pinjaman Baru
+            </button>
+          </div>
         </header>
 
         <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
@@ -154,7 +208,7 @@ export default function Pinjaman() {
                        {loan.status === 'ACTIVE' ? (
                          <>
                            <div style={{ fontSize: '14px', fontWeight: '600', color: isOverdue ? 'var(--danger)' : 'var(--text-1)' }}>
-                             {nextDueDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
+                              {formatDate(nextDueDate)}
                            </div>
                            <div style={{ fontSize: '11px', color: isOverdue ? 'var(--danger)' : 'var(--text-3)' }}>
                              {isOverdue ? "⚠️ Lewat Jatuh Tempo" : "Jadwal Berikutnya"}
@@ -260,7 +314,10 @@ export default function Pinjaman() {
             <p style={{ fontSize: '14px', color: 'var(--text-2)', marginBottom: '24px' }}>{selectedLoan.member.name} - Pokok Rp {selectedLoan.principalAmount.toLocaleString()}</p>
             <form onSubmit={handleCreateInstallment} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '13px', marginBottom: '8px', color: 'var(--text-2)' }}>Tanggal Bayar</label>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                  <label style={{ fontSize: '13px', color: 'var(--text-2)' }}>Tanggal Bayar</label>
+                  <span style={{ fontSize: '11px', color: 'var(--accent-1)', fontWeight: '600' }}>{formatDate(installmentForm.paymentDate)}</span>
+                </div>
                 <input type="date" 
                   style={{ width: '100%', padding: '12px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '8px', color: 'var(--text-1)' }}
                   value={installmentForm.paymentDate}
@@ -303,6 +360,19 @@ export default function Pinjaman() {
           </div>
         </div>
       )}
+
+      <ImportModal 
+        isOpen={showImportModal}
+        onClose={() => setShowImportModal(false)}
+        onImport={handleImport}
+        title="Pinjaman"
+        expectedHeaders={["Nomor Anggota", "Tanggal Cair", "Nominal Pokok", "Tenor", "Tujuan"]}
+      />
+      <div style={{ position: 'fixed', bottom: '24px', right: '24px' }}>
+         <button onClick={downloadTemplate} style={{ padding: '12px 20px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '100px', cursor: 'pointer', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+           📄 Download Template Excel
+         </button>
+      </div>
     </>
   );
 }

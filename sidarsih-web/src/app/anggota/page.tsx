@@ -1,20 +1,26 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 import { fetchApi, endpoints, formatMemberNumber } from '@/lib/api-client';
+import ImportModal from '@/components/ImportModal';
+import * as XLSX from 'xlsx';
 
 export default function Anggota() {
   const [members, setMembers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [meta, setMeta] = useState<any>({ totalPages: 1, total: 0 });
   const [showModal, setShowModal] = useState(false);
+  const [showImportModal, setShowImportModal] = useState(false);
   const [currentMember, setCurrentMember] = useState<any>(null);
   const [formData, setFormData] = useState({ memberNumber: "", name: "", phone: "", address: "", rw: "", kelurahan: "", status: "ACTIVE" });
 
   const loadMembers = async () => {
     setLoading(true);
     try {
-      const res = await fetchApi(`${endpoints.anggota}?q=${search}`);
+      const res = await fetchApi(`${endpoints.anggota}?q=${search}&page=${page}&limit=10`);
       setMembers(res.data);
+      if (res.meta) setMeta(res.meta);
     } catch (err) {
       console.error(err);
     } finally {
@@ -23,8 +29,14 @@ export default function Anggota() {
   };
 
   useEffect(() => {
-    const timer = setTimeout(loadMembers, 500);
+    const timer = setTimeout(() => {
+      loadMembers();
+    }, search ? 500 : 0);
     return () => clearTimeout(timer);
+  }, [search, page]);
+
+  useEffect(() => {
+    setPage(1);
   }, [search]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -74,6 +86,61 @@ export default function Anggota() {
     }
   };
 
+  const handleImport = async (data: any[]) => {
+    if (data.length === 0) {
+      alert("File kosong atau tidak terbaca.");
+      return;
+    }
+    
+    // Check headers
+    const firstRow = data[0];
+    if (!firstRow.hasOwnProperty("Nomor") || !firstRow.hasOwnProperty("Nama")) {
+      alert("Format kolom tidak sesuai. Pastikan ada kolom 'Nomor' dan 'Nama'.");
+      return;
+    }
+
+    setLoading(true);
+    let successCount = 0;
+    let failCount = 0;
+    
+    for (const row of data) {
+      try {
+        const phone = row["Telepon"] ? String(row["Telepon"]) : null;
+        await fetchApi(endpoints.anggota, {
+          method: 'POST',
+          body: JSON.stringify({
+            memberNumber: String(row["Nomor"] || ""),
+            name: String(row["Nama"] || ""),
+            phone,
+            rw: String(row["RW"] || ""),
+            kelurahan: String(row["Kelurahan"] || "Cilame"),
+            address: String(row["Alamat"] || ""),
+            status: "ACTIVE"
+          })
+        });
+        successCount++;
+      } catch (err) {
+        console.error(err);
+        failCount++;
+      }
+    }
+    
+    alert(`Import selesai. Berhasil: ${successCount}, Gagal: ${failCount} (Mungkin nomor anggota sudah ada).`);
+    loadMembers();
+    setLoading(false);
+  };
+
+  const downloadTemplate = () => {
+    const data = [
+      { "Nomor": "KPPA-01", "Nama": "Budi Santoso", "Telepon": "812345678", "RW": "01", "Kelurahan": "Cilame", "Alamat": "Komplek ABC Blok D1" },
+      { "Nomor": "KPPA-02", "Nama": "Siti Aminah", "Telepon": "898765432", "RW": "05", "Kelurahan": "Cilame", "Alamat": "Jl. Melati No. 12" },
+    ];
+    const ws = XLSX.utils.json_to_sheet(data);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Template Anggota");
+    XLSX.writeFile(wb, "Template_Anggota.xlsx");
+  };
+
   return (
     <>
       <div className="animate-in">
@@ -82,12 +149,20 @@ export default function Anggota() {
             <h2 style={{ fontSize: '32px', fontWeight: '700', marginBottom: '8px' }}>Data Anggota KPPA</h2>
             <p style={{ color: 'var(--text-2)', fontSize: '15px' }}>Direktori keanggotaan dan status Bot WhatsApp masing-masing anggota.</p>
           </div>
-          <button 
-            onClick={() => { setCurrentMember(null); setFormData({ memberNumber: "", name: "", phone: "", address: "", rw: "", kelurahan: "", status: "ACTIVE" }); setShowModal(true); }}
-            style={{ padding: '12px 24px', background: 'var(--accent-1)', border: 'none', borderRadius: '12px', color: '#000', fontWeight: '600', cursor: 'pointer' }}
-          >
-            + Tambah Anggota
-          </button>
+          <div style={{ display: 'flex', gap: '12px' }}>
+            <button 
+              onClick={() => setShowImportModal(true)}
+              style={{ padding: '12px 24px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '12px', color: 'var(--text-1)', fontWeight: '600', cursor: 'pointer' }}
+            >
+              📥 Import Excel
+            </button>
+            <button 
+              onClick={() => { setCurrentMember(null); setFormData({ memberNumber: "", name: "", phone: "", address: "", rw: "", kelurahan: "", status: "ACTIVE" }); setShowModal(true); }}
+              style={{ padding: '12px 24px', background: 'var(--accent-1)', border: 'none', borderRadius: '12px', color: '#000', fontWeight: '600', cursor: 'pointer' }}
+            >
+              + Tambah Anggota
+            </button>
+          </div>
         </header>
 
         <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
@@ -149,6 +224,31 @@ export default function Anggota() {
               ))}
             </tbody>
           </table>
+          
+          <div style={{ padding: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.01)', borderTop: '1px solid var(--border)' }}>
+            <div style={{ fontSize: '13px', color: 'var(--text-3)' }}>
+              Menampilkan {members.length} dari {meta.total} Anggota
+            </div>
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <button 
+                disabled={page <= 1 || loading}
+                onClick={() => setPage(page - 1)}
+                style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid var(--border)', background: 'transparent', color: page <= 1 ? 'var(--text-3)' : 'var(--text-1)', cursor: page <= 1 ? 'not-allowed' : 'pointer', fontSize: '13px' }}
+              >
+                Sebelumnya
+              </button>
+              <div style={{ display: 'flex', alignItems: 'center', px: '12px', fontSize: '13px', color: 'var(--text-2)' }}>
+                Halaman {page} dari {meta.totalPages}
+              </div>
+              <button 
+                disabled={page >= meta.totalPages || loading}
+                onClick={() => setPage(page + 1)}
+                style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid var(--border)', background: 'transparent', color: page >= meta.totalPages ? 'var(--text-3)' : 'var(--text-1)', cursor: page >= meta.totalPages ? 'not-allowed' : 'pointer', fontSize: '13px' }}
+              >
+                Selanjutnya
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -221,6 +321,19 @@ export default function Anggota() {
           </div>
         </div>
       )}
+
+      <ImportModal 
+        isOpen={showImportModal}
+        onClose={() => setShowImportModal(false)}
+        onImport={handleImport}
+        title="Anggota"
+        expectedHeaders={["Nomor", "Nama", "Telepon", "RW", "Kelurahan", "Alamat"]}
+      />
+      <div style={{ position: 'fixed', bottom: '24px', right: '24px' }}>
+         <button onClick={downloadTemplate} style={{ padding: '12px 20px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '100px', cursor: 'pointer', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+           📄 Download Template Excel
+         </button>
+      </div>
     </>
   );
 }

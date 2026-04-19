@@ -82,14 +82,15 @@ model LoanInstallment { // Cicilan Pinjaman
   updatedAt       DateTime @updatedAt
 }
 
-model Expense { // Pengeluaran (OPEX)
+model Expense { // Arus Kas / Pengeluaran
   id          String   @id @default(uuid())
   expenseDate DateTime
+  type        String   @default("CREDIT") // DEBIT (Masuk), CREDIT (Keluar)
   category    String   // Perawatan Pipa, Honor, dll
   notes       String?  // Keterangan
   amount      Int
   hasProof    Boolean  @default(false)
-  inputBy     String   // Nama penginput (bisa ditautkan ke tabel User/Admin ke depannya)
+  inputBy     String   // Nama penginput
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }

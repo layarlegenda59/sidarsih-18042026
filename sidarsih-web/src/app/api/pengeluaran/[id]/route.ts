@@ -27,15 +27,16 @@ export async function PUT(req: NextRequest, { params }: Params) {
   try {
     const { id } = await params;
     const body = await req.json();
-    const { expenseDate, category, notes, amount, hasProof, inputBy } = body;
+    const { expenseDate, type, category, notes, amount, hasProof, inputBy } = body;
 
     const exists = await prisma.expense.findUnique({ where: { id } });
-    if (!exists) return notFound("Pengeluaran tidak ditemukan");
+    if (!exists) return notFound("Transaksi tidak ditemukan");
 
     const updated = await prisma.expense.update({
       where: { id },
       data: {
         ...(expenseDate && { expenseDate: new Date(expenseDate) }),
+        ...(type !== undefined && { type }),
         ...(category !== undefined && { category }),
         ...(notes !== undefined && { notes }),
         ...(amount !== undefined && { amount: parseInt(amount) }),

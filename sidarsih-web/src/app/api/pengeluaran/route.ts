@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
       ...(q ? { OR: [{ category: { contains: q, mode: "insensitive" as const } }, { notes: { contains: q, mode: "insensitive" as const } }] } : {}),
     };
 
-    const [data, total, totalAmount] = await Promise.all([
+    const [data, total, sums] = await Promise.all([
       prisma.expense.findMany({
         where,
         skip,
@@ -30,13 +30,22 @@ export async function GET(req: NextRequest) {
         orderBy: { expenseDate: "desc" },
       }),
       prisma.expense.count({ where }),
-      prisma.expense.aggregate({ where, _sum: { amount: true } }),
+      prisma.expense.groupBy({
+        by: ['type'],
+        where,
+        _sum: { amount: true }
+      }),
     ]);
+
+    const totalDebit = sums.find(s => s.type === 'DEBIT')?._sum.amount ?? 0;
+    const totalCredit = sums.find(s => s.type === 'CREDIT')?._sum.amount ?? 0;
 
     return successResponse({
       items: data,
       total,
-      totalAmount: totalAmount._sum.amount ?? 0,
+      totalDebit,
+      totalCredit,
+      balance: totalDebit - totalCredit,
       page,
       limit,
       totalPages: Math.ceil(total / limit),
@@ -49,25 +58,27 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { expenseDate, category, notes, amount, hasProof, inputBy } = body;
+    const { expenseDate, type, category, notes, amount, hasProof, inputBy } = body;
 
-    if (!expenseDate || !category || !amount || !inputBy) {
-      return errorResponse("Field wajib: expenseDate, category, amount, inputBy");
+    if (!expenseDate || !category || amount === undefined || !inputBy) {
+      return errorResponse(`Field wajib tidak lengkap: ${!expenseDate ? 'Tanggal ' : ''}${!category ? 'Kategori ' : ''}${amount === undefined ? 'Nominal ' : ''}${!inputBy ? 'Penginput' : ''}`);
     }
 
     const expense = await prisma.expense.create({
       data: {
         expenseDate: new Date(expenseDate),
-        category,
-        notes,
-        amount: parseInt(amount),
+        type: type || "CREDIT",
+        category: String(category),
+        notes: notes ? String(notes) : "",
+        amount: parseInt(String(amount)) || 0,
         hasProof: Boolean(hasProof),
-        inputBy,
+        inputBy: String(inputBy),
       },
     });
 
-    return successResponse(expense, "Pengeluaran berhasil dicatat", 201);
-  } catch (err) {
-    return serverError(err);
+    return successResponse(expense, "Berhasil mencatat transaksi", 201);
+  } catch (err: any) {
+    console.error("DEBUG POST ARUS KAS ERROR:", err);
+    return errorResponse(`Server Error: ${err.message}`, 500);
   }
 }

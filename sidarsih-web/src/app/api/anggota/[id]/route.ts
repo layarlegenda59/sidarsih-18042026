@@ -65,8 +65,18 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
     const exists = await prisma.member.findUnique({ where: { id } });
     if (!exists) return notFound("Anggota tidak ditemukan");
 
-    await prisma.member.delete({ where: { id } });
-    return successResponse(null, "Anggota berhasil dihapus");
+    // Manual cascade delete because it's safer than generic DB level if not configured
+    await prisma.$transaction([
+      prisma.dues.deleteMany({ where: { memberId: id } }),
+      prisma.saving.deleteMany({ where: { memberId: id } }),
+      prisma.loanInstallment.deleteMany({ 
+        where: { loan: { memberId: id } } 
+      }),
+      prisma.loan.deleteMany({ where: { memberId: id } }),
+      prisma.member.delete({ where: { id } }),
+    ]);
+
+    return successResponse(null, "Anggota dan seluruh data terkait berhasil dihapus");
   } catch (err) {
     return serverError(err);
   }

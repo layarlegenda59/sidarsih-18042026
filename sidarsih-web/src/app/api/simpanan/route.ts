@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { memberId, paymentDate, savingType, amount, paymentMethod, notes } = body;
 
-    if (!memberId || !paymentDate || !savingType || !amount || !paymentMethod) {
+    if (!memberId || !paymentDate || !savingType || amount === undefined || !paymentMethod) {
       return errorResponse("Field wajib: memberId, paymentDate, savingType, amount, paymentMethod");
     }
     if (!["WAJIB", "SUKARELA"].includes(savingType)) {

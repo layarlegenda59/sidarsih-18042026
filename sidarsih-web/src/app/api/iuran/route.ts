@@ -46,8 +46,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { memberId, paymentDate, periodMonth, periodYear, amount, paymentMethod, notes } = body;
 
-    if (!memberId || !paymentDate || !periodMonth || !periodYear || !amount || !paymentMethod) {
-      return errorResponse("Field wajib: memberId, paymentDate, periodMonth, periodYear, amount, paymentMethod");
+    if (!memberId || !paymentDate || !periodMonth || !periodYear || amount === undefined || !paymentMethod) {
+      return errorResponse(`Field wajib: memberId, paymentDate, periodMonth, periodYear, amount, paymentMethod. Terkirim: ${JSON.stringify({memberId, paymentDate, periodMonth, periodYear, amount, paymentMethod})}`);
     }
 
     const member = await prisma.member.findUnique({ where: { id: memberId } });
