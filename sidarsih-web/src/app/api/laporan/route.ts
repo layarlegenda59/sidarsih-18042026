@@ -29,7 +29,6 @@ export async function GET(req: NextRequest) {
         totalCicilan,
         totalCicilanPokok,
         totalCicilanJasa,
-        totalPengeluaranPinjaman,
         totalPengeluaranOpex,
         disbursedLoans,
         activeLoans,
@@ -42,10 +41,8 @@ export async function GET(req: NextRequest) {
         prisma.loanInstallment.aggregate({ where: { paymentDate: { gte: dateFrom, lt: dateTo } }, _sum: { totalAmount: true } }),
         prisma.loanInstallment.aggregate({ where: { paymentDate: { gte: dateFrom, lt: dateTo } }, _sum: { principalAmount: true } }),
         prisma.loanInstallment.aggregate({ where: { paymentDate: { gte: dateFrom, lt: dateTo } }, _sum: { interestAmount: true } }),
-        // Pengeluaran kategori "Pinjaman Anggota" → masuk Dana Simpanan keluar
-        prisma.expense.aggregate({ where: { expenseDate: { gte: dateFrom, lt: dateTo }, type: "CREDIT", category: "Pinjaman Anggota" }, _sum: { amount: true } }),
-        // Pengeluaran selain "Pinjaman Anggota" → masuk Dana Operasional keluar
-        prisma.expense.aggregate({ where: { expenseDate: { gte: dateFrom, lt: dateTo }, type: "CREDIT", NOT: { category: "Pinjaman Anggota" } }, _sum: { amount: true } }),
+        // Pengeluaran operasional (semua pengeluaran masuk Dana Operasional)
+        prisma.expense.aggregate({ where: { expenseDate: { gte: dateFrom, lt: dateTo }, type: "CREDIT" }, _sum: { amount: true } }),
         prisma.loan.aggregate({ where: { disbursementDate: { gte: dateFrom, lt: dateTo } }, _sum: { principalAmount: true } }),
         prisma.loan.count({ where: { status: "ACTIVE" } }),
         prisma.member.count({ where: { status: "ACTIVE" } }),
@@ -58,13 +55,12 @@ export async function GET(req: NextRequest) {
       const cicilanPinjaman = totalCicilan._sum.totalAmount ?? 0;
       const cicilanPokok = totalCicilanPokok._sum.principalAmount ?? 0;
       const cicilanJasa = totalCicilanJasa._sum.interestAmount ?? 0;
-      const pengeluaranPinjaman = totalPengeluaranPinjaman._sum.amount ?? 0;
       const pengeluaranOpex = totalPengeluaranOpex._sum.amount ?? 0;
       const pinjamanCair = disbursedLoans._sum.principalAmount ?? 0;
 
       // Dana Simpanan: sumber dana Pinjaman Anggota
       const danaSimpananMasuk = simpananWajib + simpananSukarela + cicilanPinjaman;
-      const danaSimpananKeluar = pinjamanCair + pengeluaranPinjaman;
+      const danaSimpananKeluar = pinjamanCair; // Hanya pinjaman yang dicairkan
       const saldoDanaSimpanan = danaSimpananMasuk - danaSimpananKeluar;
 
       // Dana Operasional: sumber dana Pengeluaran dari Iuran Wajib
@@ -85,7 +81,6 @@ export async function GET(req: NextRequest) {
           },
           keluar: {
             pinjamanCair,
-            pengeluaranPinjaman,
             total: danaSimpananKeluar,
           },
           saldo: saldoDanaSimpanan,

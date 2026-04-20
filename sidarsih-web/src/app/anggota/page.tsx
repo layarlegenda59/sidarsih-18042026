@@ -42,15 +42,21 @@ export default function Anggota() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      // Convert empty phone to null to avoid unique constraint issues
+      const payload = {
+        ...formData,
+        phone: formData.phone.trim() || null
+      };
+      
       if (currentMember) {
         await fetchApi(`${endpoints.anggota}/${currentMember.id}`, {
           method: 'PUT',
-          body: JSON.stringify(formData)
+          body: JSON.stringify(payload)
         });
       } else {
         await fetchApi(endpoints.anggota, {
           method: 'POST',
-          body: JSON.stringify(formData)
+          body: JSON.stringify(payload)
         });
       }
       setShowModal(false);
@@ -58,7 +64,7 @@ export default function Anggota() {
       setFormData({ memberNumber: "", name: "", phone: "", address: "", rw: "", kelurahan: "", status: "ACTIVE" });
       loadMembers();
     } catch (err: any) {
-      alert(err.message);
+      alert(err.message || "Gagal menyimpan anggota. Pastikan nomor anggota dan WhatsApp belum terdaftar.");
     }
   };
 
@@ -105,7 +111,8 @@ export default function Anggota() {
     
     for (const row of data) {
       try {
-        const phone = row["Telepon"] ? String(row["Telepon"]) : null;
+        const phoneValue = row["Telepon"] ? String(row["Telepon"]).trim() : null;
+        const phone = phoneValue || null; // Convert empty string to null
         await fetchApi(endpoints.anggota, {
           method: 'POST',
           body: JSON.stringify({

@@ -348,10 +348,6 @@ export default function Laporan() {
                         <span style={{ color: '#dc2626', fontSize: '13px' }}>Pinjaman Dicairkan</span>
                         <span style={{ fontWeight: '600', color: '#dc2626' }}>{formatCurrency(data.danaSimpanan?.keluar?.pinjamanCair)}</span>
                       </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                        <span style={{ color: '#dc2626', fontSize: '13px' }}>Pengeluaran Pinjaman</span>
-                        <span style={{ fontWeight: '600', color: '#dc2626' }}>{formatCurrency(data.danaSimpanan?.keluar?.pengeluaranPinjaman)}</span>
-                      </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid #d1fae5' }}>
                         <span style={{ color: '#3b82f6', fontSize: '13px', fontWeight: '700' }}>Saldo Dana Simpanan</span>
                         <span style={{ fontWeight: '700', color: '#3b82f6', fontSize: '16px' }}>{formatCurrency(data.danaSimpanan?.saldo)}</span>

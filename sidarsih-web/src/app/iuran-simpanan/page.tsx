@@ -300,6 +300,36 @@ export default function IuranSimpanan() {
     }
   };
 
+  const handleDeleteAllSavingsByYear = async () => {
+    if (!confirm(`⚠️ PERINGATAN!\n\nIni akan menghapus SEMUA data Simpanan Wajib & Sukarela tahun ${importYear}.\n\nData yang dihapus tidak bisa dikembalikan.\n\nApakah Anda yakin?`)) return;
+    
+    setLoading(true);
+    try {
+      // Get all savings for the selected year
+      const savingsRes = await fetchApi(`${endpoints.simpanan}?limit=5000`);
+      const yearSavings = savingsRes.data.filter((s: any) => 
+        new Date(s.paymentDate).getFullYear() === importYear
+      );
+      
+      let deleted = 0;
+      for (const saving of yearSavings) {
+        try {
+          await fetchApi(`${endpoints.simpanan}/${saving.id}`, { method: 'DELETE' });
+          deleted++;
+        } catch (e) {
+          console.error('Failed to delete:', saving.id);
+        }
+      }
+      
+      alert(`Berhasil menghapus ${deleted} data simpanan tahun ${importYear}.`);
+      loadData();
+    } catch (err: any) {
+      alert("Gagal menghapus data: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const toggleSelectAll = () => {
     if (selectedIds.length === paginatedTransactions.length) {
       setSelectedIds([]);
@@ -352,6 +382,13 @@ export default function IuranSimpanan() {
                 {[2023, 2024, 2025, 2026].map(y => <option key={y} value={y}>{y}</option>)}
               </select>
             </div>
+            <button 
+              onClick={handleDeleteAllSavingsByYear}
+              style={{ padding: '12px 24px', background: 'var(--danger)', border: 'none', borderRadius: '12px', color: '#fff', fontWeight: '600', cursor: 'pointer' }}
+              title="Hapus semua data simpanan tahun terpilih"
+            >
+              🗑 Hapus Simpanan {importYear}
+            </button>
             <button 
               onClick={() => setShowImportModal(true)}
               style={{ padding: '12px 24px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '12px', color: 'var(--text-1)', fontWeight: '600', cursor: 'pointer' }}

@@ -51,62 +51,220 @@ export default function Pengeluaran() {
     }
   };
 
-  const handleImport = async (data: any[]) => {
-    setLoading(true);
-    try {
-      for (const row of data) {
-        const amount = typeof row.Nominal === 'number' ? row.Nominal : parseInt(String(row.Nominal).replace(/\D/g, '')) || 0;
-        const type = String(row.Jenis || 'Keluar').toUpperCase().includes('MASUK') ? 'DEBIT' : 'CREDIT';
+  // Improved Excel date parser with debug
+  const parseExcelDate = (rawDate: any): { date: string; year: number } | null => {
+    console.log("Parsing date:", rawDate, "Type:", typeof rawDate);
+    
+    if (rawDate === null || rawDate === undefined || rawDate === '') {
+      console.warn("Empty date value");
+      return null;
+    }
+    
+    // Handle Excel serial date (number like 45658)
+    if (typeof rawDate === 'number') {
+      // Excel epoch starts at 1900-01-00 (with Lotus 1-2-3 bug) or 1900-01-01
+      // Using 1900-01-01 as epoch
+      const excelEpoch = new Date(1900, 0, 1);
+      // Adjust for Excel's leap year bug
+      const days = rawDate > 60 ? rawDate - 1 : rawDate;
+      const d = new Date(excelEpoch.getTime() + days * 86400000);
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const result = { date: `${year}-${month}-${day}`, year };
+      console.log("Excel serial date parsed:", rawDate, "->", result);
+      return result;
+    }
+    
+    // Handle string dates
+    if (typeof rawDate === 'string') {
+      // Try DD/MM/YYYY or DD-MM-YYYY
+      const dashSlashMatch = rawDate.match(/(\d{1,2})[/-](\d{1,2})[/-](\d{4})/);
+      if (dashSlashMatch) {
+        const day = dashSlashMatch[1].padStart(2, '0');
+        const month = dashSlashMatch[2].padStart(2, '0');
+        const year = parseInt(dashSlashMatch[3]);
+        const result = { date: `${year}-${month}-${day}`, year };
+        console.log("DD/MM/YYYY parsed:", rawDate, "->", result);
+        return result;
+      }
+      
+      // Try YYYY-MM-DD
+      const isoMatch = rawDate.match(/(\d{4})[/-](\d{1,2})[/-](\d{1,2})/);
+      if (isoMatch) {
+        const year = parseInt(isoMatch[1]);
+        const month = isoMatch[2].padStart(2, '0');
+        const day = isoMatch[3].padStart(2, '0');
+        const result = { date: `${year}-${month}-${day}`, year };
+        console.log("YYYY-MM-DD parsed:", rawDate, "->", result);
+        return result;
+      }
+    }
+    
+    // Try Date object
+    const d = new Date(rawDate);
+    if (!isNaN(d.getTime())) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const result = { date: `${year}-${month}-${day}`, year };
+      console.log("Date object parsed:", rawDate, "->", result);
+      return result;
+    }
+    
+    console.error("Failed to parse date:", rawDate);
+    return null;
+  };
 
-        let date: string;
-        const rawDate = row.Tanggal;
+  // Improved amount parser
+  const parseExcelAmount = (rawAmount: any): number => {
+    console.log("Parsing amount:", rawAmount, "Type:", typeof rawAmount);
+    
+    if (rawAmount === null || rawAmount === undefined) {
+      console.warn("Empty amount value, defaulting to 0");
+      return 0;
+    }
+    
+    // If already a number
+    if (typeof rawAmount === 'number') {
+      console.log("Number amount:", rawAmount);
+      return Math.round(rawAmount);
+    }
+    
+    // If string, clean and parse
+    if (typeof rawAmount === 'string') {
+      // Remove currency symbols, dots (thousand separator), and spaces
+      // Keep only digits, minus sign, and decimal point
+      let cleaned = rawAmount
+        .replace(/Rp/gi, '')
+        .replace(/\./g, '')
+        .replace(/,/g, '.')  // Convert comma decimal to dot
+        .replace(/[^\d.-]/g, '');
+      
+      const num = parseFloat(cleaned);
+      if (!isNaN(num)) {
+        console.log("String amount parsed:", rawAmount, "->", Math.round(num));
+        return Math.round(num);
+      }
+    }
+    
+    console.error("Failed to parse amount:", rawAmount);
+    return 0;
+  };
+
+  // Flexible column mapper - handles different Excel header names
+  const mapColumns = (row: any): { 
+    tanggal: any, 
+    jenis: string, 
+    keterangan: string, 
+    kategori: string, 
+    nominal: any 
+  } | null => {
+    const keys = Object.keys(row);
+    console.log("Available columns:", keys);
+    
+    // Find date column (Tanggal, Date, Tgl, Tanggal, etc.)
+    const dateKey = keys.find(k => 
+      /tanggal|date|tgl|waktu/i.test(k)
+    );
+    
+    // Find type column (Jenis, Type, Debit/Kredit, etc.)
+    const typeKey = keys.find(k => 
+      /jenis|type|debit|kredit|masuk|keluar|dk/i.test(k)
+    );
+    
+    // Find description column (Keterangan, Desc, Description, Uraian, etc.)
+    const descKey = keys.find(k => 
+      /keterangan|desc|description|uraian|detail|keteran/i.test(k)
+    );
+    
+    // Find category column (Kategori, Category, Jenis, etc.)
+    const catKey = keys.find(k => 
+      /kategori|category|kat|klasifikasi/i.test(k)
+    );
+    
+    // Find amount column (Nominal, Amount, Jumlah, Nilai, Rp, Total, etc.)
+    const amountKey = keys.find(k => 
+      /nominal|amount|jumlah|nilai|rp|total|harga|biaya/i.test(k)
+    );
+    
+    console.log("Mapped keys:", { dateKey, typeKey, descKey, catKey, amountKey });
+    
+    if (!dateKey || !amountKey) {
+      console.error("Required columns not found! Need at least date and amount.");
+      return null;
+    }
+    
+    return {
+      tanggal: row[dateKey],
+      jenis: typeKey ? String(row[typeKey]) : 'Keluar',
+      keterangan: descKey ? String(row[descKey]) : '',
+      kategori: catKey ? String(row[catKey]) : 'Umum',
+      nominal: row[amountKey]
+    };
+  };
+
+  const handleImport = async (data: any[]) => {
+    console.log("=== IMPORT DATA ===");
+    console.log("Raw data:", data);
+    
+    if (data.length === 0) {
+      alert("File Excel kosong atau tidak ada data.");
+      return;
+    }
+    
+    // Check first row to see available columns
+    const sampleRow = data[0];
+    console.log("Sample row keys:", Object.keys(sampleRow));
+    
+    setLoading(true);
+    const importedYears = new Set<number>();
+    const errors: string[] = [];
+    let successCount = 0;
+    
+    try {
+      for (let i = 0; i < data.length; i++) {
+        const row = data[i];
+        console.log(`\n--- Processing row ${i + 1}/${data.length} ---`);
         
-        if (typeof rawDate === 'number') {
-          // Handle Excel Serial Date
-          const excelEpoch = new Date(1899, 11, 30);
-          const d = new Date(excelEpoch.getTime() + rawDate * 86400000);
-          const y = d.getFullYear();
-          const mont = String(d.getMonth() + 1).padStart(2, '0');
-          const day = String(d.getDate()).padStart(2, '0');
-          date = `${y}-${mont}-${day}`;
-        } else if (typeof rawDate === 'string' && rawDate.includes('/')) {
-          // Handle DD/MM/YYYY
-          const parts = rawDate.split('/');
-          if (parts.length === 3) {
-            const d = parts[0].padStart(2, '0');
-            const m = parts[1].padStart(2, '0');
-            const y = parts[2];
-            date = `${y}-${m}-${d}`;
-          } else {
-            const now = new Date();
-            date = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-          }
-        } else if (rawDate) {
-          const d = new Date(rawDate);
-          if (!isNaN(d.getTime())) {
-             const y = d.getFullYear();
-             const mont = String(d.getMonth() + 1).padStart(2, '0');
-             const day = String(d.getDate()).padStart(2, '0');
-             date = `${y}-${mont}-${day}`;
-          } else {
-             const now = new Date();
-             date = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-          }
-        } else {
-          const now = new Date();
-          date = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+        // Map columns flexibly
+        const mapped = mapColumns(row);
+        
+        if (!mapped) {
+          errors.push(`Baris ${i + 1}: Format kolom tidak sesuai. Kolom yang tersedia: ${Object.keys(row).join(', ')}`);
+          continue;
         }
+        
+        console.log("Mapped data:", mapped);
+        
+        // Parse amount with improved function
+        const amount = parseExcelAmount(mapped.nominal);
+        
+        // Determine type
+        const jenis = mapped.jenis.toUpperCase();
+        const type = jenis.includes('MASUK') || jenis.includes('DEBIT') || jenis.includes('IN') ? 'DEBIT' : 'CREDIT';
+        
+        // Parse date with improved function
+        const dateResult = parseExcelDate(mapped.tanggal);
+        
+        if (!dateResult) {
+          errors.push(`Baris ${i + 1}: Tanggal tidak valid "${mapped.tanggal}"`);
+          continue;
+        }
+        
+        const { date, year } = dateResult;
+        importedYears.add(year);
         
         const payload = {
           expenseDate: date,
           type,
-          notes: row.Keterangan || 'Import',
-          category: row.Kategori || 'Umum',
+          notes: mapped.keterangan || 'Import',
+          category: mapped.kategori || 'Umum',
           amount: amount,
           inputBy: "Admin"
         };
         
-        console.log("Importing row:", payload);
+        console.log("Sending payload:", payload);
         
         const res = await fetchApi(endpoints.pengeluaran, {
           method: 'POST',
@@ -114,12 +272,50 @@ export default function Pengeluaran() {
         });
 
         if (!res.success) {
-          throw new Error(res.message || "Gagal menyimpan baris data");
+          errors.push(`Baris ${i + 1}: ${res.message || 'Gagal menyimpan'}`);
+          console.error("Import error:", res);
+        } else {
+          successCount++;
+          console.log("Import success:", res.data);
         }
       }
-      alert(`Berhasil mengimport ${data.length} data.`);
-      loadData();
+      
+      // Summary
+      console.log("\n=== IMPORT SUMMARY ===");
+      console.log(`Success: ${successCount}/${data.length}`);
+      console.log(`Errors: ${errors.length}`);
+      console.log("Years:", Array.from(importedYears));
+      
+      if (errors.length > 0) {
+        console.error("Errors:", errors);
+      }
+      
+      // Auto-switch year if needed
+      const years = Array.from(importedYears);
+      
+      if (successCount > 0) {
+        if (years.length > 0 && !years.includes(selectedYear)) {
+          const targetYear = years[0];
+          setSelectedYear(targetYear);
+          
+          if (errors.length > 0) {
+            alert(`Import selesai dengan ${successCount} sukses dan ${errors.length} gagal.\nTahun: ${targetYear}\n\nError:\n${errors.slice(0, 3).join('\n')}${errors.length > 3 ? '\n...' : ''}`);
+          } else {
+            alert(`Berhasil mengimport ${successCount} data untuk tahun ${targetYear}.\n\nTampilan otomatis beralih ke tahun ${targetYear}.`);
+          }
+        } else {
+          if (errors.length > 0) {
+            alert(`Import selesai dengan ${successCount} sukses dan ${errors.length} gagal.\n\nError:\n${errors.slice(0, 3).join('\n')}${errors.length > 3 ? '\n...' : ''}`);
+          } else {
+            alert(`Berhasil mengimport ${successCount} data.`);
+          }
+          loadData();
+        }
+      } else {
+        alert(`Gagal mengimport semua data.\n\nError:\n${errors.slice(0, 5).join('\n')}`);
+      }
     } catch (err: any) {
+      console.error("Import exception:", err);
       alert("Gagal import: " + err.message);
     } finally {
       setLoading(false);

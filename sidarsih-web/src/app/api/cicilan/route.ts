@@ -50,7 +50,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { loanId, paymentDate, principalAmount, interestAmount, notes } = body;
 
-    if (!loanId || !paymentDate || principalAmount === undefined || interestAmount === undefined) {
+    if (!loanId || !paymentDate || principalAmount === undefined || principalAmount === null || principalAmount === "" || 
+        interestAmount === undefined || interestAmount === null) {
       return errorResponse("Field wajib: loanId, paymentDate, principalAmount, interestAmount");
     }
 
@@ -59,7 +60,12 @@ export async function POST(req: NextRequest) {
     if (loan.status === "PAID_OFF") return errorResponse("Pinjaman sudah lunas", 409);
 
     const principal = parseInt(principalAmount);
-    const interest = parseInt(interestAmount);
+    const interest = parseInt(interestAmount) || 0;
+    
+    if (isNaN(principal) || principal <= 0) {
+      return errorResponse("Nominal cicilan (pokok) harus lebih dari 0", 400);
+    }
+    
     const total = principal + interest;
 
     const installment = await prisma.loanInstallment.create({
@@ -81,7 +87,11 @@ export async function POST(req: NextRequest) {
     }
 
     return successResponse(installment, "Cicilan berhasil dicatat", 201);
-  } catch (err) {
+  } catch (err: any) {
+    console.error("Error creating installment:", err);
+    if (err.code) {
+      return errorResponse(`Database error: ${err.message}`, 500);
+    }
     return serverError(err);
   }
 }

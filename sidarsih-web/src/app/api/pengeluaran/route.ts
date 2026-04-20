@@ -160,3 +160,57 @@ export async function POST(req: NextRequest) {
     return errorResponse(`Server Error: ${err.message}`, 500);
   }
 }
+
+// DELETE /api/pengeluaran?year=YYYY - Delete all expenses for a year
+export async function DELETE(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const year = searchParams.get("year");
+
+    if (!year) {
+      return errorResponse("Parameter 'year' diperlukan", 400);
+    }
+
+    // First, get all expenses for this year to also delete associated loans
+    const expenses = await prisma.expense.findMany({
+      where: {
+        expenseDate: {
+          gte: new Date(`${year}-01-01`),
+          lt: new Date(`${parseInt(year) + 1}-01-01`)
+        }
+      },
+      include: { loan: true }
+    });
+
+    const expenseIds = expenses.map(e => e.id);
+    const loanIds = expenses.filter(e => e.loanId).map(e => e.loanId);
+
+    // Delete expenses
+    const deletedExpenses = await prisma.expense.deleteMany({
+      where: {
+        id: { in: expenseIds }
+      }
+    });
+
+    // Delete associated loans
+    let deletedLoans = 0;
+    if (loanIds.length > 0) {
+      const loansResult = await prisma.loan.deleteMany({
+        where: {
+          id: { in: loanIds as string[] }
+        }
+      });
+      deletedLoans = loansResult.count;
+    }
+
+    return successResponse({
+      deletedExpenses: deletedExpenses.count,
+      deletedLoans,
+      year
+    }, `Berhasil menghapus ${deletedExpenses.count} pengeluaran${deletedLoans > 0 ? ` dan ${deletedLoans} pinjaman` : ''} untuk tahun ${year}`);
+
+  } catch (err: any) {
+    console.error("DEBUG DELETE ARUS KAS ERROR:", err);
+    return errorResponse(`Server Error: ${err.message}`, 500);
+  }
+}

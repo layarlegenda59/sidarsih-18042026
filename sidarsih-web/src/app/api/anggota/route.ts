@@ -71,12 +71,21 @@ export async function POST(req: NextRequest) {
     const { memberNumber, name, phone, address, rw, kelurahan, status } = body;
 
     if (!memberNumber || !name) {
-      return errorResponse("memberNumber dan name wajib diisi");
+      return errorResponse("Nomor Anggota dan Nama wajib diisi");
     }
 
-    const existing = await prisma.member.findUnique({ where: { memberNumber } });
-    if (existing) {
-      return errorResponse("Nomor anggota sudah terdaftar", 409);
+    // Check for existing memberNumber
+    const existingMember = await prisma.member.findUnique({ where: { memberNumber } });
+    if (existingMember) {
+      return errorResponse("Nomor Anggota sudah terdaftar", 409);
+    }
+
+    // Check for existing phone if provided
+    if (phone) {
+      const existingPhone = await prisma.member.findUnique({ where: { phone } });
+      if (existingPhone) {
+        return errorResponse("Nomor WhatsApp sudah terdaftar oleh anggota lain", 409);
+      }
     }
 
     const member = await prisma.member.create({
@@ -87,7 +96,7 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     if (err.code === 'P2002') {
       const field = err.meta?.target?.[0] || 'data';
-      return errorResponse(`Gagal: ${field === 'memberNumber' ? 'Nomor Anggota' : 'Nomor WhatsApp'} sudah terdaftar`, 409);
+      return errorResponse(`${field === 'memberNumber' ? 'Nomor Anggota' : 'Nomor WhatsApp'} sudah terdaftar`, 409);
     }
     return serverError(err);
   }

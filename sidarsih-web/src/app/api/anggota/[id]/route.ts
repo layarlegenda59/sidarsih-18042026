@@ -42,6 +42,14 @@ export async function PUT(req: NextRequest, { params }: Params) {
     const exists = await prisma.member.findUnique({ where: { id } });
     if (!exists) return notFound("Anggota tidak ditemukan");
 
+    // Check if phone is already used by another member (when editing)
+    if (phone) {
+      const existingPhone = await prisma.member.findUnique({ where: { phone } });
+      if (existingPhone && existingPhone.id !== id) {
+        return errorResponse("Nomor WhatsApp sudah terdaftar oleh anggota lain", 409);
+      }
+    }
+
     const updated = await prisma.member.update({
       where: { id },
       data: {
@@ -54,7 +62,10 @@ export async function PUT(req: NextRequest, { params }: Params) {
       },
     });
     return successResponse(updated, "Anggota berhasil diupdate");
-  } catch (err) {
+  } catch (err: any) {
+    if (err.code === 'P2002') {
+      return errorResponse("Nomor WhatsApp sudah terdaftar oleh anggota lain", 409);
+    }
     return serverError(err);
   }
 }

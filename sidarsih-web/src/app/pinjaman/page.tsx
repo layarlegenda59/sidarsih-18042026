@@ -20,6 +20,9 @@ export default function Pinjaman() {
     totalSisaPinjaman: 0
   });
 
+  // Problematic loans (overpayment detection)
+  const [problematicLoans, setProblematicLoans] = useState<any[]>([]);
+
   const [loanForm, setLoanForm] = useState({
     memberId: "",
     disbursementDate: new Date().toISOString().split('T')[0],
@@ -52,6 +55,13 @@ export default function Pinjaman() {
   // Toggle expanded loan rows
   const [expandedLoans, setExpandedLoans] = useState<Set<string>>(new Set());
 
+  // Search state
+  const [search, setSearch] = useState("");
+
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
   const toggleLoanExpand = (loanId: string) => {
     const newExpanded = new Set(expandedLoans);
     if (newExpanded.has(loanId)) {
@@ -66,7 +76,7 @@ export default function Pinjaman() {
     setLoading(true);
     try {
       const [loanRes, membersRes] = await Promise.all([
-        fetchApi(endpoints.pinjaman),
+        fetchApi(`${endpoints.pinjaman}?limit=5000`), // Fetch all loans without pagination limit
         fetchApi(`${endpoints.anggota}?limit=1000`) // Fetch all members, not just 20
       ]);
       const loansData = loanRes.data;
@@ -81,14 +91,59 @@ export default function Pinjaman() {
       }, 0);
       const totalSisaPinjaman = loansData.reduce((sum: number, loan: any) => {
         const paidPrincipal = loan.installments?.reduce((instSum: number, inst: any) => instSum + inst.principalAmount, 0) || 0;
-        return sum + (loan.principalAmount - paidPrincipal);
+        const calculatedRemaining = loan.principalAmount - paidPrincipal;
+        // If loan is PAID_OFF, remaining is 0 regardless of calculation
+        // For ACTIVE loans, use the calculated remaining (can be negative for overpayment)
+        const remaining = loan.status === 'PAID_OFF' ? 0 : calculatedRemaining;
+        return sum + remaining;
       }, 0);
+
+      // Find problematic loans (overpayment or data inconsistency)
+      const problematic = loansData.filter((loan: any) => {
+        const paid = loan.installments?.reduce((s: number, i: any) => s + i.principalAmount, 0) || 0;
+        const calcRemaining = loan.principalAmount - paid;
+        // Problematic if: overpayment (paid > principal) OR (ACTIVE but negative remaining)
+        return paid > loan.principalAmount || (loan.status === 'ACTIVE' && calcRemaining < 0);
+      }).map((loan: any) => {
+        const paid = loan.installments?.reduce((s: number, i: any) => s + i.principalAmount, 0) || 0;
+        return {
+          ...loan,
+          totalPaid: paid,
+          overpayment: paid - loan.principalAmount
+        };
+      });
+      
+      setProblematicLoans(problematic);
 
       setStats({
         totalPinjamanKeluar,
         totalCicilanMasuk,
         totalSisaPinjaman
       });
+
+      // Debug logging untuk verifikasi
+      console.log('=== STATISTIK PINJAMAN ===');
+      console.log('Total Pinjaman Keluar:', totalPinjamanKeluar.toLocaleString());
+      console.log('Total Cicilan Masuk:', totalCicilanMasuk.toLocaleString());
+      console.log('Total Sisa Pinjaman:', totalSisaPinjaman.toLocaleString());
+      console.log('Check: Cicilan + Sisa =', (totalCicilanMasuk + totalSisaPinjaman).toLocaleString());
+      console.log('Jumlah pinjaman:', loansData.length);
+      console.log('Pinjaman bermasalah:', problematicLoans.length);
+      
+      // Detailed breakdown per loan for verification
+      console.log('=== DETAIL PER PINJAMAN ===');
+      loansData.forEach((loan: any, idx: number) => {
+        const paid = loan.installments?.reduce((s: number, i: any) => s + i.principalAmount, 0) || 0;
+        const calcRemaining = loan.principalAmount - paid;
+        const remaining = loan.status === 'PAID_OFF' ? 0 : Math.max(0, calcRemaining);
+        const isProblematic = paid > loan.principalAmount || (loan.status === 'ACTIVE' && calcRemaining < 0);
+        console.log(`${idx + 1}. [${loan.member?.memberNumber}] ${loan.member?.name} ${isProblematic ? '⚠️ BERMASALAH' : ''}`);
+        console.log(`   Pokok: ${loan.principalAmount.toLocaleString()}, Cicilan: ${paid.toLocaleString()}, Sisa: ${remaining.toLocaleString()}, Status: ${loan.status}`);
+        if (isProblematic) {
+          console.log(`   ⚠️ Selisih: ${(paid - loan.principalAmount).toLocaleString()}`);
+        }
+      });
+      console.log('===========================');
     } catch (err) {
       console.error(err);
     } finally {
@@ -99,6 +154,11 @@ export default function Pinjaman() {
   useEffect(() => {
     loadData();
   }, []);
+
+  // Reset to page 1 when search changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search]);
 
   const handleCreateLoan = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -161,29 +221,66 @@ export default function Pinjaman() {
       // Submit all installments in the list
       const installmentsToSubmit = installmentsList.length > 0 ? installmentsList : [installmentForm];
       
+      // Validate each installment before submitting
       for (const inst of installmentsToSubmit) {
-        await fetchApi(endpoints.cicilan, {
-          method: 'POST',
-          body: JSON.stringify({
-            loanId: selectedLoan.id,
-            paymentDate: inst.paymentDate,
-            principalAmount: inst.principalAmount,
-            interestAmount: "0",
-            notes: inst.notes || `Cicilan`
-          })
-        });
+        const amount = parseInt(inst.principalAmount);
+        if (isNaN(amount) || amount <= 0) {
+          alert(`Nominal cicilan tidak valid: ${inst.principalAmount}. Pastikan mengisi nominal cicilan dengan angka lebih dari 0.`);
+          return;
+        }
       }
-      setShowInstallmentModal(false);
-      setInstallmentsList([]);
-      setInstallmentForm({
-        paymentDate: new Date().toISOString().split('T')[0],
-        principalAmount: "",
-        interestAmount: "",
-        notes: ""
-      });
-      loadData();
+      
+      let successCount = 0;
+      let errorMessages: string[] = [];
+      
+      for (const inst of installmentsToSubmit) {
+        try {
+          const res = await fetchApi(endpoints.cicilan, {
+            method: 'POST',
+            body: JSON.stringify({
+              loanId: selectedLoan.id,
+              paymentDate: inst.paymentDate,
+              principalAmount: String(inst.principalAmount),
+              interestAmount: "0",
+              notes: inst.notes || `Cicilan`
+            })
+          });
+          if (res.success) {
+            successCount++;
+          } else {
+            errorMessages.push(res.message || "Gagal menyimpan cicilan");
+          }
+        } catch (err: any) {
+          errorMessages.push(err.message || "Error saat menyimpan cicilan");
+        }
+      }
+      
+      // Check if all errors are because loan is already paid off
+      const allErrorsArePaidOff = errorMessages.length > 0 && errorMessages.every(msg => 
+        msg.includes("sudah lunas") || msg.includes("PAID_OFF") || msg.includes("LUNAS")
+      );
+      
+      if (errorMessages.length > 0) {
+        alert(`Berhasil: ${successCount} cicilan\nGagal: ${errorMessages.join("\n")}`);
+      }
+      
+      if (successCount > 0 || allErrorsArePaidOff) {
+        setShowInstallmentModal(false);
+        setInstallmentsList([]);
+        setInstallmentForm({
+          paymentDate: new Date().toISOString().split('T')[0],
+          principalAmount: "",
+          interestAmount: "",
+          notes: ""
+        });
+        loadData();
+        
+        if (allErrorsArePaidOff) {
+          alert("Pinjaman ini sudah lunas. Tidak dapat menambah cicilan baru.");
+        }
+      }
     } catch (err: any) {
-      alert(err.message);
+      alert(err.message || "Gagal menyimpan cicilan");
     }
   };
 
@@ -252,6 +349,12 @@ export default function Pinjaman() {
   };
 
   const openInstallmentModal = (loan: any) => {
+    // Check if loan is already paid off
+    if (loan.status === 'PAID_OFF') {
+      alert('Pinjaman ini sudah lunas. Tidak dapat menambah cicilan baru.');
+      return;
+    }
+    
     setSelectedLoan(loan);
     setInstallmentsList([]);
     setInstallmentForm({
@@ -309,12 +412,13 @@ export default function Pinjaman() {
   return (
     <>
       <div className="animate-in">
-        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '48px' }}>
-          <div>
-            <h2 style={{ fontSize: '32px', fontWeight: '700', marginBottom: '8px' }}>Manajemen Pinjaman</h2>
-            <p style={{ color: 'var(--text-2)', fontSize: '15px' }}>Kelola pengajuan, pencairan, dan angsuran pinjaman koperasi.</p>
-          </div>
-          <div style={{ display: 'flex', gap: '12px' }}>
+        <header style={{ marginBottom: '48px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+            <div>
+              <h2 style={{ fontSize: '32px', fontWeight: '700', marginBottom: '8px' }}>Manajemen Pinjaman</h2>
+              <p style={{ color: 'var(--text-2)', fontSize: '15px' }}>Kelola pengajuan, pencairan, dan angsuran pinjaman koperasi.</p>
+            </div>
+            <div style={{ display: 'flex', gap: '12px' }}>
             <button 
               onClick={() => setShowImportModal(true)}
               style={{ padding: '12px 24px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '12px', color: 'var(--text-1)', fontWeight: '600', cursor: 'pointer' }}
@@ -327,11 +431,47 @@ export default function Pinjaman() {
             >
               + Buat Pinjaman Baru
             </button>
+            </div>
+          </div>
+          {/* Search Bar */}
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <input
+              type="text"
+              placeholder="Cari nama anggota, nomor, atau tujuan pinjaman..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              style={{
+                width: '100%',
+                maxWidth: '400px',
+                padding: '12px 20px',
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border)',
+                borderRadius: '12px',
+                color: 'var(--text-1)',
+                fontSize: '14px'
+              }}
+            />
+            {search && (
+              <button
+                onClick={() => setSearch('')}
+                style={{
+                  padding: '10px 16px',
+                  background: 'transparent',
+                  border: '1px solid var(--border)',
+                  borderRadius: '8px',
+                  color: 'var(--text-2)',
+                  cursor: 'pointer',
+                  fontSize: '13px'
+                }}
+              >
+                ✕ Clear
+              </button>
+            )}
           </div>
         </header>
 
         {/* Statistics Summary Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', marginBottom: '32px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px', marginBottom: '32px' }}>
           <div className="card animate-in delay-1" style={{ padding: '24px', borderLeft: '4px solid var(--danger)' }}>
             <div style={{ fontSize: '13px', color: 'var(--text-2)', marginBottom: '8px' }}>Total Pinjaman Keluar</div>
             <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--danger)' }}>{formatCurrency(stats.totalPinjamanKeluar)}</div>
@@ -347,7 +487,64 @@ export default function Pinjaman() {
             <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--accent-1)' }}>{formatCurrency(stats.totalSisaPinjaman)}</div>
             <div style={{ fontSize: '12px', color: 'var(--text-3)', marginTop: '4px' }}>Belum Terbayar</div>
           </div>
+          <div className="card animate-in delay-4" style={{ padding: '24px', borderLeft: '4px solid #8b5cf6', background: 'rgba(139, 92, 246, 0.1)' }}>
+            <div style={{ fontSize: '13px', color: 'var(--text-2)', marginBottom: '8px' }}>✓ Verifikasi Perhitungan</div>
+            <div style={{ fontSize: '14px', fontWeight: '600', color: '#8b5cf6' }}>
+              Cicilan + Sisa = {formatCurrency(stats.totalCicilanMasuk + stats.totalSisaPinjaman)}
+            </div>
+            <div style={{ fontSize: '11px', color: 'var(--text-3)', marginTop: '4px' }}>
+              {Math.abs(stats.totalCicilanMasuk + stats.totalSisaPinjaman - stats.totalPinjamanKeluar) < 1000
+                ? '✓ Sudah balance' 
+                : `Δ Selisih: ${formatCurrency(stats.totalCicilanMasuk + stats.totalSisaPinjaman - stats.totalPinjamanKeluar)}`}
+            </div>
+            {problematicLoans.length > 0 && (
+              <div style={{ fontSize: '10px', color: 'var(--danger)', marginTop: '4px' }}>
+                ⚠️ Ada lebih bayar: {formatCurrency(problematicLoans.reduce((sum, l) => sum + l.overpayment, 0))}
+              </div>
+            )}
+          </div>
         </div>
+
+        {/* Warning for problematic loans */}
+        {problematicLoans.length > 0 && (
+          <div style={{ marginBottom: '16px', padding: '16px', background: 'rgba(239, 68, 68, 0.1)', borderRadius: '8px', border: '1px solid var(--danger)' }}>
+            <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--danger)', marginBottom: '8px' }}>
+              ⚠️ Terdapat {problematicLoans.length} pinjaman dengan data tidak konsisten (overpayment)
+            </div>
+            <div style={{ fontSize: '12px', color: 'var(--text-2)', marginBottom: '8px' }}>
+              Selisih perhitungan: <strong>{formatCurrency(stats.totalCicilanMasuk + stats.totalSisaPinjaman - stats.totalPinjamanKeluar)}</strong>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              {problematicLoans.map((loan: any) => (
+                <div key={loan.id} style={{ fontSize: '12px', color: 'var(--text-2)', padding: '4px 0' }}>
+                  • [{formatMemberNumber(loan.member?.memberNumber)}] {loan.member?.name}: 
+                  Pokok {formatCurrency(loan.principalAmount)}, 
+                  Cicilan {formatCurrency(loan.totalPaid)},
+                  <span style={{ color: 'var(--danger)', fontWeight: '600' }}> Lebih bayar {formatCurrency(loan.overpayment)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Search Results Count */}
+        {search && (
+          <div style={{ marginBottom: '16px', padding: '12px 16px', background: 'var(--bg-card)', borderRadius: '8px', border: '1px solid var(--border)' }}>
+            <span style={{ fontSize: '13px', color: 'var(--text-2)' }}>
+              Hasil pencarian untuk "<strong style={{ color: 'var(--text-1)' }}>{search}</strong>": {
+                loans.filter(loan => {
+                  const searchLower = search.toLowerCase();
+                  return (
+                    loan.member?.name?.toLowerCase().includes(searchLower) ||
+                    loan.member?.memberNumber?.toLowerCase().includes(searchLower) ||
+                    loan.purpose?.toLowerCase().includes(searchLower) ||
+                    formatCurrency(loan.principalAmount).toLowerCase().includes(searchLower)
+                  );
+                }).length
+              } pinjaman ditemukan
+            </span>
+          </div>
+        )}
 
         <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
@@ -366,9 +563,41 @@ export default function Pinjaman() {
                 <tr><td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: 'var(--text-3)' }}>Memuat data...</td></tr>
               ) : loans.length === 0 ? (
                 <tr><td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: 'var(--text-3)' }}>Tidak ada data pinjaman.</td></tr>
-              ) : loans.map((loan) => {
+              ) : (() => {
+                // Filter loans based on search
+                const filteredLoans = search.trim() ? loans.filter(loan => {
+                  const searchLower = search.toLowerCase();
+                  return (
+                    loan.member?.name?.toLowerCase().includes(searchLower) ||
+                    loan.member?.memberNumber?.toLowerCase().includes(searchLower) ||
+                    loan.purpose?.toLowerCase().includes(searchLower) ||
+                    formatCurrency(loan.principalAmount).toLowerCase().includes(searchLower)
+                  );
+                }) : loans;
+                
+                // Pagination calculations
+                const totalItems = filteredLoans.length;
+                const totalPages = Math.ceil(totalItems / itemsPerPage);
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = startIndex + itemsPerPage;
+                const paginatedLoans = filteredLoans.slice(startIndex, endIndex);
+                
+                if (filteredLoans.length === 0) {
+                  return (
+                    <tr>
+                      <td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: 'var(--text-3)' }}>
+                        {search ? `Tidak ada pinjaman yang cocok dengan "${search}"` : 'Tidak ada data pinjaman.'}
+                      </td>
+                    </tr>
+                  );
+                }
+                
+                return paginatedLoans.map((loan) => {
                 const totalPaid = loan.installments?.reduce((sum: number, inst: any) => sum + inst.principalAmount, 0) || 0;
-                const remaining = loan.principalAmount - totalPaid;
+                // Calculate remaining - can be negative for overpayment
+                const calculatedRemaining = loan.principalAmount - totalPaid;
+                const remaining = loan.status === 'PAID_OFF' ? 0 : calculatedRemaining;
+                const isOverpayment = remaining < 0;
                 const paidCount = loan.installments?.length || 0;
                 
                 // Hitung jatuh tempo berikutnya (bulan depan dari cicilan terakhir atau dari tanggal cair)
@@ -379,7 +608,7 @@ export default function Pinjaman() {
 
                 return (
                   <React.Fragment key={loan.id}>
-                  <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                  <tr style={{ borderBottom: '1px solid var(--border)', background: isOverpayment ? 'rgba(239, 68, 68, 0.05)' : undefined }}>
                     <td style={{ padding: '16px 24px' }}>
                       <div style={{ fontWeight: '600' }}>{loan.member.name}</div>
                       <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>{formatMemberNumber(loan.member.memberNumber)}</div>
@@ -389,11 +618,11 @@ export default function Pinjaman() {
                       <div style={{ fontSize: '12px', color: 'var(--text-3)' }}>{formatDate(loan.disbursementDate)} • {loan.tenorMonths}Bln</div>
                     </td>
                     <td style={{ padding: '16px 24px' }}>
-                      <div style={{ fontWeight: '700', color: remaining > 0 ? 'var(--accent-1)' : 'var(--success)' }}>
-                        {formatCurrency(remaining)}
+                      <div style={{ fontWeight: '700', color: isOverpayment ? 'var(--danger)' : remaining > 0 ? 'var(--accent-1)' : 'var(--success)' }}>
+                        {isOverpayment ? '+' + formatCurrency(Math.abs(remaining)) : formatCurrency(remaining)}
                       </div>
-                      <div style={{ fontSize: '11px', color: 'var(--text-3)', marginBottom: '4px' }}>
-                        {paidCount}/{loan.tenorMonths} Cicilan
+                      <div style={{ fontSize: '11px', color: isOverpayment ? 'var(--danger)' : 'var(--text-3)', marginBottom: '4px' }}>
+                        {paidCount}/{loan.tenorMonths} Cicilan {isOverpayment && '(Lebih bayar)'}
                       </div>
                       {loan.installments && loan.installments.length > 0 && (
                         <button
@@ -533,10 +762,62 @@ export default function Pinjaman() {
                   )}
                   </React.Fragment>
                 );
-              })}
+              });
+              })()}
             </tbody>
           </table>
         </div>
+
+        {/* Pagination - Same design as iuran-simpanan */}
+        {(() => {
+          const filteredLoans = search.trim() ? loans.filter(loan => {
+            const searchLower = search.toLowerCase();
+            return (
+              loan.member?.name?.toLowerCase().includes(searchLower) ||
+              loan.member?.memberNumber?.toLowerCase().includes(searchLower) ||
+              loan.purpose?.toLowerCase().includes(searchLower) ||
+              formatCurrency(loan.principalAmount).toLowerCase().includes(searchLower)
+            );
+          }) : loans;
+          
+          const totalItems = filteredLoans.length;
+          const totalPages = Math.ceil(totalItems / itemsPerPage);
+          const startItem = (currentPage - 1) * itemsPerPage + 1;
+          const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+          const paginatedCount = endItem - startItem + 1;
+          
+          if (totalItems === 0) return null;
+          
+          return (
+            <div style={{ padding: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.01)', borderTop: '1px solid var(--border)' }}>
+              <div style={{ fontSize: '13px', color: 'var(--text-3)' }}>
+                Menampilkan <strong>{paginatedCount}</strong> dari <strong>{totalItems}</strong> total data
+              </div>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button 
+                  disabled={currentPage <= 1 || loading}
+                  onClick={() => setCurrentPage(p => p - 1)}
+                  style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid var(--border)', background: 'transparent', color: currentPage <= 1 ? 'var(--text-3)' : 'var(--text-1)', cursor: currentPage <= 1 ? 'not-allowed' : 'pointer', fontSize: '13px', fontWeight: '500' }}
+                >
+                  ← Sebelumnya
+                </button>
+                <div style={{ display: 'flex', alignItems: 'center', padding: '0 16px', fontSize: '13px', color: 'var(--text-2)', background: 'var(--bg-card)', borderRadius: '8px', border: '1px solid var(--border)', gap: '6px' }}>
+                  <span>Halaman</span>
+                  <strong style={{ color: 'var(--text-1)' }}>{currentPage}</strong>
+                  <span>dari</span>
+                  <strong style={{ color: 'var(--text-1)' }}>{totalPages || 1}</strong>
+                </div>
+                <button 
+                  disabled={currentPage >= totalPages || loading}
+                  onClick={() => setCurrentPage(p => p + 1)}
+                  style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid var(--border)', background: 'transparent', color: currentPage >= totalPages ? 'var(--text-3)' : 'var(--text-1)', cursor: currentPage >= totalPages ? 'not-allowed' : 'pointer', fontSize: '13px', fontWeight: '500' }}
+                >
+                  Selanjutnya →
+                </button>
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
       {showLoanModal && (
@@ -619,7 +900,37 @@ export default function Pinjaman() {
         <div className="modal-overlay">
           <div className="modal-content" style={{ maxHeight: '80vh', overflow: 'auto' }}>
             <h3 style={{ marginBottom: '8px' }}>Bayar Cicilan</h3>
-            <p style={{ fontSize: '14px', color: 'var(--text-2)', marginBottom: '24px' }}>{selectedLoan.member.name} - Pokok Rp {selectedLoan.principalAmount.toLocaleString()}</p>
+            <p style={{ fontSize: '14px', color: 'var(--text-2)', marginBottom: '8px' }}>{selectedLoan.member.name}</p>
+            {(() => {
+              const totalPaidInModal = selectedLoan.installments?.reduce((s: number, i: any) => s + i.principalAmount, 0) || 0;
+              const calculatedRemainingInModal = selectedLoan.principalAmount - totalPaidInModal;
+              const remainingInModal = selectedLoan.status === 'PAID_OFF' ? 0 : Math.max(0, calculatedRemainingInModal);
+              return (
+                <div style={{ padding: '12px', background: 'rgba(59, 130, 246, 0.1)', borderRadius: '8px', marginBottom: '24px', fontSize: '13px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+                    <span style={{ color: 'var(--text-3)' }}>Pokok Pinjaman:</span>
+                    <span style={{ fontWeight: '600' }}>{formatCurrency(selectedLoan.principalAmount)}</span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+                    <span style={{ color: 'var(--text-3)' }}>Cicilan Masuk:</span>
+                    <span style={{ fontWeight: '600', color: 'var(--success)' }}>
+                      {selectedLoan.installments?.length || 0}x ({formatCurrency(totalPaidInModal)})
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid var(--border)', paddingTop: '4px', marginTop: '4px' }}>
+                    <span style={{ color: 'var(--text-3)' }}>Sisa Pokok:</span>
+                    <span style={{ fontWeight: '700', color: remainingInModal > 0 ? 'var(--accent-1)' : 'var(--success)' }}>
+                      {formatCurrency(remainingInModal)}
+                    </span>
+                  </div>
+                  {selectedLoan.status === 'PAID_OFF' && (
+                    <div style={{ textAlign: 'center', marginTop: '8px', padding: '6px', background: 'rgba(16, 185, 129, 0.2)', borderRadius: '6px', fontSize: '12px', color: 'var(--success)', fontWeight: '600' }}>
+                      ✓ PINJAMAN SUDAH LUNAS
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
             
             {/* Daftar cicilan yang akan ditambahkan */}
             {installmentsList.length > 0 && (
