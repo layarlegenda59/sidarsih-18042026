@@ -73,8 +73,11 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
       return errorResponse("Pinjaman tidak bisa dihapus karena sudah ada cicilan", 409);
     }
 
-    await prisma.loan.delete({ where: { id } });
-    return successResponse(null, "Pinjaman berhasil dihapus");
+    await prisma.$transaction([
+      prisma.expense.deleteMany({ where: { loanId: id, category: "Pinjaman Anggota" } }),
+      prisma.loan.delete({ where: { id } })
+    ]);
+    return successResponse(null, "Pinjaman & data Arus Kas terkait berhasil dihapus");
   } catch (err) {
     return serverError(err);
   }

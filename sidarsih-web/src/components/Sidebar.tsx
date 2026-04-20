@@ -32,10 +32,14 @@ export default function Sidebar() {
           const isActive = pathname === item.href;
           return (
             <Link key={item.name} href={item.href} className={`nav-link ${isActive ? 'active' : ''}`} style={{ 
-              display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', 
-              borderRadius: '16px', fontSize: '14px', fontWeight: '500', transition: 'all 0.2s',
+              display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 20px', 
+              borderRadius: '16px', fontSize: '14px', fontWeight: isActive ? '700' : '500', transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+              background: isActive ? 'rgba(0, 242, 254, 0.1)' : 'transparent',
+              color: isActive ? 'var(--accent-1)' : 'var(--text-2)',
+              border: isActive ? '1px solid rgba(0, 242, 254, 0.2)' : '1px solid transparent',
+              boxShadow: isActive ? '0 4px 15px -5px rgba(0, 242, 254, 0.3)' : 'none'
             }}>
-              <span style={{ fontSize: '18px', opacity: isActive ? 1 : 0.7 }}>{item.icon}</span>
+              <span style={{ fontSize: '20px', filter: isActive ? 'drop-shadow(0 0 8px var(--accent-1))' : 'none' }}>{item.icon}</span>
               {item.name}
             </Link>
           );
@@ -49,6 +53,15 @@ export default function Sidebar() {
           Online 24/7
         </div>
       </div>
+      <button 
+        onClick={async () => {
+          await fetch('/api/auth/login', { method: 'DELETE' });
+          window.location.href = '/login';
+        }}
+        style={{ marginTop: '16px', padding: '12px', borderRadius: '16px', background: 'var(--bg-card)', border: '1px solid var(--border)', color: 'var(--danger)', cursor: 'pointer', textAlign: 'center', fontWeight: '500', fontSize: '14px' }}
+      >
+        Logout User
+      </button>
     </aside>
   );
 }

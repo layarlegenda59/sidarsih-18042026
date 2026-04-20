@@ -1,0 +1,204 @@
+2026-04-20 20:33:02: ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-20 21:40:11: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-20 21:40:11: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-20 21:40:11:     at ignore-listed frames
+2026-04-20 21:58:10: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-20 21:58:10: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-20 21:58:10:     at ignore-listed frames
+2026-04-20 22:00:26: [browser] ./src/app/(dashboard)/laporan/page.tsx:88:25
+2026-04-20 22:00:26: Expected '</', got 'ident'
+2026-04-20 22:00:26:   86 |         ) : !data ? (
+2026-04-20 22:00:26:   87 |              <div style={{ padding: '100px', textAlign: 'center', opacity: 0.4 }}>Data tid...
+2026-04-20 22:00:26: > 88 |         )          <div style={{ padding: '0', background: type === 'ringkasan' ? '#fff' :...
+2026-04-20 22:00:26:      |                         ^^^^^
+2026-04-20 22:00:26:   89 |             {type === 'ringkasan' ? (
+2026-04-20 22:00:26:   90 |                 <div ref={reportRef} style={{ background: '#fff', color: '#111', padding: ...
+2026-04-20 22:00:26:   91 |                     <div style={{ borderBottom: '2px solid #000', paddingBottom: '24px', m...
+2026-04-20 22:00:26: 
+2026-04-20 22:00:26: Parsing ecmascript source code failed
+2026-04-20 22:00:26: 
+2026-04-20 22:00:26: Import traces:
+2026-04-20 22:00:26:   Client Component Browser:
+2026-04-20 22:00:26:     ./src/app/(dashboard)/laporan/page.tsx [Client Component Browser]
+2026-04-20 22:00:26:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:26: 
+2026-04-20 22:00:26:   Client Component SSR:
+2026-04-20 22:00:26:     ./src/app/(dashboard)/laporan/page.tsx [Client Component SSR]
+2026-04-20 22:00:26:     ./src/app/(dashboard)/laporan/page.tsx [Server Component] 
+2026-04-20 22:00:26: [browser] ./src/app/(dashboard)/laporan/page.tsx:88:25
+2026-04-20 22:00:26: Expected '</', got 'ident'
+2026-04-20 22:00:26:   86 |         ) : !data ? (
+2026-04-20 22:00:26:   87 |              <div style={{ padding: '100px', textAlign: 'center', opacity: 0.4 }}>Data tid...
+2026-04-20 22:00:26: > 88 |         )          <div style={{ padding: '0', background: type === 'ringkasan' ? '#fff' :...
+2026-04-20 22:00:26:      |                         ^^^^^
+2026-04-20 22:00:26:   89 |             {type === 'ringkasan' ? (
+2026-04-20 22:00:26:   90 |                 <div ref={reportRef} style={{ background: '#fff', color: '#111', padding: ...
+2026-04-20 22:00:26:   91 |                     <div style={{ borderBottom: '2px solid #000', paddingBottom: '24px', m...
+2026-04-20 22:00:26: 
+2026-04-20 22:00:26: Parsing ecmascript source code failed
+2026-04-20 22:00:26: 
+2026-04-20 22:00:26: Import traces:
+2026-04-20 22:00:26:   Client Component Browser:
+2026-04-20 22:00:26:     ./src/app/(dashboard)/laporan/page.tsx [Client Component Browser]
+2026-04-20 22:00:26:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:26: 
+2026-04-20 22:00:26:   Client Component SSR:
+2026-04-20 22:00:26:     ./src/app/(dashboard)/laporan/page.tsx [Client Component SSR]
+2026-04-20 22:00:26:     ./src/app/(dashboard)/laporan/page.tsx [Server Component] 
+2026-04-20 22:00:27: ⨯ ./src/app/(dashboard)/laporan/page.tsx:88:25
+2026-04-20 22:00:27: Expected '</', got 'ident'
+2026-04-20 22:00:27:   [90m86 |[0m         ) : !data ? (
+2026-04-20 22:00:27:   [90m87 |[0m              <div style={{ padding: [32m'100px'[0m, textAlign: [32m'center'[0m, opacity: [35m0.4[0m }}>[33mData[0m tid...
+2026-04-20 22:00:27: [31m[1m>[0m [90m88 |[0m         )          <div style={{ padding: [32m'0'[0m, background: [36mtype[0m === [32m'ringkasan'[0m ? [32m'#fff'[0m :.[32m..[0m
+2026-04-20 22:00:27:   [90m   |[0m                         [31m[1m^^^^^[0m
+2026-04-20 22:00:27:   [90m89 |[0m             {[36mtype[0m === [32m'ringkasan'[0m ? (
+2026-04-20 22:00:27:   [90m90 |[0m                 <div ref={reportRef} style={{ background: [32m'#fff'[0m, color: [32m'#111'[0m, padding: [32m...[0m
+2026-04-20 22:00:27:   [90m91 |[0m                     <div style={{ borderBottom: [32m'2px solid #000'[0m, paddingBottom: [32m'24px'[0m, m...
+2026-04-20 22:00:27: 
+2026-04-20 22:00:27: Parsing ecmascript source code failed
+2026-04-20 22:00:27: 
+2026-04-20 22:00:27: Import traces:
+2026-04-20 22:00:27:   Client Component Browser:
+2026-04-20 22:00:27:     ./src/app/(dashboard)/laporan/page.tsx [Client Component Browser]
+2026-04-20 22:00:27:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:27: 
+2026-04-20 22:00:27:   Client Component SSR:
+2026-04-20 22:00:27:     ./src/app/(dashboard)/laporan/page.tsx [Client Component SSR]
+2026-04-20 22:00:27:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:27: 
+2026-04-20 22:00:27: 
+2026-04-20 22:00:27: [browser] ./src/app/(dashboard)/laporan/page.tsx:88:25
+2026-04-20 22:00:27: Expected '</', got 'ident'
+2026-04-20 22:00:27:   86 |         ) : !data ? (
+2026-04-20 22:00:27:   87 |              <div style={{ padding: '100px', textAlign: 'center', opacity: 0.4 }}>Data tid...
+2026-04-20 22:00:27: > 88 |         )          <div style={{ padding: '0', background: type === 'ringkasan' ? '#fff' :...
+2026-04-20 22:00:27:      |                         ^^^^^
+2026-04-20 22:00:27:   89 |             {type === 'ringkasan' ? (
+2026-04-20 22:00:27:   90 |                 <div ref={reportRef} style={{ background: '#fff', color: '#111', padding: ...
+2026-04-20 22:00:27:   91 |                     <div style={{ borderBottom: '2px solid #000', paddingBottom: '24px', m...
+2026-04-20 22:00:27: 
+2026-04-20 22:00:27: Parsing ecmascript source code failed
+2026-04-20 22:00:27: 
+2026-04-20 22:00:27: Import traces:
+2026-04-20 22:00:27:   Client Component Browser:
+2026-04-20 22:00:27:     ./src/app/(dashboard)/laporan/page.tsx [Client Component Browser]
+2026-04-20 22:00:27:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:27: 
+2026-04-20 22:00:27:   Client Component SSR:
+2026-04-20 22:00:27:     ./src/app/(dashboard)/laporan/page.tsx [Client Component SSR]
+2026-04-20 22:00:27:     ./src/app/(dashboard)/laporan/page.tsx [Server Component] 
+2026-04-20 22:00:29: [browser] ./src/app/(dashboard)/laporan/page.tsx:88:25
+2026-04-20 22:00:29: Expected '</', got 'ident'
+2026-04-20 22:00:29:   86 |         ) : !data ? (
+2026-04-20 22:00:29:   87 |              <div style={{ padding: '100px', textAlign: 'center', opacity: 0.4 }}>Data tid...
+2026-04-20 22:00:29: > 88 |         )          <div style={{ padding: '0', background: type === 'ringkasan' ? '#fff' :...
+2026-04-20 22:00:29:      |                         ^^^^^
+2026-04-20 22:00:29:   89 |             {type === 'ringkasan' ? (
+2026-04-20 22:00:29:   90 |                 <div ref={reportRef} style={{ background: '#fff', color: '#111', padding: ...
+2026-04-20 22:00:29:   91 |                     <div style={{ borderBottom: '2px solid #000', paddingBottom: '24px', m...
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29: Parsing ecmascript source code failed
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29: Import traces:
+2026-04-20 22:00:29:   Client Component Browser:
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Client Component Browser]
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29:   Client Component SSR:
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Client Component SSR]
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Server Component] 
+2026-04-20 22:00:29: ⨯ ./src/app/(dashboard)/laporan/page.tsx:88:25
+2026-04-20 22:00:29: Expected '</', got 'ident'
+2026-04-20 22:00:29:   [90m86 |[0m         ) : !data ? (
+2026-04-20 22:00:29:   [90m87 |[0m              <div style={{ padding: [32m'100px'[0m, textAlign: [32m'center'[0m, opacity: [35m0.4[0m }}>[33mData[0m tid...
+2026-04-20 22:00:29: [31m[1m>[0m [90m88 |[0m         )          <div style={{ padding: [32m'0'[0m, background: [36mtype[0m === [32m'ringkasan'[0m ? [32m'#fff'[0m :.[32m..[0m
+2026-04-20 22:00:29:   [90m   |[0m                         [31m[1m^^^^^[0m
+2026-04-20 22:00:29:   [90m89 |[0m             {[36mtype[0m === [32m'ringkasan'[0m ? (
+2026-04-20 22:00:29:   [90m90 |[0m                 <div ref={reportRef} style={{ background: [32m'#fff'[0m, color: [32m'#111'[0m, padding: [32m...[0m
+2026-04-20 22:00:29:   [90m91 |[0m                     <div style={{ borderBottom: [32m'2px solid #000'[0m, paddingBottom: [32m'24px'[0m, m...
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29: Parsing ecmascript source code failed
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29: Import traces:
+2026-04-20 22:00:29:   Client Component Browser:
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Client Component Browser]
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29:   Client Component SSR:
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Client Component SSR]
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29: ⨯ ./src/app/(dashboard)/laporan/page.tsx:88:25
+2026-04-20 22:00:29: Expected '</', got 'ident'
+2026-04-20 22:00:29:   [90m86 |[0m         ) : !data ? (
+2026-04-20 22:00:29:   [90m87 |[0m              <div style={{ padding: [32m'100px'[0m, textAlign: [32m'center'[0m, opacity: [35m0.4[0m }}>[33mData[0m tid...
+2026-04-20 22:00:29: [31m[1m>[0m [90m88 |[0m         )          <div style={{ padding: [32m'0'[0m, background: [36mtype[0m === [32m'ringkasan'[0m ? [32m'#fff'[0m :.[32m..[0m
+2026-04-20 22:00:29:   [90m   |[0m                         [31m[1m^^^^^[0m
+2026-04-20 22:00:29:   [90m89 |[0m             {[36mtype[0m === [32m'ringkasan'[0m ? (
+2026-04-20 22:00:29:   [90m90 |[0m                 <div ref={reportRef} style={{ background: [32m'#fff'[0m, color: [32m'#111'[0m, padding: [32m...[0m
+2026-04-20 22:00:29:   [90m91 |[0m                     <div style={{ borderBottom: [32m'2px solid #000'[0m, paddingBottom: [32m'24px'[0m, m...
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29: Parsing ecmascript source code failed
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29: Import traces:
+2026-04-20 22:00:29:   Client Component Browser:
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Client Component Browser]
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29:   Client Component SSR:
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Client Component SSR]
+2026-04-20 22:00:29:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:29: 
+2026-04-20 22:00:29: 
+2026-04-20 22:00:30: [browser] Uncaught Error: ./src/app/(dashboard)/laporan/page.tsx:88:25
+2026-04-20 22:00:30: Expected '</', got 'ident'
+2026-04-20 22:00:30:   86 |         ) : !data ? (
+2026-04-20 22:00:30:   87 |              <div style={{ padding: '100px', textAlign: 'center', opacity: 0.4 }}>Data tid...
+2026-04-20 22:00:30: > 88 |         )          <div style={{ padding: '0', background: type === 'ringkasan' ? '#fff' :...
+2026-04-20 22:00:30:      |                         ^^^^^
+2026-04-20 22:00:30:   89 |             {type === 'ringkasan' ? (
+2026-04-20 22:00:30:   90 |                 <div ref={reportRef} style={{ background: '#fff', color: '#111', padding: ...
+2026-04-20 22:00:30:   91 |                     <div style={{ borderBottom: '2px solid #000', paddingBottom: '24px', m...
+2026-04-20 22:00:30: 
+2026-04-20 22:00:30: Parsing ecmascript source code failed
+2026-04-20 22:00:30: 
+2026-04-20 22:00:30: Import traces:
+2026-04-20 22:00:30:   Client Component Browser:
+2026-04-20 22:00:30:     ./src/app/(dashboard)/laporan/page.tsx [Client Component Browser]
+2026-04-20 22:00:30:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:30: 
+2026-04-20 22:00:30:   Client Component SSR:
+2026-04-20 22:00:30:     ./src/app/(dashboard)/laporan/page.tsx [Client Component SSR]
+2026-04-20 22:00:30:     ./src/app/(dashboard)/laporan/page.tsx [Server Component]
+2026-04-20 22:00:30: 
+2026-04-20 22:00:30: 
+2026-04-20 22:00:30:     at <unknown> (Error: ./src/app/(dashboard)/laporan/page.tsx:88:25)
+2026-04-20 22:00:30:     at <unknown> (Error: (./src/app/(dashboard)/laporan/page.tsx:88:25)
+2026-04-20 23:09:07: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-20 23:09:07: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-20 23:09:07:     at ignore-listed frames
+2026-04-20 23:11:03: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-20 23:11:03: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-20 23:11:03:     at ignore-listed frames
+2026-04-20 23:12:30: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-20 23:12:30: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-20 23:12:30:     at ignore-listed frames
+2026-04-20 23:16:06: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-20 23:16:06: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-20 23:16:06:     at ignore-listed frames
+2026-04-20 23:18:27: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-20 23:18:27: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-20 23:18:27:     at ignore-listed frames
+2026-04-20 23:19:13: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-20 23:19:13: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-20 23:19:13:     at ignore-listed frames
+2026-04-20 23:32:30: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-20 23:32:30: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-20 23:32:30:     at ignore-listed frames
+2026-04-20 23:40:42: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-20 23:40:42: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-20 23:40:42:     at ignore-listed frames
+2026-04-20 23:44:46: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-20 23:44:46: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-20 23:44:46:     at ignore-listed frames

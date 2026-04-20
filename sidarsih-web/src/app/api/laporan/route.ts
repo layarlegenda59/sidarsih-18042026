@@ -30,10 +30,11 @@ export async function GET(req: NextRequest) {
         totalCicilanPokok,
         totalCicilanJasa,
         totalPengeluaranOpex,
-        disbursedLoans,
-        activeLoans,
-        totalMembers,
-        newMembers,
+        totalPemasukanOpex, // NEW: dari Expense tipe DEBIT
+        disbursedLoans,     // Shifted down
+        activeLoans,        // Shifted down
+        totalMembers,       // Shifted down
+        newMembers,         // Shifted down
       ] = await Promise.all([
         prisma.dues.aggregate({ where: { periodYear: year }, _sum: { amount: true } }),
         prisma.saving.aggregate({ where: { savingType: "WAJIB", paymentDate: { gte: dateFrom, lt: dateTo } }, _sum: { amount: true } }),
@@ -42,7 +43,25 @@ export async function GET(req: NextRequest) {
         prisma.loanInstallment.aggregate({ where: { paymentDate: { gte: dateFrom, lt: dateTo } }, _sum: { principalAmount: true } }),
         prisma.loanInstallment.aggregate({ where: { paymentDate: { gte: dateFrom, lt: dateTo } }, _sum: { interestAmount: true } }),
         // Pengeluaran operasional (semua pengeluaran masuk Dana Operasional)
-        prisma.expense.aggregate({ where: { expenseDate: { gte: dateFrom, lt: dateTo }, type: "CREDIT" }, _sum: { amount: true } }),
+        prisma.expense.aggregate({ where: { expenseDate: { gte: dateFrom, lt: dateTo }, type: "CREDIT", category: { not: "Pinjaman Anggota" } }, _sum: { amount: true } }),
+        // Pemasukan operasional tambahan (Arus Kas DEBIT yang tidak terduplikasi ke Iuran/Simpanan/Cicilan)
+        prisma.expense.aggregate({ 
+          where: { 
+            expenseDate: { gte: dateFrom, lt: dateTo }, 
+            type: "DEBIT", 
+            category: { 
+              notIn: [
+                "Partisipasi Anggota", 
+                "Iuran Partisipasi Acara", 
+                "Iuran Wajib", 
+                "Simpanan Wajib", 
+                "Simpanan Sukarela", 
+                "Cicilan Pinjaman"
+              ] 
+            } 
+          }, 
+          _sum: { amount: true } 
+        }),
         prisma.loan.aggregate({ where: { disbursementDate: { gte: dateFrom, lt: dateTo } }, _sum: { principalAmount: true } }),
         prisma.loan.count({ where: { status: "ACTIVE" } }),
         prisma.member.count({ where: { status: "ACTIVE" } }),
@@ -52,21 +71,73 @@ export async function GET(req: NextRequest) {
       const iuranWajib = totalIuran._sum.amount ?? 0;
       const simpananWajib = totalSimpananWajib._sum.amount ?? 0;
       const simpananSukarela = totalSimpananSukarela._sum.amount ?? 0;
-      const cicilanPinjaman = totalCicilan._sum.totalAmount ?? 0;
       const cicilanPokok = totalCicilanPokok._sum.principalAmount ?? 0;
-      const cicilanJasa = totalCicilanJasa._sum.interestAmount ?? 0;
-      const pengeluaranOpex = totalPengeluaranOpex._sum.amount ?? 0;
+
+      // Filter kategori penarikan simpanan di Arus Kas (CREDIT)
+      const withdrawalCategories = ["Penarikan Simpanan", "Pengembalian Simpanan", "Tarik Tunai Simpanan"];
+      
+      const [dataSimpananKeluarLainnya, realPengeluaranOpex] = await Promise.all([
+        prisma.expense.aggregate({ 
+          where: { 
+            expenseDate: { gte: dateFrom, lt: dateTo }, 
+            type: "CREDIT", 
+            category: { in: withdrawalCategories } 
+          }, 
+          _sum: { amount: true } 
+        }),
+        prisma.expense.aggregate({ 
+          where: { 
+            expenseDate: { gte: dateFrom, lt: dateTo }, 
+            type: "CREDIT", 
+            category: { notIn: ["Pinjaman Anggota", ...withdrawalCategories] } 
+          }, 
+          _sum: { amount: true } 
+        })
+      ]);
+
+      const tarikSimpanan = dataSimpananKeluarLainnya._sum.amount ?? 0;
+      const pengeluaranOpex = realPengeluaranOpex._sum.amount ?? 0;
+      const pemasukanOpexLainnya = totalPemasukanOpex._sum.amount ?? 0;
       const pinjamanCair = disbursedLoans._sum.principalAmount ?? 0;
 
-      // Dana Simpanan: sumber dana Pinjaman Anggota
-      const danaSimpananMasuk = simpananWajib + simpananSukarela + cicilanPinjaman;
-      const danaSimpananKeluar = pinjamanCair; // Hanya pinjaman yang dicairkan
+      // --- LOGIKA SIDARSIH (Dana Mandiri 0% Jasa) ---
+      
+      // 1. Dana Pinjaman (Sumber: Simpanan Wajib & Sukarela)
+      const danaSimpananMasuk = simpananWajib + simpananSukarela + cicilanPokok;
+      const danaSimpananKeluar = pinjamanCair + tarikSimpanan;
       const saldoDanaSimpanan = danaSimpananMasuk - danaSimpananKeluar;
 
-      // Dana Operasional: sumber dana Pengeluaran dari Iuran Wajib
-      const danaOperasionalMasuk = iuranWajib;
+      // 2. Dana Operasional (Sumber: Iuran Wajib & Partisipasi)
+      const danaOperasionalMasuk = iuranWajib + pemasukanOpexLainnya;
       const danaOperasionalKeluar = pengeluaranOpex;
       const saldoDanaOperasional = danaOperasionalMasuk - danaOperasionalKeluar;
+
+      const [
+        allTimeIuran,
+        allTimeSimpananWajib,
+        allTimeSimpananSukarela,
+        allTimeCicilanPokok,
+        allTimePengeluaranOpex,
+        allTimePemasukanOpex,
+        allTimeDisbursedLoans,
+      ] = await Promise.all([
+        prisma.dues.aggregate({ _sum: { amount: true } }),
+        prisma.saving.aggregate({ where: { savingType: "WAJIB" }, _sum: { amount: true } }),
+        prisma.saving.aggregate({ where: { savingType: "SUKARELA" }, _sum: { amount: true } }),
+        prisma.loanInstallment.aggregate({ _sum: { principalAmount: true } }),
+        // Semua pengeluaran (Kredit) kecuali pinjaman
+        prisma.expense.aggregate({ where: { type: "CREDIT", category: { not: "Pinjaman Anggota" } }, _sum: { amount: true } }),
+        // Semua pemasukan (Debit) kecuali yang sudah tercatat di iuran/partisipasi
+        prisma.expense.aggregate({ where: { type: "DEBIT", category: { notIn: ["Partisipasi Anggota", "Iuran Partisipasi Acara", "Iuran Wajib", "Simpanan Wajib", "Simpanan Sukarela", "Cicilan Pinjaman"] } }, _sum: { amount: true } }),
+        prisma.loan.aggregate({ _sum: { principalAmount: true } }),
+      ]);
+
+      const cumulativeDanaSimpananMasuk = (allTimeSimpananWajib._sum.amount ?? 0) + (allTimeSimpananSukarela._sum.amount ?? 0) + (allTimeCicilanPokok._sum.principalAmount ?? 0);
+      const cumulativeDanaSimpananKeluar = (allTimeDisbursedLoans._sum.principalAmount ?? 0) + 0; // Tambah tarik simpanan all-time jika ada
+      const cumulativeDanaOperasionalMasuk = (allTimeIuran._sum.amount ?? 0) + (allTimePemasukanOpex._sum.amount ?? 0);
+      const cumulativeDanaOperasionalKeluar = (allTimePengeluaranOpex._sum.amount ?? 0);
+
+      const allTimeTotalSaldo = (cumulativeDanaSimpananMasuk - cumulativeDanaSimpananKeluar) + (cumulativeDanaOperasionalMasuk - cumulativeDanaOperasionalKeluar);
 
       return successResponse({
         year,
@@ -74,13 +145,12 @@ export async function GET(req: NextRequest) {
           masuk: {
             simpananWajib,
             simpananSukarela,
-            cicilanPinjaman,
             cicilanPokok,
-            cicilanJasa,
             total: danaSimpananMasuk,
           },
           keluar: {
             pinjamanCair,
+            tarikSimpanan,
             total: danaSimpananKeluar,
           },
           saldo: saldoDanaSimpanan,
@@ -88,6 +158,7 @@ export async function GET(req: NextRequest) {
         danaOperasional: {
           masuk: {
             iuranWajib,
+            pemasukanOpexLainnya,
             total: danaOperasionalMasuk,
           },
           keluar: {
@@ -97,6 +168,7 @@ export async function GET(req: NextRequest) {
           saldo: saldoDanaOperasional,
         },
         totalSaldo: saldoDanaSimpanan + saldoDanaOperasional,
+        allTimeTotalSaldo, // <--- CUMULATIVE BALANCE AS OF NOW
         pinjaman: { aktif: activeLoans },
         anggota: { aktif: totalMembers, baru: newMembers },
       });

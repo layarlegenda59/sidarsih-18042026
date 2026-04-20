@@ -75,7 +75,20 @@ export async function POST(req: NextRequest) {
       include: { member: { select: { memberNumber: true, name: true } } },
     });
 
-    return successResponse(loan, "Pinjaman berhasil dibuat", 201);
+    // SYNC TO ARUS KAS (CREDIT)
+    await prisma.expense.create({
+      data: {
+        expenseDate: new Date(disbursementDate),
+        type: "CREDIT",
+        category: "Pinjaman Anggota",
+        amount: parseInt(principalAmount),
+        notes: `Pencairan Pinjaman: ${loan.member.name}`,
+        inputBy: "Sistem (Auto-Sync)",
+        loanId: loan.id
+      }
+    });
+
+    return successResponse(loan, "Pinjaman berhasil dibuat & masuk Arus Kas", 201);
   } catch (err) {
     return serverError(err);
   }

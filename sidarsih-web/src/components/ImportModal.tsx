@@ -28,12 +28,40 @@ export default function ImportModal({ isOpen, onClose, onImport, title, expected
     setLoading(true);
     try {
       const data = await selectedFile.arrayBuffer();
-      const wb = XLSX.read(data);
+      const wb = XLSX.read(data, { type: 'array' });
       const wsname = wb.SheetNames[0];
       const ws = wb.Sheets[wsname];
-      const jsonData = XLSX.utils.sheet_to_json(ws, { defval: "" });
       
-      console.log("Import Data:", jsonData);
+      // Try with headers first (default)
+      let jsonData = XLSX.utils.sheet_to_json(ws, { defval: "" });
+      
+      // If no data or data looks wrong (keys are just numbers), try without headers
+      if (jsonData.length > 0) {
+        const firstRow = jsonData[0] as any;
+        const keys = Object.keys(firstRow);
+        console.log("Sheet parsed with headers. Keys:", keys);
+        
+        // If keys are just numbers (0, 1, 2...) or data looks like raw values, 
+        // the sheet probably has no header row
+        const hasProperHeaders = keys.some(k => /[a-zA-Z]/.test(k) && k.length > 1);
+        
+        if (!hasProperHeaders) {
+          console.log("No proper headers detected, trying without headers...");
+          // Re-parse without headers - this returns array of arrays
+          const rawData = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+          // Convert array of arrays to array of objects with numeric keys
+          jsonData = rawData.map((row: any) => {
+            const obj: any = {};
+            row.forEach((val: any, idx: number) => {
+              obj[idx] = val;
+            });
+            return obj;
+          });
+          console.log("Parsed without headers:", jsonData);
+        }
+      }
+      
+      console.log("Final Import Data:", jsonData);
       await onImport(jsonData);
       onClose();
     } catch (err: any) {

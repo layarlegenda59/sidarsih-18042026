@@ -57,8 +57,11 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
     const exists = await prisma.saving.findUnique({ where: { id } });
     if (!exists) return notFound("Simpanan tidak ditemukan");
 
-    await prisma.saving.delete({ where: { id } });
-    return successResponse(null, "Simpanan berhasil dihapus");
+    await prisma.$transaction([
+      prisma.expense.deleteMany({ where: { savingId: id } }),
+      prisma.saving.delete({ where: { id } })
+    ]);
+    return successResponse(null, "Simpanan & data Arus Kas terkait berhasil dihapus");
   } catch (err) {
     return serverError(err);
   }

@@ -73,7 +73,8 @@ export async function PUT(req: NextRequest, { params }: Params) {
       if (!acaraMember) {
         // Buat member virtual jika belum ada
         const lastMember = await prisma.member.findFirst({ orderBy: { memberNumber: "desc" } });
-        const nextNumber = (lastMember?.memberNumber || 0) + 1;
+        const lastNumMatch = lastMember?.memberNumber.match(/\d+$/);
+        const nextNumber = String((lastNumMatch ? parseInt(lastNumMatch[0]) : 0) + 1);
         acaraMember = await prisma.member.create({
           data: {
             memberNumber: nextNumber,

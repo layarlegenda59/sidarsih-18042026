@@ -52,6 +52,24 @@ export async function PUT(req: NextRequest, { params }: Params) {
         ...(notes !== undefined && { notes }),
       },
     });
+
+    // Re-cek status pinjaman setelah cicilan diupdate
+    const loan = await prisma.loan.findUnique({
+      where: { id: exists.loanId },
+      include: { installments: true },
+    });
+
+    if (loan) {
+      const totalPaid = loan.installments.reduce((s, i) => s + i.principalAmount, 0);
+      const isFullyPaid = totalPaid >= loan.principalAmount;
+      
+      if (isFullyPaid && loan.status !== "PAID_OFF") {
+        await prisma.loan.update({ where: { id: loan.id }, data: { status: "PAID_OFF" } });
+      } else if (!isFullyPaid && loan.status === "PAID_OFF") {
+        await prisma.loan.update({ where: { id: loan.id }, data: { status: "ACTIVE" } });
+      }
+    }
+
     return successResponse(updated, "Cicilan berhasil diupdate");
   } catch (err) {
     return serverError(err);
@@ -64,7 +82,10 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
     const exists = await prisma.loanInstallment.findUnique({ where: { id } });
     if (!exists) return notFound("Cicilan tidak ditemukan");
 
-    await prisma.loanInstallment.delete({ where: { id } });
+    await prisma.$transaction([
+      prisma.expense.deleteMany({ where: { installmentId: id } }),
+      prisma.loanInstallment.delete({ where: { id } })
+    ]);
 
     // Re-cek status pinjaman setelah cicilan dihapus
     const loan = await prisma.loan.findUnique({
@@ -78,7 +99,7 @@ export async function DELETE(_req: NextRequest, { params }: Params) {
       }
     }
 
-    return successResponse(null, "Cicilan berhasil dihapus");
+    return successResponse(null, "Cicilan & data Arus Kas terkait berhasil dihapus");
   } catch (err) {
     return serverError(err);
   }

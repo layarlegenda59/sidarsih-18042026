@@ -24,12 +24,14 @@ export const endpoints = {
   pengeluaran: "/api/pengeluaran",
 };
 
-export function formatCurrency(amount: number) {
+export function formatCurrency(amount: any) {
+  const num = Number(amount);
+  if (isNaN(num) || amount === null || amount === undefined) return "Rp 0";
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
     minimumFractionDigits: 0,
-  }).format(amount);
+  }).format(num);
 }
 
 export function formatDate(date: string | Date) {

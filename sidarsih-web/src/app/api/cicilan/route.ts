@@ -86,7 +86,25 @@ export async function POST(req: NextRequest) {
       await prisma.loan.update({ where: { id: loanId }, data: { status: "PAID_OFF" } });
     }
 
-    return successResponse(installment, "Cicilan berhasil dicatat", 201);
+    // SYNC TO ARUS KAS
+    const loanWithMember = await prisma.loan.findUnique({
+      where: { id: loanId },
+      include: { member: { select: { name: true } } }
+    });
+
+    await prisma.expense.create({
+      data: {
+        expenseDate: new Date(paymentDate),
+        type: "DEBIT",
+        category: "Cicilan Pinjaman",
+        amount: total,
+        notes: `Cicilan Pinjaman: ${loanWithMember?.member.name}`,
+        inputBy: "Sistem (Auto-Sync)",
+        installmentId: installment.id
+      }
+    });
+
+    return successResponse(installment, "Cicilan berhasil dicatat & masuk Arus Kas", 201);
   } catch (err: any) {
     console.error("Error creating installment:", err);
     if (err.code) {

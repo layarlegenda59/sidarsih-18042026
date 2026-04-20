@@ -68,7 +68,20 @@ export async function POST(req: NextRequest) {
       include: { member: { select: { memberNumber: true, name: true } } },
     });
 
-    return successResponse(saving, "Simpanan berhasil dicatat", 201);
+    // SYNC TO ARUS KAS
+    await prisma.expense.create({
+      data: {
+        expenseDate: new Date(paymentDate),
+        type: "DEBIT",
+        category: `Simpanan ${savingType === 'WAJIB' ? 'Wajib' : 'Sukarela'}`,
+        amount: parseInt(amount),
+        notes: `Simpanan ${savingType === 'WAJIB' ? 'Wajib' : 'Sukarela'}: ${saving.member.name}`,
+        inputBy: "Sistem (Auto-Sync)",
+        savingId: saving.id
+      }
+    });
+
+    return successResponse(saving, "Simpanan berhasil dicatat & masuk Arus Kas", 201);
   } catch (err) {
     return serverError(err);
   }

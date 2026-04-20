@@ -94,6 +94,9 @@ model Expense { // Arus Kas / Pengeluaran
   inputBy     String   // Nama penginput
   loanId      String?  // Link ke Loan jika kategori "Pinjaman Anggota"
   loan        Loan?    @relation(fields: [loanId], references: [id])
+  duesId      String?  // Link ke Iuran 
+  savingId    String?  // Link ke Simpanan
+  installmentId String? // Link ke Cicilan
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }

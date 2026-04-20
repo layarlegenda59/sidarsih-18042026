@@ -6,8 +6,17 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
-const connectionString = `${process.env.DATABASE_URL}`;
-const pool = new pg.Pool({ connectionString });
+// Parse connection string for explicit config
+const dbUrl = process.env.DATABASE_URL || "";
+const urlParts = new URL(dbUrl);
+
+const pool = new pg.Pool({
+  user: urlParts.username,
+  password: urlParts.password,
+  host: urlParts.hostname,
+  port: parseInt(urlParts.port || "5432"),
+  database: urlParts.pathname.split("/")[1],
+});
 const adapter = new PrismaPg(pool);
 
 export const prisma =
