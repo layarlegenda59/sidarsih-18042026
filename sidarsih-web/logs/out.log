@@ -2290,3 +2290,534 @@
 2026-04-21 00:19:38: prisma:query SELECT SUM("amount") AS "_sum$amount" FROM (SELECT "public"."Expense"."amount" FROM "public"."Expense" WHERE ("public"."Expense"."type" = $1 AND "public"."Expense"."category" NOT IN ($2,$3,$4,$5,$6,$7)) OFFSET $8) AS "sub"
 2026-04-21 00:19:38: prisma:query SELECT SUM("amount") AS "_sum$amount" FROM (SELECT "public"."Saving"."amount" FROM "public"."Saving" WHERE "public"."Saving"."savingType" = $1 OFFSET $2) AS "sub"
 2026-04-21 00:19:38:  GET /api/laporan?type=ringkasan&year=2026 200 in 62ms (next.js: 6ms, proxy.ts: 7ms, application-code: 50ms)
+2026-04-21 00:43:11:  GET / 200 in 104ms (next.js: 25ms, proxy.ts: 4ms, application-code: 76ms)
+2026-04-21 00:44:34: [?25h
+2026-04-21 00:44:36: ▲ Next.js 16.2.4 (Turbopack)
+2026-04-21 00:44:36: - Local:         http://localhost:3000
+2026-04-21 00:44:36: - Network:       http://10.11.9.228:3000
+2026-04-21 00:44:36: - Environments: .env
+2026-04-21 00:44:36: ✓ Ready in 639ms
+2026-04-21 00:44:39: 
+2026-04-21 01:14:40:  GET /login 200 in 876ms (next.js: 605ms, proxy.ts: 5ms, application-code: 267ms)
+2026-04-21 01:14:53:  GET /login 200 in 93ms (next.js: 8ms, proxy.ts: 8ms, application-code: 76ms)
+2026-04-21 01:15:08:  GET /login 200 in 54ms (next.js: 4ms, proxy.ts: 5ms, application-code: 44ms)
+2026-04-21 01:15:09:  GET /login 200 in 125ms (next.js: 3ms, proxy.ts: 5ms, application-code: 117ms)
+2026-04-21 01:15:09:  GET /login 200 in 48ms (next.js: 3ms, proxy.ts: 3ms, application-code: 42ms)
+2026-04-21 01:15:10:  GET /login 200 in 79ms (next.js: 13ms, proxy.ts: 6ms, application-code: 60ms)
+2026-04-21 01:15:47:  GET /login 200 in 53ms (next.js: 2ms, proxy.ts: 3ms, application-code: 48ms)
+2026-04-21 01:15:55:  GET /login 200 in 44ms (next.js: 5ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 01:16:04:  GET /login 200 in 51ms (next.js: 5ms, proxy.ts: 3ms, application-code: 42ms)
+2026-04-21 01:16:05:  GET /login 200 in 86ms (next.js: 3ms, proxy.ts: 4ms, application-code: 79ms)
+2026-04-21 01:16:08:  POST /login 200 in 53ms (next.js: 3ms, proxy.ts: 4ms, application-code: 46ms)
+2026-04-21 01:16:09:  POST /login 200 in 49ms (next.js: 4ms, proxy.ts: 5ms, application-code: 41ms)
+2026-04-21 01:16:09:  GET /login? 200 in 53ms (next.js: 3ms, proxy.ts: 3ms, application-code: 48ms)
+2026-04-21 01:16:13:  GET /login 200 in 68ms (next.js: 3ms, proxy.ts: 3ms, application-code: 62ms)
+2026-04-21 01:16:15:  GET /login 200 in 66ms (next.js: 10ms, proxy.ts: 4ms, application-code: 52ms)
+2026-04-21 01:16:20:  GET /login? 200 in 47ms (next.js: 4ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 01:16:24:  GET /login 200 in 50ms (next.js: 3ms, proxy.ts: 4ms, application-code: 43ms)
+2026-04-21 01:17:26:  GET /login 200 in 68ms (next.js: 4ms, proxy.ts: 9ms, application-code: 55ms)
+2026-04-21 01:17:43:  GET /login? 200 in 116ms (next.js: 5ms, proxy.ts: 5ms, application-code: 106ms)
+2026-04-21 01:18:37:  GET /login? 200 in 51ms (next.js: 4ms, proxy.ts: 4ms, application-code: 43ms)
+2026-04-21 01:19:14:  GET /login? 200 in 48ms (next.js: 2ms, proxy.ts: 6ms, application-code: 39ms)
+2026-04-21 01:20:41:  GET /login? 200 in 43ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 01:21:44:  GET /login? 200 in 48ms (next.js: 2ms, proxy.ts: 4ms, application-code: 41ms)
+2026-04-21 01:21:53:  GET /login 200 in 67ms (next.js: 4ms, proxy.ts: 3ms, application-code: 61ms)
+2026-04-21 01:22:07:  GET /login? 200 in 85ms (next.js: 3ms, proxy.ts: 4ms, application-code: 78ms)
+2026-04-21 01:23:24:  GET /login? 200 in 44ms (next.js: 2ms, proxy.ts: 3ms, application-code: 39ms)
+2026-04-21 01:24:32:  GET /login? 200 in 49ms (next.js: 2ms, proxy.ts: 4ms, application-code: 43ms)
+2026-04-21 01:24:58:  GET /login 200 in 77ms (next.js: 11ms, proxy.ts: 4ms, application-code: 62ms)
+2026-04-21 01:25:40:  GET /login? 200 in 57ms (next.js: 4ms, proxy.ts: 4ms, application-code: 49ms)
+2026-04-21 01:25:45:  GET /login 200 in 89ms (next.js: 5ms, proxy.ts: 5ms, application-code: 80ms)
+2026-04-21 01:27:07:  GET /login? 200 in 48ms (next.js: 3ms, proxy.ts: 4ms, application-code: 41ms)
+2026-04-21 01:28:34:  GET /login? 200 in 97ms (next.js: 3ms, proxy.ts: 3ms, application-code: 91ms)
+2026-04-21 01:30:00:  GET /login? 200 in 53ms (next.js: 4ms, proxy.ts: 6ms, application-code: 43ms)
+2026-04-21 01:31:29:  GET /login? 200 in 87ms (next.js: 6ms, proxy.ts: 12ms, application-code: 69ms)
+2026-04-21 01:33:02:  GET /login? 200 in 88ms (next.js: 3ms, proxy.ts: 5ms, application-code: 80ms)
+2026-04-21 01:34:25:  GET /login? 200 in 45ms (next.js: 3ms, proxy.ts: 3ms, application-code: 39ms)
+2026-04-21 01:35:59:  GET /login? 200 in 141ms (next.js: 3ms, proxy.ts: 3ms, application-code: 135ms)
+2026-04-21 01:37:29:  GET /login? 200 in 53ms (next.js: 3ms, proxy.ts: 4ms, application-code: 46ms)
+2026-04-21 01:38:48:  GET /login? 200 in 43ms (next.js: 3ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 01:40:07:  GET /login? 200 in 68ms (next.js: 3ms, proxy.ts: 3ms, application-code: 61ms)
+2026-04-21 01:41:01:  GET /login? 200 in 58ms (next.js: 4ms, proxy.ts: 4ms, application-code: 50ms)
+2026-04-21 01:42:22:  GET /login? 200 in 63ms (next.js: 3ms, proxy.ts: 3ms, application-code: 56ms)
+2026-04-21 01:43:25:  GET /login? 200 in 99ms (next.js: 5ms, proxy.ts: 7ms, application-code: 88ms)
+2026-04-21 01:44:35:  GET /login? 200 in 44ms (next.js: 4ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 01:45:39:  GET /login? 200 in 69ms (next.js: 5ms, proxy.ts: 5ms, application-code: 59ms)
+2026-04-21 01:47:08:  GET /login? 200 in 50ms (next.js: 4ms, proxy.ts: 3ms, application-code: 43ms)
+2026-04-21 01:48:34:  GET /login? 200 in 62ms (next.js: 5ms, proxy.ts: 3ms, application-code: 55ms)
+2026-04-21 01:50:01:  GET /login? 200 in 48ms (next.js: 4ms, proxy.ts: 4ms, application-code: 41ms)
+2026-04-21 01:51:31:  GET /login? 200 in 45ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 01:52:56:  GET /login? 200 in 61ms (next.js: 3ms, proxy.ts: 3ms, application-code: 55ms)
+2026-04-21 01:54:07:  GET /login 200 in 44ms (next.js: 4ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 01:54:07:  GET /login 200 in 77ms (next.js: 3ms, proxy.ts: 3ms, application-code: 71ms)
+2026-04-21 01:54:16:  GET /login? 200 in 52ms (next.js: 3ms, proxy.ts: 4ms, application-code: 45ms)
+2026-04-21 01:55:09:  GET /login? 200 in 59ms (next.js: 3ms, proxy.ts: 4ms, application-code: 52ms)
+2026-04-21 01:56:27:  GET /login? 200 in 85ms (next.js: 4ms, proxy.ts: 6ms, application-code: 76ms)
+2026-04-21 01:57:26:  GET /login? 200 in 51ms (next.js: 3ms, proxy.ts: 3ms, application-code: 45ms)
+2026-04-21 01:58:41:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 01:59:42:  GET /login? 200 in 47ms (next.js: 4ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 02:00:50:  GET /login? 200 in 165ms (next.js: 5ms, proxy.ts: 4ms, application-code: 157ms)
+2026-04-21 02:01:59:  GET /login? 200 in 88ms (next.js: 6ms, proxy.ts: 8ms, application-code: 75ms)
+2026-04-21 02:03:01:  GET /login? 200 in 54ms (next.js: 2ms, proxy.ts: 3ms, application-code: 48ms)
+2026-04-21 02:04:11:  GET /login? 200 in 42ms (next.js: 3ms, proxy.ts: 5ms, application-code: 34ms)
+2026-04-21 02:05:37:  GET /login? 200 in 41ms (next.js: 4ms, proxy.ts: 3ms, application-code: 34ms)
+2026-04-21 02:06:59:  HEAD /login 200 in 39ms (next.js: 2ms, proxy.ts: 3ms, application-code: 33ms)
+2026-04-21 02:07:03:  GET /login? 200 in 81ms (next.js: 7ms, proxy.ts: 3ms, application-code: 71ms)
+2026-04-21 02:07:09:  GET /login 200 in 63ms (next.js: 4ms, proxy.ts: 4ms, application-code: 56ms)
+2026-04-21 02:08:33:  GET /login? 200 in 81ms (next.js: 5ms, proxy.ts: 6ms, application-code: 70ms)
+2026-04-21 02:10:02:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 02:10:09:  GET /login 200 in 46ms (next.js: 3ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 02:11:32:  GET /login? 200 in 80ms (next.js: 3ms, proxy.ts: 5ms, application-code: 71ms)
+2026-04-21 02:13:01:  GET /login? 200 in 47ms (next.js: 2ms, proxy.ts: 3ms, application-code: 42ms)
+2026-04-21 02:14:27:  GET /login? 200 in 77ms (next.js: 2ms, proxy.ts: 4ms, application-code: 71ms)
+2026-04-21 02:16:04:  GET /login? 200 in 49ms (next.js: 3ms, proxy.ts: 4ms, application-code: 42ms)
+2026-04-21 02:17:03:  GET /login? 200 in 43ms (next.js: 3ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 02:18:25:  GET /login? 200 in 52ms (next.js: 2ms, proxy.ts: 4ms, application-code: 45ms)
+2026-04-21 02:19:52:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 02:21:20:  GET /login? 200 in 43ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 02:22:42:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 34ms)
+2026-04-21 02:24:07:  GET /login? 200 in 203ms (next.js: 4ms, proxy.ts: 3ms, application-code: 196ms)
+2026-04-21 02:25:41:  GET /login? 200 in 66ms (next.js: 7ms, proxy.ts: 6ms, application-code: 53ms)
+2026-04-21 02:26:48:  GET /login 200 in 49ms (next.js: 2ms, proxy.ts: 3ms, application-code: 44ms)
+2026-04-21 02:26:49:  GET /login? 200 in 89ms (next.js: 5ms, proxy.ts: 5ms, application-code: 79ms)
+2026-04-21 02:27:51:  GET /login? 200 in 54ms (next.js: 3ms, proxy.ts: 3ms, application-code: 48ms)
+2026-04-21 02:29:02:  GET /login? 200 in 49ms (next.js: 3ms, proxy.ts: 3ms, application-code: 43ms)
+2026-04-21 02:30:09:  GET /login? 200 in 73ms (next.js: 10ms, proxy.ts: 6ms, application-code: 57ms)
+2026-04-21 02:31:34:  GET /login? 200 in 325ms (next.js: 28ms, proxy.ts: 21ms, application-code: 276ms)
+2026-04-21 02:32:45:  GET /login? 200 in 61ms (next.js: 3ms, proxy.ts: 6ms, application-code: 52ms)
+2026-04-21 02:33:43:  GET /login? 200 in 49ms (next.js: 3ms, proxy.ts: 3ms, application-code: 42ms)
+2026-04-21 02:35:04:  GET /login? 200 in 48ms (next.js: 3ms, proxy.ts: 3ms, application-code: 42ms)
+2026-04-21 02:36:22:  GET /login? 200 in 48ms (next.js: 4ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 02:37:14:  GET /login? 200 in 44ms (next.js: 4ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 02:38:31:  GET /login? 200 in 45ms (next.js: 4ms, proxy.ts: 3ms, application-code: 39ms)
+2026-04-21 02:39:23:  GET /login? 200 in 115ms (next.js: 4ms, proxy.ts: 3ms, application-code: 109ms)
+2026-04-21 02:40:40:  GET /login? 200 in 66ms (next.js: 6ms, proxy.ts: 5ms, application-code: 55ms)
+2026-04-21 02:41:35:  GET /login? 200 in 47ms (next.js: 3ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 02:43:02:  GET /login? 200 in 49ms (next.js: 3ms, proxy.ts: 3ms, application-code: 43ms)
+2026-04-21 02:44:32:  GET /login? 200 in 49ms (next.js: 3ms, proxy.ts: 5ms, application-code: 41ms)
+2026-04-21 02:45:24:  GET /login? 200 in 42ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 02:46:37:  GET /login? 200 in 44ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 02:47:30:  GET /login? 200 in 115ms (next.js: 5ms, proxy.ts: 4ms, application-code: 106ms)
+2026-04-21 02:48:47:  GET /login? 200 in 44ms (next.js: 4ms, proxy.ts: 4ms, application-code: 37ms)
+2026-04-21 02:49:41:  GET /login? 200 in 135ms (next.js: 14ms, proxy.ts: 10ms, application-code: 111ms)
+2026-04-21 02:50:57:  GET /login? 200 in 48ms (next.js: 3ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 02:51:52:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 02:53:21:  GET /login? 200 in 52ms (next.js: 5ms, proxy.ts: 3ms, application-code: 43ms)
+2026-04-21 02:54:52:  GET /login? 200 in 42ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 02:55:47:  GET /login? 200 in 115ms (next.js: 3ms, proxy.ts: 3ms, application-code: 109ms)
+2026-04-21 02:57:13:  GET /login? 200 in 73ms (next.js: 7ms, proxy.ts: 5ms, application-code: 61ms)
+2026-04-21 02:58:42:  GET /login? 200 in 46ms (next.js: 3ms, proxy.ts: 4ms, application-code: 39ms)
+2026-04-21 02:59:39:  GET /login? 200 in 74ms (next.js: 4ms, proxy.ts: 3ms, application-code: 67ms)
+2026-04-21 03:00:55:  GET /login? 200 in 89ms (next.js: 5ms, proxy.ts: 6ms, application-code: 77ms)
+2026-04-21 03:01:51:  GET /login? 200 in 48ms (next.js: 4ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 03:03:26:  GET /login? 200 in 43ms (next.js: 3ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 03:04:47:  GET /login? 200 in 65ms (next.js: 3ms, proxy.ts: 3ms, application-code: 59ms)
+2026-04-21 03:05:41:  GET /login? 200 in 46ms (next.js: 5ms, proxy.ts: 5ms, application-code: 36ms)
+2026-04-21 03:06:58:  GET /login? 200 in 40ms (next.js: 3ms, proxy.ts: 3ms, application-code: 34ms)
+2026-04-21 03:07:51:  GET /login? 200 in 51ms (next.js: 3ms, proxy.ts: 3ms, application-code: 45ms)
+2026-04-21 03:09:07:  GET /login? 200 in 83ms (next.js: 8ms, proxy.ts: 6ms, application-code: 69ms)
+2026-04-21 03:10:02:  GET /login? 200 in 77ms (next.js: 6ms, proxy.ts: 3ms, application-code: 68ms)
+2026-04-21 03:11:13:  GET /login? 200 in 67ms (next.js: 5ms, proxy.ts: 5ms, application-code: 58ms)
+2026-04-21 03:12:08:  GET /login? 200 in 137ms (next.js: 3ms, proxy.ts: 4ms, application-code: 129ms)
+2026-04-21 03:13:23:  GET /login? 200 in 77ms (next.js: 5ms, proxy.ts: 5ms, application-code: 67ms)
+2026-04-21 03:14:20:  GET /login? 200 in 55ms (next.js: 3ms, proxy.ts: 3ms, application-code: 49ms)
+2026-04-21 03:15:53:  GET /login? 200 in 62ms (next.js: 4ms, proxy.ts: 3ms, application-code: 55ms)
+2026-04-21 03:17:14:  GET /login? 200 in 48ms (next.js: 4ms, proxy.ts: 4ms, application-code: 40ms)
+2026-04-21 03:18:08:  GET /login? 200 in 56ms (next.js: 4ms, proxy.ts: 3ms, application-code: 49ms)
+2026-04-21 03:19:31:  GET /login? 200 in 47ms (next.js: 3ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 03:20:53:  GET /login? 200 in 63ms (next.js: 4ms, proxy.ts: 4ms, application-code: 55ms)
+2026-04-21 03:21:57:  GET /login? 200 in 52ms (next.js: 4ms, proxy.ts: 4ms, application-code: 45ms)
+2026-04-21 03:23:10:  GET /login? 200 in 55ms (next.js: 3ms, proxy.ts: 6ms, application-code: 45ms)
+2026-04-21 03:24:43:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 03:26:09:  GET /login? 200 in 44ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 03:27:38:  GET /login? 200 in 49ms (next.js: 5ms, proxy.ts: 4ms, application-code: 40ms)
+2026-04-21 03:28:39:  GET /login 200 in 45ms (next.js: 2ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 03:28:58:  GET /login? 200 in 72ms (next.js: 5ms, proxy.ts: 3ms, application-code: 64ms)
+2026-04-21 03:30:00:  GET /login? 200 in 63ms (next.js: 4ms, proxy.ts: 5ms, application-code: 54ms)
+2026-04-21 03:31:19:  GET /login? 200 in 78ms (next.js: 3ms, proxy.ts: 6ms, application-code: 69ms)
+2026-04-21 03:32:49:  GET /login? 200 in 46ms (next.js: 2ms, proxy.ts: 4ms, application-code: 39ms)
+2026-04-21 03:34:21:  GET /login? 200 in 59ms (next.js: 3ms, proxy.ts: 3ms, application-code: 52ms)
+2026-04-21 03:35:37:  GET /login? 200 in 57ms (next.js: 4ms, proxy.ts: 4ms, application-code: 48ms)
+2026-04-21 03:36:36:  GET /login? 200 in 49ms (next.js: 5ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 03:38:08:  GET /login? 200 in 55ms (next.js: 4ms, proxy.ts: 3ms, application-code: 48ms)
+2026-04-21 03:39:30:  GET /login? 200 in 86ms (next.js: 3ms, proxy.ts: 3ms, application-code: 81ms)
+2026-04-21 03:40:24:  GET /login? 200 in 46ms (next.js: 4ms, proxy.ts: 4ms, application-code: 39ms)
+2026-04-21 03:41:38:  GET /login? 200 in 48ms (next.js: 2ms, proxy.ts: 4ms, application-code: 42ms)
+2026-04-21 03:42:34:  GET /login? 200 in 46ms (next.js: 3ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 03:43:46:  GET /login? 200 in 45ms (next.js: 4ms, proxy.ts: 4ms, application-code: 37ms)
+2026-04-21 03:44:42:  GET /login? 200 in 40ms (next.js: 3ms, proxy.ts: 3ms, application-code: 34ms)
+2026-04-21 03:46:10:  GET /login? 200 in 62ms (next.js: 5ms, proxy.ts: 5ms, application-code: 51ms)
+2026-04-21 03:47:34:  GET /login? 200 in 44ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 03:48:29:  GET /login? 200 in 53ms (next.js: 4ms, proxy.ts: 3ms, application-code: 46ms)
+2026-04-21 03:49:43:  GET /login? 200 in 63ms (next.js: 4ms, proxy.ts: 6ms, application-code: 52ms)
+2026-04-21 03:50:44:  GET /login? 200 in 59ms (next.js: 5ms, proxy.ts: 3ms, application-code: 51ms)
+2026-04-21 03:58:48:  GET /login? 200 in 112ms (next.js: 57ms, proxy.ts: 4ms, application-code: 51ms)
+2026-04-21 03:59:40:  GET /login? 200 in 45ms (next.js: 3ms, proxy.ts: 3ms, application-code: 39ms)
+2026-04-21 04:00:33:  GET /login? 200 in 46ms (next.js: 3ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 04:02:06:  GET /login? 200 in 53ms (next.js: 5ms, proxy.ts: 3ms, application-code: 45ms)
+2026-04-21 04:03:29:  GET /login? 200 in 62ms (next.js: 4ms, proxy.ts: 5ms, application-code: 53ms)
+2026-04-21 04:04:56:  GET /login? 200 in 65ms (next.js: 3ms, proxy.ts: 6ms, application-code: 56ms)
+2026-04-21 04:06:06:  GET /login? 200 in 47ms (next.js: 4ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 04:07:11:  GET /login? 200 in 46ms (next.js: 2ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 04:08:43:  GET /login? 200 in 46ms (next.js: 3ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 04:09:52:  GET /login? 200 in 42ms (next.js: 2ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 04:10:51:  GET /login? 200 in 48ms (next.js: 3ms, proxy.ts: 3ms, application-code: 42ms)
+2026-04-21 04:12:08:  GET /login? 200 in 52ms (next.js: 3ms, proxy.ts: 3ms, application-code: 46ms)
+2026-04-21 04:13:11:  GET /login? 200 in 44ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 04:14:16:  GET /login? 200 in 66ms (next.js: 3ms, proxy.ts: 3ms, application-code: 60ms)
+2026-04-21 04:15:24:  GET /login? 200 in 53ms (next.js: 5ms, proxy.ts: 4ms, application-code: 44ms)
+2026-04-21 04:16:53:  GET /login? 200 in 48ms (next.js: 3ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 04:18:08:  GET /login? 200 in 42ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 04:19:42:  GET /login? 200 in 49ms (next.js: 4ms, proxy.ts: 4ms, application-code: 41ms)
+2026-04-21 04:21:06:  GET /login? 200 in 42ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 04:22:18:  GET /login? 200 in 55ms (next.js: 5ms, proxy.ts: 4ms, application-code: 47ms)
+2026-04-21 04:23:25:  GET /login? 200 in 180ms (next.js: 4ms, proxy.ts: 3ms, application-code: 173ms)
+2026-04-21 04:24:28:  GET /login? 200 in 48ms (next.js: 4ms, proxy.ts: 3ms, application-code: 42ms)
+2026-04-21 04:25:42:  GET /login? 200 in 61ms (next.js: 4ms, proxy.ts: 3ms, application-code: 54ms)
+2026-04-21 04:27:08:  GET /login? 200 in 46ms (next.js: 2ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 04:28:17:  GET /login? 200 in 44ms (next.js: 4ms, proxy.ts: 6ms, application-code: 34ms)
+2026-04-21 04:29:23:  GET /login? 200 in 42ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 04:30:42:  GET /login 200 in 47ms (next.js: 2ms, proxy.ts: 4ms, application-code: 41ms)
+2026-04-21 04:30:42:  GET /login 200 in 57ms (next.js: 3ms, proxy.ts: 4ms, application-code: 50ms)
+2026-04-21 04:30:45:  GET /login? 200 in 42ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 04:32:01:  GET /login? 200 in 49ms (next.js: 4ms, proxy.ts: 4ms, application-code: 41ms)
+2026-04-21 04:32:55:  GET /login? 200 in 38ms (next.js: 2ms, proxy.ts: 3ms, application-code: 33ms)
+2026-04-21 04:34:26:  GET /login? 200 in 45ms (next.js: 3ms, proxy.ts: 5ms, application-code: 37ms)
+2026-04-21 04:35:51:  GET /login? 200 in 102ms (next.js: 6ms, proxy.ts: 4ms, application-code: 92ms)
+2026-04-21 04:37:17:  GET /login? 200 in 54ms (next.js: 5ms, proxy.ts: 4ms, application-code: 45ms)
+2026-04-21 04:38:38:  GET /login? 200 in 42ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 04:39:57:  GET /login? 200 in 61ms (next.js: 4ms, proxy.ts: 3ms, application-code: 54ms)
+2026-04-21 04:40:49:  GET /login? 200 in 43ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 04:42:08:  GET /login? 200 in 49ms (next.js: 3ms, proxy.ts: 3ms, application-code: 43ms)
+2026-04-21 04:43:03:  GET /login? 200 in 54ms (next.js: 8ms, proxy.ts: 3ms, application-code: 43ms)
+2026-04-21 04:44:19:  GET /login? 200 in 48ms (next.js: 4ms, proxy.ts: 4ms, application-code: 40ms)
+2026-04-21 04:45:14:  GET /login? 200 in 45ms (next.js: 2ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 04:46:40:  GET /login? 200 in 41ms (next.js: 4ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 04:48:04:  GET /login? 200 in 103ms (next.js: 4ms, proxy.ts: 3ms, application-code: 95ms)
+2026-04-21 04:48:56:  GET /login? 200 in 44ms (next.js: 3ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 04:49:03:  GET /login 200 in 52ms (next.js: 3ms, proxy.ts: 3ms, application-code: 47ms)
+2026-04-21 04:49:19:  POST /login 404 in 672ms (next.js: 2ms, proxy.ts: 4ms, application-code: 665ms)
+2026-04-21 04:50:15:  GET /login? 200 in 69ms (next.js: 7ms, proxy.ts: 7ms, application-code: 55ms)
+2026-04-21 04:51:07:  GET /login? 200 in 81ms (next.js: 6ms, proxy.ts: 4ms, application-code: 70ms)
+2026-04-21 04:52:24:  GET /login? 200 in 60ms (next.js: 8ms, proxy.ts: 5ms, application-code: 48ms)
+2026-04-21 04:53:17:  GET /login? 200 in 46ms (next.js: 3ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 04:54:34:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 04:55:33:  GET /login? 200 in 56ms (next.js: 3ms, proxy.ts: 3ms, application-code: 50ms)
+2026-04-21 04:57:07:  GET /login? 200 in 63ms (next.js: 4ms, proxy.ts: 4ms, application-code: 55ms)
+2026-04-21 04:58:37:  GET /login? 200 in 45ms (next.js: 3ms, proxy.ts: 3ms, application-code: 39ms)
+2026-04-21 04:58:50:  GET /login 200 in 45ms (next.js: 2ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 05:00:05:  GET /login? 200 in 45ms (next.js: 4ms, proxy.ts: 3ms, application-code: 39ms)
+2026-04-21 05:01:39:  GET /login? 200 in 58ms (next.js: 6ms, proxy.ts: 3ms, application-code: 48ms)
+2026-04-21 05:03:02:  GET /login? 200 in 45ms (next.js: 4ms, proxy.ts: 4ms, application-code: 37ms)
+2026-04-21 05:03:23:  GET /login 200 in 45ms (next.js: 3ms, proxy.ts: 3ms, application-code: 39ms)
+2026-04-21 05:04:26:  GET /login? 200 in 48ms (next.js: 3ms, proxy.ts: 3ms, application-code: 42ms)
+2026-04-21 05:05:56:  GET /login? 200 in 41ms (next.js: 2ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 05:07:23:  GET /login? 200 in 45ms (next.js: 3ms, proxy.ts: 3ms, application-code: 39ms)
+2026-04-21 05:07:42:  GET /login 200 in 40ms (next.js: 3ms, proxy.ts: 2ms, application-code: 35ms)
+2026-04-21 05:08:47:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 05:10:21:  GET /login? 200 in 51ms (next.js: 3ms, proxy.ts: 4ms, application-code: 44ms)
+2026-04-21 05:11:48:  GET /login? 200 in 45ms (next.js: 4ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 05:12:55:  GET /login? 200 in 42ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 05:14:04:  GET /login? 200 in 44ms (next.js: 4ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 05:15:23:  GET /login? 200 in 63ms (next.js: 5ms, proxy.ts: 5ms, application-code: 53ms)
+2026-04-21 05:16:38:  GET /login? 200 in 56ms (next.js: 4ms, proxy.ts: 4ms, application-code: 48ms)
+2026-04-21 05:17:40:  GET /login? 200 in 46ms (next.js: 2ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 05:18:48:  GET /login? 200 in 49ms (next.js: 2ms, proxy.ts: 5ms, application-code: 41ms)
+2026-04-21 05:19:53:  GET /login? 200 in 46ms (next.js: 4ms, proxy.ts: 3ms, application-code: 39ms)
+2026-04-21 05:21:00:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 05:21:59:  GET /login 200 in 54ms (next.js: 2ms, proxy.ts: 4ms, application-code: 48ms)
+2026-04-21 05:22:07:  GET /login? 200 in 41ms (next.js: 4ms, proxy.ts: 3ms, application-code: 34ms)
+2026-04-21 05:23:37:  GET /login? 200 in 45ms (next.js: 3ms, proxy.ts: 4ms, application-code: 39ms)
+2026-04-21 05:25:02:  GET /login? 200 in 46ms (next.js: 4ms, proxy.ts: 4ms, application-code: 38ms)
+2026-04-21 05:26:37:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 05:28:08:  GET /login? 200 in 66ms (next.js: 3ms, proxy.ts: 3ms, application-code: 60ms)
+2026-04-21 05:29:32:  GET /login? 200 in 47ms (next.js: 2ms, proxy.ts: 5ms, application-code: 40ms)
+2026-04-21 05:30:47:  GET /login? 200 in 50ms (next.js: 3ms, proxy.ts: 3ms, application-code: 43ms)
+2026-04-21 05:31:45:  GET /login? 200 in 42ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 05:32:55:  GET /login? 200 in 45ms (next.js: 4ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 05:33:34:  HEAD /login 200 in 50ms (next.js: 3ms, proxy.ts: 5ms, application-code: 42ms)
+2026-04-21 05:33:36:  GET /login 200 in 59ms (next.js: 3ms, proxy.ts: 5ms, application-code: 51ms)
+2026-04-21 05:33:55:  GET /login? 200 in 50ms (next.js: 5ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 05:35:05:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 4ms, application-code: 34ms)
+2026-04-21 05:36:15:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 05:37:16:  GET /login? 200 in 43ms (next.js: 4ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 05:38:30:  GET /login? 200 in 53ms (next.js: 5ms, proxy.ts: 3ms, application-code: 46ms)
+2026-04-21 05:40:02:  GET /login? 200 in 71ms (next.js: 3ms, proxy.ts: 4ms, application-code: 64ms)
+2026-04-21 05:41:08:  GET /login? 200 in 68ms (next.js: 4ms, proxy.ts: 7ms, application-code: 57ms)
+2026-04-21 05:42:10:  GET /login? 200 in 45ms (next.js: 4ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 05:43:33:  GET /login? 200 in 50ms (next.js: 3ms, proxy.ts: 3ms, application-code: 44ms)
+2026-04-21 05:44:47:  GET /login? 200 in 48ms (next.js: 3ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 05:45:41:  GET /login? 200 in 44ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 05:47:04:  GET /login? 200 in 51ms (next.js: 3ms, proxy.ts: 3ms, application-code: 44ms)
+2026-04-21 05:48:29:  GET /login? 200 in 56ms (next.js: 4ms, proxy.ts: 3ms, application-code: 49ms)
+2026-04-21 05:49:24:  GET /login? 200 in 41ms (next.js: 2ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 05:50:37:  GET /login? 200 in 42ms (next.js: 4ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 05:51:29:  GET /login? 200 in 80ms (next.js: 9ms, proxy.ts: 8ms, application-code: 64ms)
+2026-04-21 05:52:46:  GET /login? 200 in 52ms (next.js: 10ms, proxy.ts: 4ms, application-code: 38ms)
+2026-04-21 05:53:39:  GET /login? 200 in 48ms (next.js: 4ms, proxy.ts: 3ms, application-code: 42ms)
+2026-04-21 05:55:01:  GET /login? 200 in 86ms (next.js: 4ms, proxy.ts: 3ms, application-code: 80ms)
+2026-04-21 05:55:58:  GET /login? 200 in 64ms (next.js: 6ms, proxy.ts: 4ms, application-code: 54ms)
+2026-04-21 05:57:12:  GET /login? 200 in 44ms (next.js: 4ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 05:58:13:  GET /login? 200 in 50ms (next.js: 4ms, proxy.ts: 3ms, application-code: 44ms)
+2026-04-21 05:59:25:  GET /login? 200 in 49ms (next.js: 4ms, proxy.ts: 3ms, application-code: 42ms)
+2026-04-21 06:00:27:  GET /login? 200 in 43ms (next.js: 3ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 06:01:51:  GET /login? 200 in 60ms (next.js: 4ms, proxy.ts: 4ms, application-code: 52ms)
+2026-04-21 06:03:19:  GET /login? 200 in 57ms (next.js: 4ms, proxy.ts: 3ms, application-code: 50ms)
+2026-04-21 06:04:51:  GET /login? 200 in 54ms (next.js: 4ms, proxy.ts: 4ms, application-code: 47ms)
+2026-04-21 06:05:43:  GET /login? 200 in 47ms (next.js: 4ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 06:07:00:  GET /login? 200 in 47ms (next.js: 3ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 06:07:52:  GET /login? 200 in 47ms (next.js: 3ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 06:09:07:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 34ms)
+2026-04-21 06:10:01:  GET /login? 200 in 85ms (next.js: 4ms, proxy.ts: 4ms, application-code: 78ms)
+2026-04-21 06:11:17:  GET /login? 200 in 57ms (next.js: 2ms, proxy.ts: 3ms, application-code: 51ms)
+2026-04-21 06:12:16:  GET /login? 200 in 44ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 06:13:29:  GET /login? 200 in 41ms (next.js: 4ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 06:14:32:  GET /login? 200 in 53ms (next.js: 4ms, proxy.ts: 3ms, application-code: 46ms)
+2026-04-21 06:16:03:  GET /login? 200 in 47ms (next.js: 4ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 06:17:28:  GET /login? 200 in 46ms (next.js: 3ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 06:18:58:  GET /login? 200 in 42ms (next.js: 4ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 06:20:23:  GET /login? 200 in 47ms (next.js: 3ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 06:21:48:  GET /login? 200 in 46ms (next.js: 2ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 06:22:20:  GET /login 200 in 44ms (next.js: 4ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 06:23:10:  GET /login? 200 in 41ms (next.js: 2ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 06:24:37:  GET /login? 200 in 40ms (next.js: 4ms, proxy.ts: 3ms, application-code: 33ms)
+2026-04-21 06:26:04:  GET /login? 200 in 71ms (next.js: 7ms, proxy.ts: 4ms, application-code: 60ms)
+2026-04-21 06:27:30:  GET /login? 200 in 55ms (next.js: 4ms, proxy.ts: 5ms, application-code: 46ms)
+2026-04-21 06:28:57:  GET /login? 200 in 50ms (next.js: 4ms, proxy.ts: 3ms, application-code: 44ms)
+2026-04-21 06:29:50:  GET /login? 200 in 49ms (next.js: 3ms, proxy.ts: 3ms, application-code: 43ms)
+2026-04-21 06:31:04:  GET /login? 200 in 59ms (next.js: 2ms, proxy.ts: 3ms, application-code: 53ms)
+2026-04-21 06:31:57:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 06:33:13:  GET /login? 200 in 49ms (next.js: 4ms, proxy.ts: 3ms, application-code: 43ms)
+2026-04-21 06:34:08:  GET /login? 200 in 47ms (next.js: 3ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 06:35:26:  GET /login? 200 in 48ms (next.js: 4ms, proxy.ts: 4ms, application-code: 40ms)
+2026-04-21 06:36:24:  GET /login? 200 in 52ms (next.js: 4ms, proxy.ts: 3ms, application-code: 45ms)
+2026-04-21 06:36:33:  POST /_next 404 in 935ms (next.js: 243ms, proxy.ts: 3ms, application-code: 689ms)
+2026-04-21 06:36:35:  POST /_next/server 404 in 343ms (next.js: 9ms, proxy.ts: 4ms, application-code: 330ms)
+2026-04-21 06:37:58:  GET /login? 200 in 75ms (next.js: 10ms, proxy.ts: 8ms, application-code: 56ms)
+2026-04-21 06:39:15:  GET /login? 200 in 55ms (next.js: 5ms, proxy.ts: 3ms, application-code: 48ms)
+2026-04-21 06:40:09:  GET /login? 200 in 55ms (next.js: 4ms, proxy.ts: 3ms, application-code: 49ms)
+2026-04-21 06:41:22:  GET /login? 200 in 49ms (next.js: 4ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 06:42:20:  GET /login? 200 in 46ms (next.js: 4ms, proxy.ts: 4ms, application-code: 38ms)
+2026-04-21 06:43:30:  GET /login? 200 in 51ms (next.js: 4ms, proxy.ts: 3ms, application-code: 44ms)
+2026-04-21 06:44:30:  GET /login? 200 in 54ms (next.js: 4ms, proxy.ts: 4ms, application-code: 46ms)
+2026-04-21 06:45:03:  HEAD /login 200 in 38ms (next.js: 3ms, proxy.ts: 4ms, application-code: 32ms)
+2026-04-21 06:45:07:  GET /login 200 in 62ms (next.js: 4ms, proxy.ts: 7ms, application-code: 51ms)
+2026-04-21 06:46:05:  GET /login? 200 in 47ms (next.js: 2ms, proxy.ts: 4ms, application-code: 40ms)
+2026-04-21 06:47:29:  GET /login? 200 in 47ms (next.js: 4ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 06:48:55:  GET /login? 200 in 44ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 06:49:55:  GET /login? 200 in 60ms (next.js: 4ms, proxy.ts: 3ms, application-code: 54ms)
+2026-04-21 06:51:09:  GET /login? 200 in 62ms (next.js: 4ms, proxy.ts: 3ms, application-code: 54ms)
+2026-04-21 06:52:01:  GET /login? 200 in 51ms (next.js: 4ms, proxy.ts: 4ms, application-code: 43ms)
+2026-04-21 06:53:20:  GET /login? 200 in 43ms (next.js: 4ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 06:54:13:  GET /login? 200 in 42ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 06:55:35:  GET /login? 200 in 44ms (next.js: 2ms, proxy.ts: 3ms, application-code: 39ms)
+2026-04-21 06:57:00:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 06:58:24:  GET /login? 200 in 41ms (next.js: 3ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 06:59:34:  GET /login? 200 in 42ms (next.js: 4ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 07:00:33:  GET /login? 200 in 43ms (next.js: 3ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 07:01:45:  GET /login? 200 in 46ms (next.js: 4ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 07:02:46:  GET /login? 200 in 50ms (next.js: 11ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 07:03:56:  GET /login? 200 in 41ms (next.js: 4ms, proxy.ts: 3ms, application-code: 34ms)
+2026-04-21 07:05:04:  GET /login? 200 in 73ms (next.js: 2ms, proxy.ts: 5ms, application-code: 65ms)
+2026-04-21 07:06:30:  GET /login? 200 in 59ms (next.js: 3ms, proxy.ts: 6ms, application-code: 49ms)
+2026-04-21 07:07:46:  GET /login? 200 in 45ms (next.js: 3ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 07:08:44:  GET /login? 200 in 54ms (next.js: 4ms, proxy.ts: 3ms, application-code: 47ms)
+2026-04-21 07:09:57:  GET /login? 200 in 48ms (next.js: 3ms, proxy.ts: 4ms, application-code: 41ms)
+2026-04-21 07:10:59:  GET /login? 200 in 51ms (next.js: 5ms, proxy.ts: 3ms, application-code: 43ms)
+2026-04-21 07:12:29:  GET /login? 200 in 44ms (next.js: 2ms, proxy.ts: 3ms, application-code: 39ms)
+2026-04-21 07:13:47:  GET /login? 200 in 50ms (next.js: 4ms, proxy.ts: 3ms, application-code: 44ms)
+2026-04-21 07:14:41:  GET /login? 200 in 49ms (next.js: 4ms, proxy.ts: 4ms, application-code: 41ms)
+2026-04-21 07:16:03:  GET /login? 200 in 42ms (next.js: 4ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 07:17:41:  GET /login? 200 in 61ms (next.js: 4ms, proxy.ts: 3ms, application-code: 53ms)
+2026-04-21 07:19:08:  GET /login? 200 in 45ms (next.js: 4ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 07:20:38:  GET /login? 200 in 42ms (next.js: 5ms, proxy.ts: 3ms, application-code: 35ms)
+2026-04-21 07:21:50:  GET /login? 200 in 58ms (next.js: 4ms, proxy.ts: 3ms, application-code: 51ms)
+2026-04-21 07:22:46:  GET /login? 200 in 62ms (next.js: 2ms, proxy.ts: 3ms, application-code: 57ms)
+2026-04-21 07:24:01:  GET /login? 200 in 49ms (next.js: 3ms, proxy.ts: 6ms, application-code: 41ms)
+2026-04-21 07:24:08:  GET /login? 200 in 45ms (next.js: 2ms, proxy.ts: 4ms, application-code: 39ms)
+2026-04-21 07:24:08:  GET /login 200 in 42ms (next.js: 3ms, proxy.ts: 3ms, application-code: 36ms)
+2026-04-21 07:24:09:  GET /login? 200 in 39ms (next.js: 2ms, proxy.ts: 3ms, application-code: 34ms)
+2026-04-21 07:24:27:  GET /login 200 in 50ms (next.js: 3ms, proxy.ts: 3ms, application-code: 44ms)
+2026-04-21 07:24:28:  GET /login? 200 in 41ms (next.js: 2ms, proxy.ts: 4ms, application-code: 34ms)
+2026-04-21 07:24:54:  GET /login? 200 in 52ms (next.js: 3ms, proxy.ts: 4ms, application-code: 45ms)
+2026-04-21 07:25:01:  GET /login 200 in 55ms (next.js: 3ms, proxy.ts: 6ms, application-code: 46ms)
+2026-04-21 07:25:17:  GET /login? 200 in 43ms (next.js: 2ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 07:53:58:  HEAD /login 200 in 40ms (next.js: 3ms, proxy.ts: 5ms, application-code: 32ms)
+2026-04-21 07:54:03:  GET /login 200 in 48ms (next.js: 2ms, proxy.ts: 4ms, application-code: 42ms)
+2026-04-21 07:58:56:  GET /login 200 in 50ms (next.js: 4ms, proxy.ts: 4ms, application-code: 42ms)
+2026-04-21 07:59:11:  GET /login? 200 in 43ms (next.js: 2ms, proxy.ts: 4ms, application-code: 37ms)
+2026-04-21 07:59:55:  GET /login? 200 in 46ms (next.js: 5ms, proxy.ts: 4ms, application-code: 38ms)
+2026-04-21 08:00:50:  GET /login? 200 in 56ms (next.js: 4ms, proxy.ts: 3ms, application-code: 49ms)
+2026-04-21 08:01:59:  GET /login? 200 in 59ms (next.js: 4ms, proxy.ts: 6ms, application-code: 50ms)
+2026-04-21 08:02:55:  GET /login? 200 in 53ms (next.js: 5ms, proxy.ts: 3ms, application-code: 46ms)
+2026-04-21 08:04:09:  GET /login? 200 in 71ms (next.js: 5ms, proxy.ts: 4ms, application-code: 62ms)
+2026-04-21 08:05:15:  GET /login? 200 in 52ms (next.js: 4ms, proxy.ts: 3ms, application-code: 46ms)
+2026-04-21 08:06:21:  GET /login? 200 in 43ms (next.js: 2ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 08:07:30:  GET /login? 200 in 55ms (next.js: 4ms, proxy.ts: 3ms, application-code: 48ms)
+2026-04-21 08:08:51:  GET /login? 200 in 46ms (next.js: 4ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 08:10:04:  GET /login? 200 in 43ms (next.js: 2ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 08:11:05:  GET /login? 200 in 56ms (next.js: 4ms, proxy.ts: 6ms, application-code: 46ms)
+2026-04-21 08:12:14: ○ Compiling /api/auth/login ...
+2026-04-21 08:12:14:  GET /login? 200 in 163ms (next.js: 112ms, proxy.ts: 3ms, application-code: 48ms)
+2026-04-21 08:12:15: prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role" FROM "public"."User" WHERE ("public"."User"."email" = $1 AND 1=1) LIMIT $2 OFFSET $3
+2026-04-21 08:12:15:  POST /api/auth/login 200 in 4.4s (next.js: 3.9s, proxy.ts: 5ms, application-code: 448ms)
+2026-04-21 08:13:16:  GET /login? 200 in 60ms (next.js: 3ms, proxy.ts: 6ms, application-code: 51ms)
+2026-04-21 08:14:23:  GET /login? 200 in 45ms (next.js: 5ms, proxy.ts: 3ms, application-code: 38ms)
+2026-04-21 08:15:12:  GET /login? 200 in 48ms (next.js: 4ms, proxy.ts: 3ms, application-code: 42ms)
+2026-04-21 08:15:24:  GET /login 200 in 47ms (next.js: 4ms, proxy.ts: 3ms, application-code: 40ms)
+2026-04-21 08:15:45:  GET /login? 200 in 43ms (next.js: 3ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 08:17:10:  GET /login? 200 in 47ms (next.js: 2ms, proxy.ts: 3ms, application-code: 41ms)
+2026-04-21 08:17:14: prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role" FROM "public"."User" WHERE ("public"."User"."email" = $1 AND 1=1) LIMIT $2 OFFSET $3
+2026-04-21 08:17:14:  POST /api/auth/login 200 in 92ms (next.js: 4ms, proxy.ts: 4ms, application-code: 84ms)
+2026-04-21 08:18:41:  GET /login? 200 in 71ms (next.js: 6ms, proxy.ts: 4ms, application-code: 61ms)
+2026-04-21 08:18:52:  GET /login? 200 in 57ms (next.js: 6ms, proxy.ts: 3ms, application-code: 49ms)
+2026-04-21 08:19:04:  GET /login? 200 in 52ms (next.js: 8ms, proxy.ts: 4ms, application-code: 41ms)
+2026-04-21 08:19:30:  GET /login? 200 in 57ms (next.js: 4ms, proxy.ts: 3ms, application-code: 50ms)
+2026-04-21 08:20:32:  GET /login? 200 in 44ms (next.js: 4ms, proxy.ts: 3ms, application-code: 37ms)
+2026-04-21 08:21:44:  GET /login? 200 in 60ms (next.js: 3ms, proxy.ts: 3ms, application-code: 54ms)
+2026-04-21 08:23:12:  GET /login? 200 in 45ms (next.js: 2ms, proxy.ts: 4ms, application-code: 38ms)
+2026-04-21 08:23:27: [?25h
+2026-04-21 08:23:29: ▲ Next.js 16.2.4 (Turbopack)
+2026-04-21 08:23:29: - Local:         http://localhost:3000
+2026-04-21 08:23:29: - Network:       http://10.11.9.228:3000
+2026-04-21 08:23:29: - Environments: .env
+2026-04-21 08:23:29: ✓ Ready in 682ms
+2026-04-21 08:23:30: 
+2026-04-21 08:24:23:  GET /login? 200 in 564ms (next.js: 259ms, proxy.ts: 98ms, application-code: 206ms)
+2026-04-21 08:24:32: prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role" FROM "public"."User" WHERE ("public"."User"."email" = $1 AND 1=1) LIMIT $2 OFFSET $3
+2026-04-21 08:24:32:  POST /api/auth/login 200 in 432ms (next.js: 159ms, proxy.ts: 12ms, application-code: 261ms)
+2026-04-21 08:24:53: ✓ Compiled in 87ms
+2026-04-21 08:25:23: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:25:23:  GET /login? 200 in 224ms (next.js: 89ms, proxy.ts: 29ms, application-code: 106ms)
+2026-04-21 08:26:30: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:26:30:  GET /login? 200 in 200ms (next.js: 60ms, proxy.ts: 19ms, application-code: 122ms)
+2026-04-21 08:26:57: [Middleware] Path: /api/formaction, Token found: false, Cookies: []
+2026-04-21 08:27:35: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:27:35:  GET /login? 200 in 193ms (next.js: 70ms, proxy.ts: 10ms, application-code: 113ms)
+2026-04-21 08:27:52: [Middleware] Path: /api/rsc, Token found: false, Cookies: []
+2026-04-21 08:29:05: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:29:05:  GET /login? 200 in 60ms (next.js: 4ms, proxy.ts: 9ms, application-code: 47ms)
+2026-04-21 08:29:09: [Middleware] Path: /server-actions, Token found: false, Cookies: []
+2026-04-21 08:29:10: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:29:10:  POST /login 404 in 609ms (next.js: 4ms, proxy.ts: 5ms, application-code: 600ms)
+2026-04-21 08:29:31: [Middleware] Path: /submit, Token found: false, Cookies: []
+2026-04-21 08:29:32: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:29:32:  POST /login 404 in 418ms (next.js: 4ms, proxy.ts: 5ms, application-code: 409ms)
+2026-04-21 08:30:18: [Middleware] Path: /action, Token found: false, Cookies: []
+2026-04-21 08:30:18: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:30:19:  POST /login 404 in 587ms (next.js: 5ms, proxy.ts: 7ms, application-code: 575ms)
+2026-04-21 08:30:20: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:30:20:  GET /login? 200 in 65ms (next.js: 4ms, proxy.ts: 5ms, application-code: 56ms)
+2026-04-21 08:31:21: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:31:21:  GET /login? 200 in 82ms (next.js: 6ms, proxy.ts: 12ms, application-code: 64ms)
+2026-04-21 08:31:30: [Middleware] Path: /submit, Token found: false, Cookies: []
+2026-04-21 08:31:30: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:31:31:  POST /login 404 in 517ms (next.js: 6ms, proxy.ts: 8ms, application-code: 503ms)
+2026-04-21 08:32:35: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:32:35:  GET /login? 200 in 70ms (next.js: 5ms, proxy.ts: 10ms, application-code: 55ms)
+2026-04-21 08:33:59: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:33:59:  GET /login? 200 in 59ms (next.js: 3ms, proxy.ts: 5ms, application-code: 51ms)
+2026-04-21 08:35:28: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:35:28:  GET /login? 200 in 53ms (next.js: 4ms, proxy.ts: 4ms, application-code: 46ms)
+2026-04-21 08:36:40: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:36:40:  GET /login? 200 in 105ms (next.js: 3ms, proxy.ts: 4ms, application-code: 98ms)
+2026-04-21 08:36:51: [Middleware] Path: /xmlrpc.php, Token found: false, Cookies: []
+2026-04-21 08:36:52: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:36:52:  POST /login 200 in 64ms (next.js: 5ms, proxy.ts: 6ms, application-code: 52ms)
+2026-04-21 08:37:45: [Middleware] Path: /login, Token found: false, Cookies: []
+2026-04-21 08:37:45:  GET /login? 200 in 53ms (next.js: 4ms, proxy.ts: 5ms, application-code: 44ms)
+2026-04-21 08:38:51: ✓ Compiled in 465ms
+2026-04-21 08:39:13:  GET /login? 200 in 381ms (next.js: 179ms, proxy.ts: 62ms, application-code: 140ms)
+2026-04-21 08:39:48: prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role" FROM "public"."User" WHERE ("public"."User"."email" = $1 AND 1=1) LIMIT $2 OFFSET $3
+2026-04-21 08:39:48:  POST /api/auth/login 200 in 195ms (next.js: 68ms, proxy.ts: 7ms, application-code: 119ms)
+2026-04-21 08:40:28:  GET /login? 200 in 67ms (next.js: 6ms, proxy.ts: 9ms, application-code: 52ms)
+2026-04-21 08:41:27:  GET /login? 200 in 117ms (next.js: 3ms, proxy.ts: 4ms, application-code: 110ms)
+2026-04-21 08:42:57:  GET /login? 200 in 59ms (next.js: 3ms, proxy.ts: 4ms, application-code: 52ms)
+2026-04-21 08:44:22:  GET /login? 200 in 54ms (next.js: 4ms, proxy.ts: 3ms, application-code: 46ms)
+2026-04-21 08:44:38: ▲ Next.js 16.2.4 (Turbopack)
+2026-04-21 08:44:38: - Local:         http://localhost:3000
+2026-04-21 08:44:38: - Network:       http://10.11.9.228:3000
+2026-04-21 08:44:38: - Environments: .env
+2026-04-21 08:44:38: ✓ Ready in 494ms
+2026-04-21 08:44:40: 
+2026-04-21 08:45:53:  GET /login? 200 in 559ms (next.js: 257ms, proxy.ts: 106ms, application-code: 196ms)
+2026-04-21 08:46:28: [?25h
+2026-04-21 08:46:29: ▲ Next.js 16.2.4 (Turbopack)
+2026-04-21 08:46:29: - Local:         http://localhost:3000
+2026-04-21 08:46:29: - Network:       http://10.11.9.228:3000
+2026-04-21 08:46:29: - Environments: .env
+2026-04-21 08:46:29: ✓ Ready in 514ms
+2026-04-21 08:46:30: 
+2026-04-21 08:49:09: [?25h
+2026-04-21 08:49:10: ▲ Next.js 16.2.4 (Turbopack)
+2026-04-21 08:49:10: - Local:         http://localhost:3000
+2026-04-21 08:49:10: - Network:       http://10.11.9.228:3000
+2026-04-21 08:49:10: - Environments: .env
+2026-04-21 08:49:10: ✓ Ready in 697ms
+2026-04-21 08:49:12: 
+2026-04-21 08:49:45: ✓ Compiled in 31ms
+2026-04-21 08:50:03: [?25h
+2026-04-21 08:50:03: 
+2026-04-21 08:50:04: ▲ Next.js 16.2.4 (Turbopack)
+2026-04-21 08:50:04: - Local:         http://localhost:3000
+2026-04-21 08:50:04: - Network:       http://10.11.9.228:3000
+2026-04-21 08:50:04: - Environments: .env
+2026-04-21 08:50:04: ✓ Ready in 536ms
+2026-04-21 08:50:05: 
+2026-04-21 08:54:47: prisma:query SELECT "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."password", "public"."User"."role" FROM "public"."User" WHERE ("public"."User"."email" = $1 AND 1=1) LIMIT $2 OFFSET $3
+2026-04-21 08:54:47:  POST /api/auth/login 200 in 727ms (next.js: 192ms, proxy.ts: 210ms, application-code: 325ms)
+2026-04-21 08:55:15:  GET / 200 in 422ms (next.js: 181ms, proxy.ts: 11ms, application-code: 230ms)
+2026-04-21 09:04:28:  HEAD /login 200 in 99ms (next.js: 31ms, proxy.ts: 6ms, application-code: 63ms)
+2026-04-21 09:04:36:  GET /login 200 in 52ms (next.js: 3ms, proxy.ts: 5ms, application-code: 44ms)
+2026-04-21 09:06:00:  GET /login 200 in 101ms (next.js: 3ms, proxy.ts: 4ms, application-code: 93ms)
+2026-04-21 09:06:14:  GET /login? 200 in 53ms (next.js: 3ms, proxy.ts: 6ms, application-code: 44ms)
+2026-04-21 09:07:10:  GET /login? 200 in 52ms (next.js: 2ms, proxy.ts: 5ms, application-code: 45ms)
+2026-04-21 09:07:42:  GET /login 200 in 64ms (next.js: 3ms, proxy.ts: 6ms, application-code: 54ms)
+2026-04-21 09:08:20:  GET /login? 200 in 61ms (next.js: 4ms, proxy.ts: 6ms, application-code: 51ms)
+2026-04-21 09:09:16:  GET /login? 200 in 80ms (next.js: 3ms, proxy.ts: 5ms, application-code: 72ms)
+2026-04-21 09:10:26:  GET /login? 200 in 54ms (next.js: 3ms, proxy.ts: 5ms, application-code: 46ms)
+2026-04-21 09:10:36: ✓ Compiled in 79ms
+2026-04-21 09:11:00: [?25h
+2026-04-21 09:11:02: ▲ Next.js 16.2.4 (Turbopack)
+2026-04-21 09:11:02: - Local:         http://localhost:3000
+2026-04-21 09:11:02: - Network:       http://10.11.9.228:3000
+2026-04-21 09:11:02: - Environments: .env
+2026-04-21 09:11:02: ✓ Ready in 863ms
+2026-04-21 09:11:04: 
+2026-04-21 09:11:27: [Proxy] Path: /login
+2026-04-21 09:11:27: [Proxy] Token exists: false
+2026-04-21 09:11:27:  GET /login? 200 in 693ms (next.js: 184ms, proxy.ts: 246ms, application-code: 263ms)
+2026-04-21 09:12:36: [Proxy] Path: /login
+2026-04-21 09:12:36: [Proxy] Token exists: false
+2026-04-21 09:12:36:  GET /login? 200 in 80ms (next.js: 5ms, proxy.ts: 8ms, application-code: 67ms)
+2026-04-21 09:13:36: [Proxy] Path: /login
+2026-04-21 09:13:36: [Proxy] Token exists: false
+2026-04-21 09:13:36:  GET /login? 200 in 54ms (next.js: 4ms, proxy.ts: 8ms, application-code: 42ms)
+2026-04-21 09:14:46: [Proxy] Path: /login
+2026-04-21 09:14:46: [Proxy] Token exists: false
+2026-04-21 09:14:46:  GET /login? 200 in 64ms (next.js: 5ms, proxy.ts: 8ms, application-code: 52ms)
+2026-04-21 09:15:34: ▲ Next.js 16.2.4 (Turbopack)
+2026-04-21 09:15:34: - Local:         http://localhost:3000
+2026-04-21 09:15:34: - Network:       http://10.11.9.228:3000
+2026-04-21 09:15:34: - Environments: .env
+2026-04-21 09:15:34: ✓ Ready in 449ms
+2026-04-21 09:15:35: 
+2026-04-21 09:18:21: [Proxy] Path: /login
+2026-04-21 09:18:21: [Proxy] Token exists: false
+2026-04-21 09:18:21:  GET /login? 200 in 547ms (next.js: 121ms, proxy.ts: 209ms, application-code: 218ms)
+2026-04-21 09:22:33: [Proxy] Path: /api/auth/login%e6%97%8b
+2026-04-21 09:22:33: [Proxy] Token exists: false
+2026-04-21 09:22:33: [Proxy] Redirecting to /login from /api/auth/login%e6%97%8b
+2026-04-21 09:22:47: [Proxy] Path: /api/auth/login
+2026-04-21 09:22:47: [Proxy] Token exists: false
+2026-04-21 09:22:48:  POST /api/auth/login 500 in 754ms (next.js: 199ms, proxy.ts: 7ms, application-code: 547ms)
+2026-04-21 09:25:00: [Proxy] Path: /
+2026-04-21 09:25:00: [Proxy] Token exists: false
+2026-04-21 09:25:00: [Proxy] Redirecting to /login from /
+2026-04-21 09:25:36: [Proxy] Path: /
+2026-04-21 09:25:36: [Proxy] Token exists: false
+2026-04-21 09:25:36: [Proxy] Redirecting to /login from /
+2026-04-21 09:25:37: [Proxy] Path: /login
+2026-04-21 09:25:37: [Proxy] Token exists: false
+2026-04-21 09:25:37:  GET /login 200 in 96ms (next.js: 5ms, proxy.ts: 12ms, application-code: 79ms)
+2026-04-21 09:28:49: [?25h

@@ -1,42 +1,43 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   
+  console.log(`[Proxy] Path: ${path}`);
+
   const isPublicPath = path === '/login' || path === '/api/auth/login' || path === '/api/auth/setup';
 
-  // Exclude static files and Next.js internal paths from middleware runs entirely but just in case
+  // Exclude static files and Next.js internal paths
   if (path.startsWith('/_next') || path.startsWith('/static')) {
     return NextResponse.next();
   }
 
   const token = request.cookies.get('auth_token')?.value || '';
+  console.log(`[Proxy] Token exists: ${!!token}`);
 
   // Redirect to login if not authenticated and not on a public path
   if (!isPublicPath && !token) {
+    console.log(`[Proxy] Redirecting to /login from ${path}`);
     if (path.startsWith('/api')) {
       return NextResponse.json({ message: 'Unauthorized', status: 401 }, { status: 401 });
     }
-    return NextResponse.redirect(new URL('/login', request.nextUrl));
+    return NextResponse.redirect(new URL('/login', request.url));
   }
 
   // Redirect to dashboard if authenticated and trying to access login
-  if (isPublicPath && token && path === '/login') {
-    return NextResponse.redirect(new URL('/', request.nextUrl));
+  if (isPublicPath && token && (path === '/login' || path === '/api/auth/login')) {
+    console.log(`[Proxy] Authenticated user at login path, redirecting to /`);
+    return NextResponse.redirect(new URL('/', request.url));
   }
 
   return NextResponse.next();
 }
 
+export default proxy;
+
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
     '/((?!_next/static|_next/image|favicon.ico).*)',
   ],
 };

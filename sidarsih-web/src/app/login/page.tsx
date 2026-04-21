@@ -27,7 +27,7 @@ export default function LoginPage() {
         throw new Error(data.message || "Gagal login");
       }
 
-      router.push("/");
+      window.location.href = "/";
     } catch (err: any) {
       setError(err.message);
     } finally {

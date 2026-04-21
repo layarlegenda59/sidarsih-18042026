@@ -202,3 +202,155 @@
 2026-04-20 23:44:46: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
 2026-04-20 23:44:46: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
 2026-04-20 23:44:46:     at ignore-listed frames
+2026-04-21 00:44:38: ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 01:15:49: ⚠ Blocked cross-origin request to Next.js dev resource /_next/webpack-hmr from "sidarsih.site".
+2026-04-21 01:15:49: Cross-origin access to Next.js dev resources is blocked by default for safety.
+2026-04-21 01:15:49: 
+2026-04-21 01:15:49: To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+2026-04-21 01:15:49: 
+2026-04-21 01:15:49: // next.config.js
+2026-04-21 01:15:49: module.exports = {
+2026-04-21 01:15:49:   allowedDevOrigins: ['sidarsih.site'],
+2026-04-21 01:15:49: }
+2026-04-21 01:15:49: 
+2026-04-21 01:15:49: Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+2026-04-21 04:49:19: Error: Failed to find Server Action "e9aa96616c559fef66b281aeb55016bcc7c72b05". This request might be from an older or newer deployment.
+2026-04-21 04:49:19: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-21 04:49:19:     at ignore-listed frames
+2026-04-21 05:49:56: Error: aborted
+2026-04-21 05:49:56:     at ignore-listed frames {
+2026-04-21 05:49:56:   code: 'ECONNRESET'
+2026-04-21 05:49:56: }
+2026-04-21 05:49:56: ⨯ uncaughtException: Error: aborted
+2026-04-21 05:49:56:     at ignore-listed frames {
+2026-04-21 05:49:56:   code: 'ECONNRESET'
+2026-04-21 05:49:56: }
+2026-04-21 05:49:56: ⨯ uncaughtException:  Error: aborted
+2026-04-21 05:49:56:     at ignore-listed frames {
+2026-04-21 05:49:56:   code: 'ECONNRESET'
+2026-04-21 05:49:56: }
+2026-04-21 06:36:33: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-21 06:36:33: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-21 06:36:33:     at ignore-listed frames
+2026-04-21 06:36:35: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-21 06:36:35: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-21 06:36:35:     at ignore-listed frames
+2026-04-21 08:23:30: ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 08:23:32: ⚠ Blocked cross-origin request to Next.js dev resource /_next/webpack-hmr from "sidarsih.site".
+2026-04-21 08:23:32: Cross-origin access to Next.js dev resources is blocked by default for safety.
+2026-04-21 08:23:32: 
+2026-04-21 08:23:32: To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+2026-04-21 08:23:32: 
+2026-04-21 08:23:32: // next.config.js
+2026-04-21 08:23:32: module.exports = {
+2026-04-21 08:23:32:   allowedDevOrigins: ['sidarsih.site'],
+2026-04-21 08:23:32: }
+2026-04-21 08:23:32: 
+2026-04-21 08:23:32: Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+2026-04-21 08:29:10: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-21 08:29:10: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-21 08:29:10:     at ignore-listed frames
+2026-04-21 08:29:32: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-21 08:29:32: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-21 08:29:32:     at ignore-listed frames
+2026-04-21 08:30:19: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-21 08:30:19: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-21 08:30:19:     at ignore-listed frames
+2026-04-21 08:31:31: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+2026-04-21 08:31:31: Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+2026-04-21 08:31:31:     at ignore-listed frames
+2026-04-21 08:44:37: ⚠ Found a change in next.config.ts. Restarting the server to apply the changes...
+2026-04-21 08:44:39: ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 08:44:42: ⚠ Blocked cross-origin request to Next.js dev resource /_next/webpack-hmr from "sidarsih.site".
+2026-04-21 08:44:42: Cross-origin access to Next.js dev resources is blocked by default for safety.
+2026-04-21 08:44:42: 
+2026-04-21 08:44:42: To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+2026-04-21 08:44:42: 
+2026-04-21 08:44:42: // next.config.js
+2026-04-21 08:44:42: module.exports = {
+2026-04-21 08:44:42:   allowedDevOrigins: ['sidarsih.site'],
+2026-04-21 08:44:42: }
+2026-04-21 08:44:42: 
+2026-04-21 08:44:42: Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+2026-04-21 08:46:29: ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 08:48:43: Error: Both middleware file "./src/middleware.ts" and proxy file "./src/proxy.ts" are detected. Please use "./src/proxy.ts" only. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 08:48:43:     at ignore-listed frames
+2026-04-21 08:48:43: ⨯ unhandledRejection: Error: Both middleware file "./src/middleware.ts" and proxy file "./src/proxy.ts" are detected. Please use "./src/proxy.ts" only. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 08:48:43:     at ignore-listed frames
+2026-04-21 08:48:43: ⨯ unhandledRejection:  Error: Both middleware file "./src/middleware.ts" and proxy file "./src/proxy.ts" are detected. Please use "./src/proxy.ts" only. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 08:48:43:     at ignore-listed frames
+2026-04-21 08:48:55: Error: Both middleware file "./src/middleware.ts" and proxy file "./src/proxy.ts" are detected. Please use "./src/proxy.ts" only. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 08:48:55:     at ignore-listed frames
+2026-04-21 08:48:55: ⨯ unhandledRejection: Error: Both middleware file "./src/middleware.ts" and proxy file "./src/proxy.ts" are detected. Please use "./src/proxy.ts" only. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 08:48:55:     at ignore-listed frames
+2026-04-21 08:48:55: ⨯ unhandledRejection:  Error: Both middleware file "./src/middleware.ts" and proxy file "./src/proxy.ts" are detected. Please use "./src/proxy.ts" only. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 08:48:55:     at ignore-listed frames
+2026-04-21 08:49:09: ⨯ The file "./src/proxy.ts" must export a function, either as a default export or as a named "proxy" export.
+2026-04-21 08:49:09: This function is what Next.js runs for every request handled by this proxy (previously called middleware).
+2026-04-21 08:49:09: 
+2026-04-21 08:49:09: Why this happens:
+2026-04-21 08:49:09: - You are migrating from `middleware` to `proxy`, but haven't updated the exported function.
+2026-04-21 08:49:09: - The file exists but doesn't export a function.
+2026-04-21 08:49:09: - The export is not a function (e.g., an object or constant).
+2026-04-21 08:49:09: - There's a syntax error preventing the export from being recognized.
+2026-04-21 08:49:09: 
+2026-04-21 08:49:09: To fix it:
+2026-04-21 08:49:09: - Ensure this file has either a default or "proxy" function export.
+2026-04-21 08:49:09: 
+2026-04-21 08:49:09: Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 08:49:12: ⨯ The file "./src/proxy.ts" must export a function, either as a default export or as a named "proxy" export.
+2026-04-21 08:49:12: This function is what Next.js runs for every request handled by this proxy (previously called middleware).
+2026-04-21 08:49:12: 
+2026-04-21 08:49:12: Why this happens:
+2026-04-21 08:49:12: - You are migrating from `middleware` to `proxy`, but haven't updated the exported function.
+2026-04-21 08:49:12: - The file exists but doesn't export a function.
+2026-04-21 08:49:12: - The export is not a function (e.g., an object or constant).
+2026-04-21 08:49:12: - There's a syntax error preventing the export from being recognized.
+2026-04-21 08:49:12: 
+2026-04-21 08:49:12: To fix it:
+2026-04-21 08:49:12: - Ensure this file has either a default or "proxy" function export.
+2026-04-21 08:49:12: 
+2026-04-21 08:49:12: Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-04-21 09:06:02: ⚠ Blocked cross-origin request to Next.js dev resource /_next/webpack-hmr from "sidarsih.site".
+2026-04-21 09:06:02: Cross-origin access to Next.js dev resources is blocked by default for safety.
+2026-04-21 09:06:02: 
+2026-04-21 09:06:02: To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+2026-04-21 09:06:02: 
+2026-04-21 09:06:02: // next.config.js
+2026-04-21 09:06:02: module.exports = {
+2026-04-21 09:06:02:   allowedDevOrigins: ['sidarsih.site'],
+2026-04-21 09:06:02: }
+2026-04-21 09:06:02: 
+2026-04-21 09:06:02: Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+2026-04-21 09:11:08: ⚠ Blocked cross-origin request to Next.js dev resource /_next/webpack-hmr from "sidarsih.site".
+2026-04-21 09:11:08: Cross-origin access to Next.js dev resources is blocked by default for safety.
+2026-04-21 09:11:08: 
+2026-04-21 09:11:08: To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+2026-04-21 09:11:08: 
+2026-04-21 09:11:08: // next.config.js
+2026-04-21 09:11:08: module.exports = {
+2026-04-21 09:11:08:   allowedDevOrigins: ['sidarsih.site'],
+2026-04-21 09:11:08: }
+2026-04-21 09:11:08: 
+2026-04-21 09:11:08: Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+2026-04-21 09:15:34: ⚠ Found a change in next.config.js. Restarting the server to apply the changes...
+2026-04-21 09:22:48: [Login API] Error: SyntaxError: Unexpected end of JSON input
+2026-04-21 09:22:48:     at JSON.parse (<anonymous>)
+2026-04-21 09:22:48:     at async POST (src/app/api/auth/login/route.ts:16:18)
+2026-04-21 09:22:48:   14 | export async function POST(req: NextRequest) {
+2026-04-21 09:22:48:   15 |   try {
+2026-04-21 09:22:48: > 16 |     const body = await req.json();
+2026-04-21 09:22:48:      |                  ^
+2026-04-21 09:22:48:   17 |     const { email, password } = body;
+2026-04-21 09:22:48:   18 |     
+2026-04-21 09:22:48:   19 |     console.log(`[Login API] Attempt for: ${email}`);
+2026-04-21 09:22:48: SyntaxError: Unexpected end of JSON input
+2026-04-21 09:22:48:     at JSON.parse (<anonymous>)
+2026-04-21 09:22:48:     at async POST (src/app/api/auth/login/route.ts:16:18)
+2026-04-21 09:22:48:   14 | export async function POST(req: NextRequest) {
+2026-04-21 09:22:48:   15 |   try {
+2026-04-21 09:22:48: > 16 |     const body = await req.json();
+2026-04-21 09:22:48:      |                  ^
+2026-04-21 09:22:48:   17 |     const { email, password } = body;
+2026-04-21 09:22:48:   18 |     
+2026-04-21 09:22:48:   19 |     console.log(`[Login API] Attempt for: ${email}`);

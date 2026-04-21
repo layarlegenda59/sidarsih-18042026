@@ -42,3 +42,5 @@ next-env.d.ts
 
 # WhatsApp Bot
 wa_auth_info/
+logs/
+logs/

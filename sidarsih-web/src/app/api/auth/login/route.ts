@@ -15,16 +15,22 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { email, password } = body;
+    
+    console.log(`[Login API] Attempt for: ${email}`);
 
     if (!email || !password) {
       return errorResponse("email dan password wajib diisi");
     }
 
     const user = await prisma.user.findUnique({ where: { email } });
-    if (!user) return errorResponse("Email atau password salah", 401);
+    if (!user) {
+        console.log(`[Login API] User not found: ${email}`);
+        return errorResponse("Email atau password salah", 401);
+    }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
+      console.log(`[Login API] Password mismatch for: ${email}`);
       return errorResponse("Email atau password salah", 401);
     }
 
@@ -32,11 +38,19 @@ export async function POST(req: NextRequest) {
     const token = crypto.randomBytes(32).toString("hex");
 
     const cookieStore = await cookies();
+    
+    // Setting secure flag based on environment or forwarded proto
+    const isProxySecure = req.headers.get("x-forwarded-proto") === "https";
+    const secure = process.env.NODE_ENV === "production" || isProxySecure;
+
+    console.log(`[Login API] Login successful for: ${email}. Setting cookie. Secure: ${secure}`);
+
     cookieStore.set("auth_token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: secure,
       path: "/",
       maxAge: 60 * 60 * 24 * 7, // 1 week
+      sameSite: "lax"
     });
 
     return successResponse(
@@ -47,6 +61,7 @@ export async function POST(req: NextRequest) {
       "Login berhasil"
     );
   } catch (err) {
+    console.error(`[Login API] Error:`, err);
     return serverError(err);
   }
 }
@@ -60,6 +75,7 @@ export async function DELETE(req: NextRequest) {
 export async function GET(req: NextRequest) {
   const cookieStore = await cookies();
   const token = cookieStore.get("auth_token");
+  console.log(`[Login API] GET /me, token exists: ${!!token}`);
   if (!token) return errorResponse("Unauthorized", 401);
   return successResponse({ authenticated: true }, "OK");
 }
